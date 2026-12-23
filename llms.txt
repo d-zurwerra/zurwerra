@@ -3,11 +3,39 @@
 > Praxiswissen zu Power Platform, Power Automate, Copilot Studio und Azure von Daniela Zurwerra: Tutorials, MCP-Server und Low-Code-Automatisierung. Autorin: Daniela Zurwerra. Sprache: Deutsch.
 
 ## Artikel
-- [Über mich](https://the-raccoon-way.de/posts/ueber-mich/): Wer ich bin und warum ich diesen Blog schreibe
 - [M365 MCP Server selbst hosten — mit Managed Identity und OAuth](https://the-raccoon-way.de/posts/m365-mcp-server-oauth/): Wie ihr einen M365 MCP Server in Azure Container Apps betreibt, mit Managed Identity gegen die Graph API authentifiziert und per OAuth an Copilot Studio anbindet. Schritt für Schritt, mit allen Stolpersteinen.
 - [GitHub MCP Server selbst hosten — für Copilot Studio Agents](https://the-raccoon-way.de/posts/github-mcp-server/): Wie ihr einen eigenen GitHub MCP Server in Azure Container Apps aufbaut und an Copilot Studio anbindet – ohne GitHub Copilot Lizenz. Schritt für Schritt, mit allen Stolpersteinen.
 - [Jira trifft Power Automate – wenn der Standard Connector nicht reicht](https://the-raccoon-way.de/posts/jira-power-automate-http/): Wie man mit HTTP Requests statt dem Standard Connector Jira Formulare ausliest und die Daten in Power Automate weiterverarbeitet – inklusive Lösungsansatz und praktischem Beispiel.
 - [LinkedIn CustomConnector](https://the-raccoon-way.de/posts/linkedin-customconnector/): Wie ihr mit einem Custom Connector und Power Automate LinkedIn Posts direkt aus SharePoint heraus automatisiert erstellen könnt – Schritt für Schritt erklärt, inklusive vereinfachter Oberfläche ohne JSON-Kenntnisse.
+
+## Werkzeuge
+- [Environment Inventory](https://the-raccoon-way.de/werkzeuge/inventory/): Alle Umgebungen und Solutions eines Tenants im Blick, mit Backup und Restore.
+- [PowerApps Personalisierung](https://the-raccoon-way.de/werkzeuge/personalisierung/): Farben, Schrift und Radius einmal festlegen, die ganze Canvas-App zieht mit.
+- [M365 MCP Server](https://the-raccoon-way.de/werkzeuge/m365-mcp/): 29 Werkzeuge für deinen Agenten: Teams, SharePoint, Planner, Outlook und mehr.
+- [LinkedIn Custom Connector](https://the-raccoon-way.de/werkzeuge/linkedin/): LinkedIn-Posts direkt aus Power Automate erstellen.
+
+## Videos
+- [Mein Environment-Inventory kann jetzt Backup und Restore (Teil 2)](https://www.youtube.com/watch?v=X47vhIWzVwI)
+- [Raccoon News #2: Power Automate schaltet “Describe it to design it” ab](https://www.youtube.com/watch?v=--nCte8kNO4)
+- [Inventur per Pipeline: Meine Power-Platform-Umgebungen im Überblick (Teil 1)](https://www.youtube.com/watch?v=Q5FDbX8fue4)
+- [Nie wieder 25 Controls umändern – Mein tool Zur PowerApps Personalisierung](https://www.youtube.com/watch?v=TsaqKEyQJiM)
+- [Raccoon News #1: Unmanaged Dev-Umgebungen sind deprecated](https://www.youtube.com/watch?v=E4-vmfiCn_k)
+- [Von der Dev-Umgebung zu Test und Prod: Solutions per Pipeline weitergeben (Teil 4)](https://www.youtube.com/watch?v=X56HczbZ0_A)
+- [Vom Antrag zur fertigen Dev-Umgebung, jetzt mit eigenem Publisher, Prefix und Default Solution!](https://www.youtube.com/watch?v=4W3kkFbptEo)
+- [Power Automate trifft Azure DevOps: Vom Antrag zur fertigen Dev-Umgebung (Teil 2)](https://www.youtube.com/watch?v=PxtiF7lweP0)
+- [Wie ich Entwicklungsumgebungs-Anfragen mit Power Automate automatisiere (Teil 1)](https://www.youtube.com/watch?v=FDDIJ4dEXkA)
+- [Request Files automatisieren: Uploads von außen – Forms bis SharePoint (ohne Gastzugang)](https://www.youtube.com/watch?v=M4-AMqKbygM)
+- [Audiofile auswerten mit Whisper & GPT-5-nano: Transkript, Analyse, SharePoint – fertig](https://www.youtube.com/watch?v=9E-CrDE9-6c)
+- [Attachment aus Power Apps per Flow in SharePoint ablegen – ohne Formular, ohne graue Haare](https://www.youtube.com/watch?v=Zr7Jym2LM2Y)
+- [M365 MCP Server mit OAuth](https://www.youtube.com/watch?v=1HfDlisvlsc)
+- [Copilot Cowork aktivieren (oder: warum es nicht einfach auftaucht)](https://www.youtube.com/watch?v=YFCJedK24vg)
+- [Github MCP Server – Nutzung mit Copilot Custom Agent](https://www.youtube.com/watch?v=NdmYQ0zuo04)
+- [ECS - ein persönlicher Rückblick auf 3 Jahre ECS](https://www.youtube.com/watch?v=eGGHAmos3TM)
+- [ECS 2026 - Meine persönlichen Tech Highlights](https://www.youtube.com/watch?v=gHTNNAhgwYg)
+- [Custom Connector vs  MCP Server](https://www.youtube.com/watch?v=LCyUPY8bnFM)
+- [Von der Idee zum GitHub Issue – mein Content-Assistent "Oskar" in Aktion](https://www.youtube.com/watch?v=a55w1p-bTMc)
+- [Kein Lernpartner? Dieser KI-Agent übernimmt den Job](https://www.youtube.com/watch?v=DJ8GEC1cYsc)
+- [Hallo, ich bin Daniela — willkommen bei The Raccoon Way!](https://www.youtube.com/watch?v=JFhKWuCysrw)
 
 ## Mehr
 - [Über mich](https://the-raccoon-way.de/posts/ueber-mich/)
