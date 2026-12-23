@@ -14,7 +14,7 @@ cover:
   hiddenInList: true
 ---
 
-> **Kurz gesagt:** Ein eigener M365 MCP Server läuft als Container in Azure Container Apps und gibt eurem Copilot Studio Agent 29 Tools für Teams, SharePoint, Planner, Outlook, Kalender und Dateien. An der Graph API meldet er sich per Managed Identity an, Copilot Studio meldet sich beim Server per OAuth mit Client Secret an. Ihr braucht dafür einen Global Admin, eine Azure Subscription, einen GitHub-Account und eine Copilot-Studio-Lizenz.
+> **Kurz gesagt:** Ein eigener M365 MCP Server läuft als Container in Azure Container Apps und gibt eurem Copilot Studio Agent 26 Tools für Gruppen, Teams, Planner und SharePoint. An der Graph API meldet er sich per Managed Identity an, Copilot Studio meldet sich beim Server per OAuth mit Client Secret an. Ihr braucht dafür einen Global Admin, eine Azure Subscription, einen GitHub-Account und eine Copilot-Studio-Lizenz.
 
 Oskar sollte Teams-Gruppen erstellen, SharePoint-Seiten anlegen, Planner-Tasks verwalten, also alles, was bei Projektstart so anfällt. Klingt machbar. Die Theorie ist schnell erklärt: MCP Server in Azure, Managed Identity gegen die Graph API, OAuth für den Zugang aus Copilot Studio. Die Praxis hatte dann noch ein paar Meinungen dazu.
 
@@ -27,10 +27,10 @@ Hier bekommt ihr die vollständige Installationsanleitung in der richtigen Reihe
 Es gibt zwei Richtungen, in denen sich jemand anmelden muss, und für jede eine eigene Lösung:
 
 ```
-GitHub Repo (d-zurwerra/mcp-m365-graph-server)
+GitHub Repo (TheRaccoonWay/mcp-m365-graph-server)
     │  GitHub Actions → Push auf main
     ▼
-GHCR (ghcr.io/d-zurwerra/mcp-m365-graph-server:latest)
+GHCR (ghcr.io/<dein-username>/mcp-m365-graph-server:latest)
     ▼
 Azure Container App  ca-mcp-m365
     │  System-assigned Managed Identity
@@ -60,7 +60,7 @@ Die Anbindung an die Graph API braucht keine Secrets, das verwaltet Azure selbst
 |---|---|
 | Global Admin im M365 Tenant | entra.microsoft.com |
 | Azure Subscription mit Contributor-Rechten | portal.azure.com |
-| Zugriff auf GitHub Repo `d-zurwerra/mcp-m365-graph-server` | github.com |
+| Zugriff auf GitHub Repo `TheRaccoonWay/mcp-m365-graph-server` | github.com |
 | Copilot Studio Lizenz (M365 Copilot oder Standalone) | admin.microsoft.com |
 | PowerShell mit Microsoft.Graph Modul | lokal oder Azure Cloud Shell |
 
@@ -84,7 +84,7 @@ Die Phasen bauen aufeinander auf. Wer mittendrin anfängt, sitzt irgendwann ohne
 
 ## Phase 1: Repository forken
 
-→ **github.com/d-zurwerra/mcp-m365-graph-server** → **Fork**
+→ **github.com/TheRaccoonWay/mcp-m365-graph-server** → **Fork**
 
 Das Repository landet damit in eurem eigenen GitHub Account. Alle weiteren Schritte beziehen sich auf euren Fork. Die wichtigsten Dateien findet ihr weiter unten im Abschnitt [Code](#code).
 
@@ -501,7 +501,7 @@ Der Orchestrator leitet M365-bezogene Anfragen automatisch weiter.
 
 ## Code
 
-Den vollständigen Code gibt es im Repository: [d-zurwerra/mcp-m365-graph-server](https://github.com/d-zurwerra/mcp-m365-graph-server). Die wichtigsten Dateien:
+Den vollständigen Code gibt es im Repository: [TheRaccoonWay/mcp-m365-graph-server](https://github.com/TheRaccoonWay/mcp-m365-graph-server). Die wichtigsten Dateien:
 
 ### auth.py
 
