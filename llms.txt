@@ -11,7 +11,7 @@
 ## Werkzeuge
 - [Environment Inventory](https://the-raccoon-way.de/werkzeuge/inventory/): Kostenloses Tool: alle Power-Platform-Umgebungen und Solutions eines Tenants auflisten, in Azure DevOps sichern und wiederherstellen.
 - [PowerApps Personalisierung](https://the-raccoon-way.de/werkzeuge/personalisierung/): Theme für Canvas Apps im Browser erstellen: Farben, Schrift und Radius einmal festlegen, für klassische und moderne Controls, mit Kontrastprüfung.
-- [M365 MCP Server](https://the-raccoon-way.de/werkzeuge/m365-mcp/): MCP Server für Copilot Studio mit 29 Werkzeugen für Teams, SharePoint, Planner und Outlook. Läuft in Azure Container Apps, Code auf GitHub.
+- [M365 MCP Server](https://the-raccoon-way.de/werkzeuge/m365-mcp/): MCP Server für Copilot Studio mit 26 Werkzeugen für Teams, SharePoint, Planner und Gruppen. Läuft in Azure Container Apps, Code auf GitHub.
 - [LinkedIn Custom Connector](https://the-raccoon-way.de/werkzeuge/linkedin/): Fertige Solution für Power Automate: LinkedIn-Posts und Artikel-Links mit Vorschaukarte erstellen, mit einfacher Aktion ohne JSON.
 
 ## Videos
