@@ -1,0 +1,43 @@
+# Texte der Startseite. Der Einleitungstext oben steht in content/_index.md.
+stufen:
+  - stufe: 1
+    titel: "No-Code: Loslegen"
+    text: Ohne Code zum ersten Aha-Moment, mit Power Apps, Power Automate und Copilot.
+  - stufe: 2
+    titel: "Low-Code: Ordnung schaffen"
+    text: Umgebungen, Pipelines und Solutions, die im Hintergrund für dich laufen.
+  - stufe: 3
+    titel: "No-Limits: Weitergehen"
+    text: KI-Agenten, eigene Connectors und MCP-Server.
+
+formate:
+  - stufe: news
+    titel: Raccoon News
+    text: Was sich in der Power Platform ändert, kurz erklärt.
+  - stufe: talk
+    titel: Raccoon Talks
+    text: Ich und ein Thema.
+
+themen:
+  - titel: Technik, die zu Menschen passt
+    text: Neurodiversität, gemischte Teams und Apps, die sich anpassen lassen.
+  - titel: Automatisieren mit Power Automate
+    text: Abläufe, die im Hintergrund laufen und den Alltag leichter machen.
+  - titel: Copilot und KI-Agenten
+    text: Was sie können und wann sich welches Werkzeug lohnt.
+  - titel: Umgebungen und ALM
+    text: Von der Anfrage über das Deployment bis zum Restore.
+
+events:
+  - name: SmartCloud 365
+    wann: November 2026
+  - name: Power Summit
+    wann: 14. und 15. Juli 2026
+    text: "Live-Build: Projekt-Onboarding-Flow. [Slides und Doku auf GitHub](https://github.com/d-zurwerra/PowerSummit26)"
+  - name: AI Productivity User Group
+    wann: Juli 2026
+
+vorstellung: >-
+  Principal Consultant für die Microsoft Power Platform. Ich löse Probleme, mal mit einer App, mal mit einer
+  Automatisierung, mal indem ich zuhöre. [Mehr über mich](/posts/ueber-mich/) oder
+  [im Video kennenlernen](https://www.youtube.com/watch?v=JFhKWuCysrw).

@@ -55,11 +55,11 @@ Diese Website nutzt die Webanalyse-Software Umami (Umami Cloud), um die Nutzung 
 
 Umami arbeitet ohne Cookies. Beim Seitenaufruf werden technische Informationen wie die aufgerufene Seite, Referrer, Browser, Betriebssystem, Gerätetyp, Bildschirmgröße und grobe Herkunftsregion (Land) verarbeitet. Die Daten werden nicht zu Profilen über mehrere Websites zusammengeführt und nicht für Werbezwecke genutzt.
 
-Rechtsgrundlage ist unser berechtigtes Interesse an einer anonymen Reichweitenmessung und der Optimierung unseres Angebots (Art. 6 Abs. 1 lit. f DSGVO). Sie können der Verarbeitung jederzeit widersprechen, indem Sie uns kontaktieren oder in Ihrem Browser „Do Not Track“ aktivieren.
+Rechtsgrundlage ist unser berechtigtes Interesse an einer anonymen Reichweitenmessung und der Optimierung unseres Angebots (Art. 6 Abs. 1 lit. f DSGVO). Sie können der Verarbeitung jederzeit widersprechen, indem Sie uns kontaktieren.
 
 ## 4. Lokale Speicherung im Browser
 
-Diese Website speichert in Ihrem Browser (Local Storage) ausschließlich Ihre Anzeigeeinstellungen, nämlich die Wahl zwischen hellem und dunklem Design sowie die Scroll-Position des Menüs. Diese Daten verlassen Ihr Gerät nicht und werden nicht an uns übertragen.
+Diese Website speichert keine Daten in Ihrem Browser, weder in Cookies noch im Local Storage. Die Suche läuft vollständig in Ihrem Browser.
 
 ## 5. Allgemeine Hinweise und Pflichtinformationen
 

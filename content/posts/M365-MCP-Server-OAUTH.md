@@ -2,11 +2,12 @@
 title: 'M365 MCP Server selbst hosten — mit Managed Identity und OAuth'
 date: 2026-06-25
 draft: false
+stufe: 3
 description: 'Wie ihr einen M365 MCP Server in Azure Container Apps betreibt, mit Managed Identity gegen die Graph API authentifiziert und per OAuth an Copilot Studio anbindet. Schritt für Schritt, mit allen Stolpersteinen.'
 tags: ['M365', 'MCP', 'Copilot Studio', 'Azure Container Apps', 'Managed Identity', 'Microsoft Graph', 'OAuth', 'Tutorial']
 categories: ['Copilot Studio','MCP','Power Platform']
 cover:
-  image: 'https://the-raccoon-way.de//images/Artikel_M365MCP.png'
+  image: 'https://the-raccoon-way.de/images/Artikel_M365MCP.png'
   alt: 'M365 MCP Server mit Managed Identity'
   hiddenInList: true
 ---
@@ -97,7 +98,7 @@ Einstellung muss sein: **Read and write permissions** ✅
 
 Ohne diese Einstellung schlägt der Push nach GHCR mit einem 403 fehl.
 
-![GitHub Repo Settings – Workflow permissions mit aktivierter "Read and write permissions" Option](/images/M365MCP_GitHubPermissions.png "GitHub Actions Permissions")
+![GitHub Repo Settings – Workflow permissions mit aktivierter "Read and write permissions" Option](/images/M365MCP_GitHubPermissions.jpeg "GitHub Actions Permissions")
 
 ### 2.2 Ersten Build triggern
 
@@ -111,7 +112,7 @@ Entweder einen leeren Commit pushen oder direkt manuell starten:
 
 → `github.com/<dein-username>?tab=packages` → Paket `mcp-m365-graph-server` mit Tag `latest` muss sichtbar sein
 
-![GitHub Packages Übersicht mit sichtbarem Paket mcp-m365-graph-server:latest](/images/M365MCP_GHCR.png "Image in GHCR")
+![GitHub Packages Übersicht mit sichtbarem Paket mcp-m365-graph-server:latest](/images/M365MCP_GHCR.jpeg "Image in GHCR")
 
 > **Erst wenn das Image in GHCR sichtbar ist — weiter mit Phase 3.**
 
@@ -460,7 +461,7 @@ Falls Web-Plattform bereits vorhanden: **Redirect URIs → + Add URI** → URI e
 
 > ⚠️ Ohne diesen Schritt schlägt jeder Login-Versuch in Copilot Studio mit `AADSTS50011: The redirect URI specified in the request does not match` fehl. Der Agent zeigt dabei nur eine generische Fehlermeldung — der eigentliche Grund steckt tief im Entra-Log.
 
-![Entra – Authentication-Seite mit eingetragener Redirect URI aus Copilot Studio](/images/M365MCP_RedirectURI.png "Redirect URI nachtragen")
+![Entra – Authentication-Seite mit eingetragener Redirect URI aus Copilot Studio](/images/M365MCP_RedirectURI.jpeg "Redirect URI nachtragen")
 
 ---
 

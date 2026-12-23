@@ -1,0 +1,6 @@
+{{- /* Vorschaubild wird beim Build von YouTube kopiert, Besucher laden nichts von Google. */ -}}
+{{- $url := printf "https://i.ytimg.com/vi/%s/sddefault.jpg" . -}}
+{{- $abruf := try (resources.GetRemote $url) -}}
+{{- if and (not $abruf.Err) $abruf.Value -}}
+{{- with $abruf.Value.Fill "640x360 webp q82 Center" -}}<img src="{{ .RelPermalink }}" width="640" height="360" alt="" loading="lazy">{{- end -}}
+{{- else -}}{{- warnf "Vorschaubild fehlt: %s %v" $url $abruf.Err -}}{{- end -}}

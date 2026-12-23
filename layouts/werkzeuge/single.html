@@ -1,0 +1,7 @@
+{{ define "main" }}
+<a class="zurueck" href="/#werkzeuge">← Zurück zur Werkzeugkiste</a>
+<header><small>Werkzeugkiste</small><h1>{{ .Title }}</h1><p>{{ .Description }}</p><p><a class="btn" href="{{ .Params.repo }}" target="_blank" rel="noopener">Auf GitHub öffnen</a></p></header>
+<div class="two"><div class="box"><h2 style="margin:0;font-size:26px">Was es kann</h2><ul>{{ range .Params.kann }}<li>{{ . }}</li>{{ end }}</ul></div><div class="box"><h2 style="margin:0;font-size:26px">Was du brauchst</h2><ul>{{ range .Params.braucht }}<li>{{ . }}</li>{{ end }}</ul></div></div>
+{{ with .Content }}<div class="text">{{ . }}</div>{{ end }}
+<h2>So geht es</h2><div class="grid">{{ range where hugo.Data.videos "id" "in" (.Params.videos | default slice) }}{{ partial "video.html" (dict "video" . "marke" "Video") }}{{ end }}{{ with .Params.artikel }}{{ with site.GetPage . }}{{ partial "artikel-karte.html" . }}{{ else }}{{ errorf "Artikel nicht gefunden: %s" . }}{{ end }}{{ end }}</div>
+{{ end }}
