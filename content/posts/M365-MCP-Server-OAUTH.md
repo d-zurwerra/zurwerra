@@ -1,9 +1,11 @@
 ---
-title: 'M365 MCP Server selbst hosten — mit Managed Identity und OAuth'
+title: 'M365 MCP Server selbst hosten: mit Managed Identity und OAuth'
 date: 2026-06-25
+lastmod: 2026-12-23
 draft: false
 stufe: 3
-description: 'Wie ihr einen M365 MCP Server in Azure Container Apps betreibt, mit Managed Identity gegen die Graph API authentifiziert und per OAuth an Copilot Studio anbindet. Schritt für Schritt, mit allen Stolpersteinen.'
+seotitel: 'M365 MCP Server für Copilot Studio mit OAuth selbst hosten'
+description: 'M365 MCP Server in Azure Container Apps betreiben: Graph API per Managed Identity, Copilot Studio per OAuth. Anleitung mit typischen Fehlern.'
 tags: ['M365', 'MCP', 'Copilot Studio', 'Azure Container Apps', 'Managed Identity', 'Microsoft Graph', 'OAuth', 'Tutorial']
 categories: ['Copilot Studio','MCP','Power Platform']
 cover:
@@ -12,15 +14,17 @@ cover:
   hiddenInList: true
 ---
 
-Oskar sollte Teams-Gruppen erstellen, SharePoint-Seiten anlegen, Planner-Tasks verwalten — alles, was bei Projektstart so anfällt. Klingt machbar. Die Theorie ist schnell erklärt: MCP Server in Azure, Managed Identity gegen die Graph API, OAuth für den Zugang aus Copilot Studio. Die Praxis hatte dann noch ein paar Meinungen dazu.
+> **Kurz gesagt:** Ein eigener M365 MCP Server läuft als Container in Azure Container Apps und gibt eurem Copilot Studio Agent 29 Tools für Teams, SharePoint, Planner, Outlook, Kalender und Dateien. An der Graph API meldet er sich per Managed Identity an, Copilot Studio meldet sich beim Server per OAuth mit Client Secret an. Ihr braucht dafür einen Global Admin, eine Azure Subscription, einen GitHub-Account und eine Copilot-Studio-Lizenz.
 
-Dieser Artikel ist die vollständige Installationsanleitung — Schritt für Schritt, in der richtigen Reihenfolge, mit allem was ich auf die harte Tour gelernt habe.
+Oskar sollte Teams-Gruppen erstellen, SharePoint-Seiten anlegen, Planner-Tasks verwalten, also alles, was bei Projektstart so anfällt. Klingt machbar. Die Theorie ist schnell erklärt: MCP Server in Azure, Managed Identity gegen die Graph API, OAuth für den Zugang aus Copilot Studio. Die Praxis hatte dann noch ein paar Meinungen dazu.
 
-Am Ende läuft euer M365 MCP Server in Azure Container Apps, 29 Tools für Teams, SharePoint, Planner, Outlook, Kalender und Dateien — und Copilot Studio spricht sauber per OAuth dagegen.
+Hier bekommt ihr die vollständige Installationsanleitung in der richtigen Reihenfolge, mit allem, was ich auf die harte Tour gelernt habe.
 
-## Was dieses Setup ausmacht
+> **Lieber Video als Text?** Den M365 MCP Server zeige ich auch [auf YouTube](https://www.youtube.com/watch?v=1HfDlisvlsc). Eine kurze Übersicht zu Funktionen und Voraussetzungen steht in der [Werkzeugkiste](/werkzeuge/m365-mcp/).
 
-Zwei Authentifizierungsrichtungen, zwei unterschiedliche Lösungen:
+## Wie funktioniert das Setup?
+
+Es gibt zwei Richtungen, in denen sich jemand anmelden muss, und für jede eine eigene Lösung:
 
 ```
 GitHub Repo (d-zurwerra/mcp-m365-graph-server)
@@ -48,9 +52,19 @@ Endnutzer
 | Container App → Graph API (ausgehend) | System-assigned Managed Identity | ❌ nie |
 | Copilot Studio → Container App (eingehend) | OAuth 2.0 / Entra ID, Client Secret | ✅ nach 24 Monaten |
 
-Der ausgehende Teil — die Graph API Anbindung — braucht keine Secrets. Die Azure-Infrastruktur verwaltet das selbst. Der eingehende Teil, damit Copilot Studio überhaupt mit dem Server reden darf, braucht ein Client Secret. Das läuft nach 24 Monaten ab und muss erneuert werden. Wer das nicht weiss, wacht irgendwann mit einem Agenten auf, der keine Antworten mehr gibt — ohne brauchbare Fehlermeldung.
+Die Anbindung an die Graph API braucht keine Secrets, das verwaltet Azure selbst. Damit Copilot Studio mit dem Server reden darf, braucht es ein Client Secret. Das läuft nach 24 Monaten ab, und ihr müsst es erneuern. Wer das nicht weiss, hat irgendwann einen Agenten, der ohne brauchbare Fehlermeldung keine Antworten mehr gibt.
 
-## Reihenfolge
+## Welche Voraussetzungen braucht ihr?
+
+| Was | Wo |
+|---|---|
+| Global Admin im M365 Tenant | entra.microsoft.com |
+| Azure Subscription mit Contributor-Rechten | portal.azure.com |
+| Zugriff auf GitHub Repo `d-zurwerra/mcp-m365-graph-server` | github.com |
+| Copilot Studio Lizenz (M365 Copilot oder Standalone) | admin.microsoft.com |
+| PowerShell mit Microsoft.Graph Modul | lokal oder Azure Cloud Shell |
+
+## In welcher Reihenfolge geht ihr vor?
 
 Die Phasen bauen aufeinander auf. Wer mittendrin anfängt, sitzt irgendwann ohne einen Wert da, den er früher hätte notieren sollen.
 
@@ -66,29 +80,17 @@ Die Phasen bauen aufeinander auf. Wer mittendrin anfängt, sitzt irgendwann ohne
 10. Redirect URI in der Entra App eintragen
 11. Testen
 
-## Was wir brauchen
-
-| Was | Wo |
-|---|---|
-| Global Admin im M365 Tenant | entra.microsoft.com |
-| Azure Subscription mit Contributor-Rechten | portal.azure.com |
-| Zugriff auf GitHub Repo `d-zurwerra/mcp-m365-graph-server` | github.com |
-| Copilot Studio Lizenz (M365 Copilot oder Standalone) | admin.microsoft.com |
-| PowerShell mit Microsoft.Graph Modul | lokal oder Azure Cloud Shell |
-
 ---
 
-## Phase 1 — Repository forken
+## Phase 1: Repository forken
 
 → **github.com/d-zurwerra/mcp-m365-graph-server** → **Fork**
 
-Das Repository landet damit in eurem eigenen GitHub Account. Alle weiteren Schritte beziehen sich auf euren Fork.
-
-Den vollständigen Code gibt es hier: [d-zurwerra/mcp-m365-graph-server](https://github.com/d-zurwerra/mcp-m365-graph-server). Die wichtigsten Dateien im Überblick weiter unten im Abschnitt [Code](#code).
+Das Repository landet damit in eurem eigenen GitHub Account. Alle weiteren Schritte beziehen sich auf euren Fork. Die wichtigsten Dateien findet ihr weiter unten im Abschnitt [Code](#code).
 
 ---
 
-## Phase 2 — GitHub Actions & Image bauen
+## Phase 2: GitHub Actions & Image bauen
 
 ### 2.1 Workflow Permissions prüfen
 
@@ -114,13 +116,13 @@ Entweder einen leeren Commit pushen oder direkt manuell starten:
 
 ![GitHub Packages Übersicht mit sichtbarem Paket mcp-m365-graph-server:latest](/images/M365MCP_GHCR.jpeg "Image in GHCR")
 
-> **Erst wenn das Image in GHCR sichtbar ist — weiter mit Phase 3.**
+> **Erst wenn das Image in GHCR sichtbar ist, geht es weiter mit Phase 3.**
 
 ---
 
-## Phase 3 — Classic PAT anlegen
+## Phase 3: Classic PAT anlegen
 
-Der PAT wird an einer einzigen Stelle gebraucht: als Registry-Passwort, damit Azure Container Apps das Image aus GHCR ziehen kann — direkt im nächsten Schritt.
+Den PAT brauchen wir an einer einzigen Stelle: als Registry-Passwort, damit Azure Container Apps im nächsten Schritt das Image aus GHCR ziehen kann.
 
 > **Warum Classic PAT?** Fine-grained PATs unterstützen den `packages:read` Scope nicht. Es muss ein Classic PAT sein.
 
@@ -132,7 +134,7 @@ Der PAT wird an einer einzigen Stelle gebraucht: als Registry-Passwort, damit Az
 | Expiration | 90 days (oder länger) |
 | Scopes | ☑ `read:packages` |
 
-→ **Generate token** → Token sofort kopieren — wird gleich in Phase 4 gebraucht.
+→ **Generate token** → Token sofort kopieren, wir brauchen ihn gleich in Phase 4.
 
 ![GitHub – Classic PAT Erstellungsseite mit markiertem read:packages Scope](/images/M365MCP_PAT.png "Classic PAT erstellen")
 
@@ -140,7 +142,7 @@ Der PAT wird an einer einzigen Stelle gebraucht: als Registry-Passwort, damit Az
 
 ---
 
-## Phase 4 — Container App anlegen
+## Phase 4: Container App anlegen
 
 > **Wo:** https://portal.azure.com
 
@@ -196,7 +198,7 @@ Den vorausgefüllten Quickstart-Container entfernen und neu eintragen:
 | CPU | 0.5 |
 | Memory | 1Gi |
 
-> ⚠️ `ghcr.io` kommt **nur** ins Registry-Feld. Im Image-Feld steht **nur** `<username>/mcp-m365-graph-server:latest` — kein `ghcr.io/` davor. Andernfalls entsteht `ghcr.io/ghcr.io/...` und der Pull schlägt fehl.
+> ⚠️ `ghcr.io` kommt **nur** ins Registry-Feld. Im Image-Feld steht **nur** `<username>/mcp-m365-graph-server:latest`, ohne `ghcr.io/` davor. Andernfalls entsteht `ghcr.io/ghcr.io/...` und der Pull schlägt fehl.
 
 ![Container App Wizard – Tab Container mit korrekt ausgefüllten Registry- und Image-Feldern](/images/M365MCP_Container.png "Container konfigurieren")
 
@@ -228,25 +230,25 @@ Nach der Erstellung auf der **Overview-Seite** der Container App die **Applicati
 https://ca-mcp-m365.<random>.westeurope.azurecontainerapps.io
 ```
 
-Wird in Phase 9 (Copilot Studio) gebraucht.
+Wir brauchen sie in Phase 9 (Copilot Studio).
 
 ---
 
-## Phase 5 — Managed Identity aktivieren
+## Phase 5: Managed Identity aktivieren
 
 → Azure Portal → `ca-mcp-m365` → **Settings → Identity**
 
 → Tab **System assigned** → Status auf **On** → **Save**
 
-→ **Object (Principal) ID** notieren — wird direkt in Phase 6 gebraucht.
+→ **Object (Principal) ID** notieren, wir brauchen sie direkt in Phase 6.
 
 ![Identity-Tab der Container App mit Status "On" und sichtbarer Object (Principal) ID](/images/M365MCP_Identity.png "Managed Identity aktivieren")
 
 ---
 
-## Phase 6 — Graph API Permissions vergeben
+## Phase 6: Graph API Permissions vergeben
 
-Application Permissions für Managed Identities lassen sich nicht über das Entra-Portal vergeben — dafür gibt es keine UI. Das Skript läuft lokal (mit installiertem Microsoft.Graph Modul) oder direkt in der Azure Cloud Shell unter https://shell.azure.com.
+Application Permissions für Managed Identities lassen sich nicht über das Entra-Portal vergeben, dafür gibt es keine UI. Das Skript läuft lokal (mit installiertem Microsoft.Graph Modul) oder direkt in der Azure Cloud Shell unter https://shell.azure.com.
 
 ```powershell
 # Microsoft Graph Modul installieren (falls nicht vorhanden)
@@ -291,11 +293,11 @@ foreach ($permission in $permissions) {
 }
 ```
 
-> ℹ️ Falls `Connect-MgGraph` beim ersten Aufruf nach einer Consent-Seite fragt — Browser öffnen, einloggen, danach das Skript erneut ausführen.
+> ℹ️ Falls `Connect-MgGraph` beim ersten Aufruf nach einer Consent-Seite fragt: Browser öffnen, einloggen, danach das Skript erneut ausführen.
 
 ---
 
-## Phase 7 — Entra App Registration
+## Phase 7: Entra App Registration
 
 > **Wo:** https://entra.microsoft.com → Applications → App registrations
 
@@ -316,7 +318,7 @@ Auf der Overview-Seite direkt notieren:
 - **Application (client) ID** → wird als `ENTRA_CLIENT_ID` in Phase 8 gesetzt
 - **Directory (tenant) ID** → wird als `ENTRA_TENANT_ID` in Phase 8 gesetzt
 
-> ℹ️ Die **Application (client) ID** hier ist die ID der App Registration — nicht die Object ID der Managed Identity aus Phase 5. Zwei verschiedene Dinge.
+> ℹ️ Die **Application (client) ID** hier ist die ID der App Registration. Verwechselt sie nicht mit der Object ID der Managed Identity aus Phase 5.
 
 ### 7.2 App ID URI setzen
 
@@ -342,7 +344,7 @@ Application ID URI: api://<ENTRA_CLIENT_ID>
 
 → **Add scope**
 
-### 7.4 Copilot Studio als authorisierten Client eintragen
+### 7.4 Teams als autorisierten Client eintragen
 
 → **Expose an API → + Add a client application**
 
@@ -353,7 +355,7 @@ Application ID URI: api://<ENTRA_CLIENT_ID>
 
 → **Add application**
 
-> ℹ️ Die Client ID `1fec8e78-bce4-4aaf-ab1b-5451cc387264` ist die feste System-ID von Copilot Studio — nicht ändern.
+> ℹ️ Die Client ID `1fec8e78-bce4-4aaf-ab1b-5451cc387264` ist die feste ID von Microsoft Teams (Desktop und Mobil). Bitte nicht ändern.
 
 ### 7.5 Admin Consent erteilen
 
@@ -370,13 +372,13 @@ Alle Einträge zeigen danach ✅ **Granted for [Tenant]**.
 | Description | `copilot-studio` |
 | Expires | 24 months |
 
-→ **Add** → **Secret Value sofort kopieren** — wird in Phase 9 gebraucht und danach nicht mehr angezeigt.
+→ **Add** → **Secret Value sofort kopieren**. Wir brauchen ihn in Phase 9, und Entra zeigt ihn danach nicht mehr an.
 
-> ⚠️ Wenn das Secret nach 24 Monaten abläuft, verliert Copilot Studio die Verbindung zum MCP Server — ohne brauchbare Fehlermeldung im Agent, nur eine 401 im Container Log. Ablaufdatum irgendwo notieren.
+> ⚠️ Wenn das Secret nach 24 Monaten abläuft, verliert Copilot Studio die Verbindung zum MCP Server. Im Agent seht ihr dann keine brauchbare Fehlermeldung, nur im Container Log steht eine 401. Notiert euch das Ablaufdatum.
 
 ---
 
-## Phase 8 — Umgebungsvariablen in der Container App
+## Phase 8: Umgebungsvariablen in der Container App
 
 Jetzt haben wir alle Werte beisammen und können die Container App vollständig konfigurieren.
 
@@ -390,11 +392,11 @@ Jetzt haben wir alle Werte beisammen und können die Container App vollständig 
 
 → **Create** (unten) → neue Revision wird automatisch erstellt und deployed.
 
-> ⚠️ Wenn `ENTRA_TENANT_ID` oder `ENTRA_CLIENT_ID` fehlt, startet der Container ohne Fehlermeldung — aber auch ohne OAuth-Schutz. In den Logs erkennbar an: `ENTRA_TENANT_ID oder ENTRA_CLIENT_ID nicht gesetzt – OAuth deaktiviert`
+> ⚠️ Wenn `ENTRA_TENANT_ID` oder `ENTRA_CLIENT_ID` fehlt, startet der Container ohne Fehlermeldung, aber auch ohne OAuth-Schutz. In den Logs erkennt ihr das an: `ENTRA_TENANT_ID oder ENTRA_CLIENT_ID nicht gesetzt – OAuth deaktiviert`
 
 ---
 
-## Phase 9 — Copilot Studio Agent konfigurieren
+## Phase 9: Copilot Studio Agent konfigurieren
 
 > **Wo:** https://copilotstudio.microsoft.com
 
@@ -431,7 +433,7 @@ Danach erscheint das OAuth-Formular:
 
 → **Speichern**
 
-> ℹ️ **Warum Client Secret und nicht PKCE?** Copilot Studio müsste sich für PKCE zuerst am `/register` Endpoint des MCP Servers anmelden — die OAuth Middleware blockt diesen Call aber, weil er selbst keinen Token mitbringt. Henne-Ei-Problem. Copilot Studio bietet keine Option ohne Client Secret, das ist eine Plattformbeschränkung.
+> ℹ️ **Warum Client Secret und nicht PKCE?** Copilot Studio müsste sich für PKCE zuerst am `/register` Endpoint des MCP Servers anmelden. Die OAuth Middleware blockt diesen Call aber, weil er selbst keinen Token mitbringt: ein Henne-Ei-Problem. Copilot Studio bietet keine Option ohne Client Secret, das ist eine Plattformbeschränkung.
 
 ![Copilot Studio – MCP Action OAuth-Formular mit ausgefüllten Feldern](/images/M365MCP_CopilotStudio_OAuth.png "OAuth Konfiguration")
 
@@ -443,9 +445,9 @@ Danach erscheint das OAuth-Formular:
 
 ---
 
-## Phase 10 — Redirect URI in Entra eintragen
+## Phase 10: Redirect URI in Entra eintragen
 
-Entra ID erlaubt einen OAuth-Login nur, wenn die Ziel-URL explizit in der App Registration eingetragen ist. Copilot Studio generiert diese URL automatisch — sie ist erst nach dem Speichern der Action in Phase 9 sichtbar.
+Entra ID erlaubt einen OAuth-Login nur, wenn die Ziel-URL in der App Registration eingetragen ist. Copilot Studio generiert diese URL automatisch. Sie ist erst nach dem Speichern der Action in Phase 9 sichtbar.
 
 **Schritt 1:** In der gespeicherten MCP Action die **Umleitungs-URL** kopieren. Das Format sieht ungefähr so aus:
 
@@ -459,13 +461,13 @@ Falls noch keine Web-Plattform vorhanden: **+ Add a platform → Web** → URI e
 
 Falls Web-Plattform bereits vorhanden: **Redirect URIs → + Add URI** → URI einfügen → **Save**
 
-> ⚠️ Ohne diesen Schritt schlägt jeder Login-Versuch in Copilot Studio mit `AADSTS50011: The redirect URI specified in the request does not match` fehl. Der Agent zeigt dabei nur eine generische Fehlermeldung — der eigentliche Grund steckt tief im Entra-Log.
+> ⚠️ Ohne diesen Schritt schlägt jeder Login-Versuch in Copilot Studio mit `AADSTS50011: The redirect URI specified in the request does not match` fehl. Der Agent zeigt dabei nur eine generische Fehlermeldung, der eigentliche Grund steckt tief im Entra-Log.
 
 ![Entra – Authentication-Seite mit eingetragener Redirect URI aus Copilot Studio](/images/M365MCP_RedirectURI.jpeg "Redirect URI nachtragen")
 
 ---
 
-## Phase 11 — Testen
+## Phase 11: Testen
 
 Im Browser:
 
@@ -479,13 +481,13 @@ Erwartete Antwort (OAuth Middleware aktiv):
 {"jsonrpc":"2.0","id":"auth-error","error":{"code":-32600,"message":"Unauthorized: Bearer token required"}}
 ```
 
-> ℹ️ Diese 401-Antwort ist das **erwartete Verhalten** — kein Fehler. Wenn stattdessen eine leere Seite oder ein 500 kommt, in den Container Logs nachschauen.
+> ℹ️ Diese 401-Antwort ist das **erwartete Verhalten** und kein Fehler. Wenn stattdessen eine leere Seite oder ein 500 kommt, in den Container Logs nachschauen.
 
 In Copilot Studio:
 
 → **Test** → Nachricht: `Zeig mir alle M365 Gruppen`
 
-Wenn der Agent nach einer Anmeldung fragt: anmelden — danach sollte die Gruppenübersicht kommen.
+Wenn der Agent nach einer Anmeldung fragt: anmelden, danach sollte die Gruppenübersicht kommen.
 
 ### Als Sub-Agent im Oskar Orchestrator einbinden
 
@@ -602,13 +604,13 @@ cryptography>=41.0.0
 
 ### Neues Image deployen
 
-Der Deploy-Job im Workflow ist bewusst auskommentiert — Azure wird manuell aktualisiert:
+Der Deploy-Job im Workflow ist bewusst auskommentiert, Azure aktualisieren wir manuell:
 
 1. Code auf `main` pushen → GitHub Actions Build abwarten ✅
 2. Azure Portal → `ca-mcp-m365` → **Revisions and replicas → + Create new revision**
 3. **Name/Suffix** eintragen (z.B. `v2`) → **Create**
 
-> ⚠️ Der Create-Button ist ausgegraut, bis das Name/Suffix-Feld ausgefüllt ist — auch wenn es optional wirkt.
+> ⚠️ Der Create-Button ist ausgegraut, bis das Name/Suffix-Feld ausgefüllt ist, auch wenn es optional wirkt.
 
 ### Logs einsehen
 
@@ -620,32 +622,47 @@ Der Deploy-Job im Workflow ist bewusst auskommentiert — Azure wird manuell akt
 
 ---
 
-## Stolpersteine im Überblick
+## Typische Fehler und ihre Lösung
 
-**Fine-grained PAT für GHCR.**
-Funktioniert nicht für `packages:read`. Classic PAT, nicht Fine-grained.
+### Warum schlägt der Push nach GHCR mit 403 fehl?
 
-**`ghcr.io` doppelt im Image-Pfad.**
-Registry-Feld = `ghcr.io`, Image-Feld = `<username>/mcp-m365-graph-server:latest`. Kein `ghcr.io/` im Image-Feld.
+Der Workflow darf im Repository nicht schreiben. **Lösung:** Im Fork unter **Settings → Actions → General → Workflow permissions** die Option **Read and write permissions** aktivieren (Phase 2.1).
 
-**OAuth Middleware startet ohne Fehler, aber auch ohne Schutz.**
-Wenn `ENTRA_TENANT_ID` oder `ENTRA_CLIENT_ID` fehlt, meldet der Container nichts — er startet einfach ungeschützt. In den Logs erkennbar.
+### Warum funktioniert der Fine-grained PAT nicht für GHCR?
 
-**Graph API gibt 401.**
-Managed Identity aktiviert, aber PowerShell-Skript noch nicht ausgeführt — oder Container App nach der Ausführung nicht neu gestartet.
+Fine-grained PATs unterstützen den Scope `packages:read` nicht. **Lösung:** Einen Classic PAT mit `read:packages` anlegen (Phase 3).
 
-**Copilot Studio OAuth-Login schlägt fehl (AADSTS50011).**
-Redirect URI fehlt in der App Registration. Phase 10 nacharbeiten.
+### Warum kann Azure das Image nicht ziehen?
 
-**Bereiche-Feld in Copilot Studio.**
-Nicht nur `access_as_agent` eintragen, sondern `api://<ENTRA_CLIENT_ID>/access_as_agent`. Ohne den `api://`-Prefix und die Client ID kommt kein gültiger Token.
+Meistens steht `ghcr.io` doppelt im Image-Pfad. **Lösung:** Im Registry-Feld `ghcr.io` eintragen, im Image-Feld nur `<username>/mcp-m365-graph-server:latest`. Lief die App vorher schon, kann auch der PAT abgelaufen sein. Dann hilft ein neuer Classic PAT.
 
-**Create-Button für neue Revision ausgegraut.**
-Name/Suffix-Feld muss ausgefüllt sein, auch wenn es optional wirkt.
+### Warum läuft der Server ohne OAuth-Schutz?
+
+`ENTRA_TENANT_ID` oder `ENTRA_CLIENT_ID` fehlt. Der Container startet trotzdem und schreibt das nur in die Logs. **Lösung:** Beide Variablen in der Container App setzen (Phase 8).
+
+### Warum antwortet die Graph API mit 401?
+
+Die Managed Identity ist aktiviert, hat aber noch keine Berechtigungen. **Lösung:** Das PowerShell-Skript aus Phase 6 ausführen und die Container App danach neu starten.
+
+### Warum kommt beim Login AADSTS50011?
+
+In der App Registration fehlt die Redirect URI aus Copilot Studio. **Lösung:** Phase 10 nacharbeiten.
+
+### Warum bekommt Copilot Studio keinen gültigen Token?
+
+Im Feld **Bereiche** steht nur `access_as_agent`. **Lösung:** Den vollständigen Wert `api://<ENTRA_CLIENT_ID>/access_as_agent` eintragen.
+
+### Warum antwortet der Agent nach langer Zeit nicht mehr?
+
+Wenn im Container Log eine 401 steht, ist vermutlich das Client Secret abgelaufen, das 24 Monate gilt. **Lösung:** Ein neues Secret anlegen und in Copilot Studio eintragen, wie unter [Laufender Betrieb](#laufender-betrieb) beschrieben.
+
+### Warum ist der Create-Button für die neue Revision ausgegraut?
+
+Das Feld **Name/Suffix** ist leer. **Lösung:** Einen Wert wie `v2` eintragen, auch wenn das Feld optional wirkt.
 
 ---
 
-## Infrastruktur-Übersicht
+## Welche Azure-Ressourcen entstehen?
 
 | Ressource | Name | Region |
 |---|---|---|
@@ -658,8 +675,10 @@ Name/Suffix-Feld muss ausgefüllt sein, auch wenn es optional wirkt.
 
 ---
 
-Bei mir erstellt Oskar inzwischen auf Zuruf Teams-Gruppen, legt SharePoint-Seiten an und pflegt Planner-Boards. Bis es so weit war, hat er vor allem Fehlermeldungen produziert — aber das ist der Lerneffekt, den dieser Artikel euch hoffentlich erspart.
+Bei mir erstellt Oskar inzwischen auf Zuruf Teams-Gruppen, legt SharePoint-Seiten an und pflegt Planner-Boards. Bis es so weit war, hat er vor allem Fehlermeldungen produziert. Die erspart euch dieser Artikel hoffentlich.
 
-Was ihr mit eurem M365 Agent baut, interessiert mich. Schreibt mir auf [LinkedIn](https://www.linkedin.com/in/danielazurwerra/) — ich beisse auch nicht.
+Wie Oskar auch an GitHub Issues und Projects kommt, lest ihr in der Anleitung zum [GitHub MCP Server für Copilot Studio Agents](/posts/github-mcp-server/).
 
-![Oskar in Aktion – z.B. beim Erstellen einer Teams-Gruppe via Chat-Nachricht](/images/M365MCP_Oskar_Action.png "Oskar erstellt eine Teams-Gruppe")
+Was ihr mit eurem M365 Agent baut, interessiert mich. Schreibt mir auf [LinkedIn](https://www.linkedin.com/in/danielazurwerra/), ich beisse auch nicht.
+
+![Chat mit Oskar: Auf Zuruf erstellt er das Team „Demo-M365 MCP Server“ und fasst Name, Team-ID und Owner zusammen.](/images/M365MCP_Oskar_Action.png "Oskar erstellt eine Teams-Gruppe")

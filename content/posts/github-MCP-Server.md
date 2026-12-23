@@ -1,9 +1,11 @@
 ---
-title: 'GitHub MCP Server selbst hosten — für Copilot Studio Agents'
+title: 'GitHub MCP Server für Copilot Studio Agents selbst hosten'
 date: 2026-05-20
+lastmod: 2026-12-23
 draft: false
 stufe: 3
-description: 'Wie ihr einen eigenen GitHub MCP Server in Azure Container Apps aufbaut und an Copilot Studio anbindet – ohne GitHub Copilot Lizenz. Schritt für Schritt, mit allen Stolpersteinen.'
+seotitel: 'GitHub MCP Server für Copilot Studio Agents selbst hosten'
+description: 'Eigenen GitHub MCP Server in Azure Container Apps aufbauen und mit Copilot Studio verbinden: Anleitung mit Code, Voraussetzungen und typischen Fehlern.'
 tags: ['GitHub', 'MCP', 'Copilot Studio', 'Azure Container Apps', 'GitHub App', 'Tutorial']
 categories: ['Power Platform', 'Copilot Studio', 'MCP']
 cover:
@@ -12,33 +14,34 @@ cover:
   hiddenInList: true
 ---
 
-Mein Content-Assistent Oskar sollte eigentlich nur eines tun: meine GitHub Issues und Projects pflegen, damit ich nicht ständig zwischen Repo, Backlog und Editor hin und her springe. Klingt nach "anbinden, fertig, weiter". War es nicht. Drei Stunden Anleitungen lesen, fünf Stack-Overflow-Threads, am Ende doch wieder von vorne — weil irgendwo immer ein Detail klemmt, das in keiner Doku steht.
+> **Kurz gesagt:** Ein eigener GitHub MCP Server läuft als Container in Azure Container Apps und wird in Copilot Studio als MCP-Tool mit API-Key eingebunden. Ihr braucht dafür eine GitHub App, einen Fine-Grained PAT und einen kleinen Python-Wrapper, der das Token der App alle 50 Minuten erneuert. Danach kann euer Agent mit Issues, Repos, Actions und Projects arbeiten.
 
-Damit ihr euch das spart, hier die ausführliche Variante. Mit allem, was mich aufgehalten hat.
+Mein Content-Assistent Oskar sollte eigentlich nur eines tun: meine GitHub Issues und Projects pflegen, damit ich nicht ständig zwischen Repo, Backlog und Editor hin und her springe. Klingt nach "anbinden, fertig, weiter". War es nicht. Ich habe drei Stunden Anleitungen und fünf Stack-Overflow-Threads gelesen und am Ende doch wieder von vorne angefangen, weil irgendwo ein Detail klemmte, das in keiner Doku stand.
 
-Am Ende läuft euer eigener GitHub MCP Server in Azure Container Apps, sauber verbunden mit Microsoft Copilot Studio. Ohne GitHub Copilot Lizenz, mit voller Kontrolle. Bei mir spricht Oskar inzwischen problemlos mit GitHub.
+Damit ihr euch das spart, bekommt ihr hier die ausführliche Variante mit allem, was mich aufgehalten hat.
+
+Am Ende läuft euer eigener GitHub MCP Server in Azure Container Apps und ist mit Microsoft Copilot Studio verbunden. Bei mir spricht Oskar inzwischen problemlos mit GitHub.
 
 > **Lieber Video als Text?** Den Kurz-Überblick gibt es auch bei mir auf YouTube: [Github MCP Server – Nutzung mit Copilot Custom Agent](https://www.youtube.com/watch?v=NdmYQ0zuo04). Dieser Artikel ist die Langfassung mit Code und allen Klickpfaden.
 
 ![Screenshot des fertig konfigurierten Copilot Studio Agents mit dem angebundenen MCP Tool](/images/MCP_Cover.png "Github MCP Server in Copilot Studio")
 
-# Warum überhaupt selbst hosten?
+# Warum den GitHub MCP Server selbst hosten?
 
-GitHub bietet einen offiziellen, fertig gehosteten MCP Server unter `https://api.githubcopilot.com/mcp/`. Auf den ersten Blick klingt das nach der einfachsten Lösung — URL eintragen, fertig.
+GitHub bietet einen offiziellen, fertig gehosteten MCP Server unter `https://api.githubcopilot.com/mcp/`. Das klingt nach der einfachsten Lösung: URL eintragen, fertig.
 
-Beim ersten Verbindungsversuch merkt man dann allerdings: Der GitHub Remote MCP Server verlangt eine aktive GitHub Copilot Lizenz für die OAuth-Authentifizierung. Ohne Lizenz keine Verbindung. Punkt.
+Beim ersten Verbindungsversuch per OAuth bin ich allerdings an der GitHub Copilot Lizenz hängen geblieben. Laut [GitHub-Dokumentation](https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp-in-your-ide/set-up-the-github-mcp-server) steht der Server allen GitHub-Nutzern offen, unabhängig vom Tarif. Nur einzelne Tools brauchen die passende Lizenz. Es lohnt sich also, den fertigen Server zuerst auszuprobieren.
 
-Wer also GitHub Copilot nicht im Einsatz hat — oder wer einfach selbst entscheiden möchte, was unter der Haube passiert — braucht eine Alternative. Genau die bauen wir hier: einen eigenen MCP Server in Azure Container Apps. Funktioniert mit jedem MCP-fähigen Client (Copilot Studio, Claude Desktop, VS Code, Cursor), läuft in unserer eigenen Azure-Umgebung und lässt sich beliebig erweitern.
+Wer selbst entscheiden möchte, was unter der Haube passiert, braucht eine Alternative. Deshalb bauen wir hier einen eigenen MCP Server in Azure Container Apps.
 
 Was wir davon haben:
 
-- Keine GitHub Copilot Lizenz nötig
 - Volle Kontrolle über Authentifizierung und Konfiguration
-- Funktioniert mit jedem MCP Client
+- Funktioniert mit jedem MCP-fähigen Client (Copilot Studio, Claude Desktop, VS Code, Cursor)
 - Läuft in unserer eigenen Azure-Infrastruktur
 - Beliebig erweiterbar
 
-# Architektur
+# Wie funktioniert das Setup?
 
 ```
 MCP Client (Copilot Studio, Claude Desktop, VS Code, ...)
@@ -50,31 +53,31 @@ github-mcp-server Binary (HTTP Modus, Port 8080)
 GitHub
 ```
 
-Kurze Erklärung zum Wrapper: Der offizielle `github-mcp-server` Binary akzeptiert im HTTP-Modus nur klassische PATs (`github_pat_...`) als Authorization-Token. GitHub App Installation Tokens (`ghs_...`) lehnt er kategorisch ab. Unser kleiner Python-Wrapper übernimmt die GitHub App Authentifizierung und reicht dem Binary im Hintergrund immer ein frisches Token unter.
+Kurze Erklärung zum Wrapper: Der offizielle `github-mcp-server` Binary akzeptiert im HTTP-Modus nur PATs (`ghp_...` oder `github_pat_...`) als Authorization-Token. GitHub App Installation Tokens (`ghs_...`) lehnt er ab. Unser kleiner Python-Wrapper übernimmt die GitHub App Authentifizierung und reicht dem Binary im Hintergrund immer ein frisches Token unter.
 
-# Voraussetzungen
+# Welche Voraussetzungen braucht ihr?
 
 Bevor wir starten, brauchen wir:
 
-- Einen GitHub Account mit einer **Organisation** (kein persönlicher Account – dazu gleich mehr)
+- Einen GitHub Account mit einer **Organisation** (kein persönlicher Account, dazu gleich mehr)
 - Eine Azure Subscription mit einer bestehenden Azure Container Apps Environment
 - Zugang zur GitHub Container Registry (GHCR)
 
-> **Hinweis:** Ich gehe hier den Weg über die Organisation, weil Oskar bei mir auch **GitHub Projects** pflegen soll – und Projects-Zugriff zwingt einen auf Organisations-Ebene. Wer nur Issues, Repos und Actions ansprechen will, kommt mit einem persönlichen Account aus und kann die drei folgenden Hinweise sowie alles rund um „Organization permissions" überspringen. Der Rest der Anleitung bleibt identisch.
+> **Hinweis:** Ich gehe hier den Weg über die Organisation, weil Oskar bei mir auch **GitHub Projects** pflegen soll, und Projects-Zugriff zwingt einen auf Organisations-Ebene. Wer nur Issues, Repos und Actions ansprechen will, kommt mit einem persönlichen Account aus und kann die drei folgenden Hinweise sowie alles rund um „Organization permissions" überspringen. Der Rest der Anleitung bleibt identisch.
 
-# Drei Dinge vorab, die viel Zeit sparen
+# Was solltet ihr vorher wissen?
 
 Bevor wir irgendwo klicken, drei Punkte, die ich auf die harte Tour gelernt habe:
 
-> **Hinweis 1:** Die GitHub App muss auf Organisations-Ebene erstellt werden. Eine App, die im persönlichen Account angelegt wird, kommt nicht an Organisations-Repos – auch nicht, wenn ihr Owner der Organisation seid.
+> **Hinweis 1:** Die GitHub App muss auf Organisations-Ebene erstellt werden. Eine App, die im persönlichen Account angelegt wird, kommt nicht an Organisations-Repos, auch nicht, wenn ihr Owner der Organisation seid.
 
 > **Hinweis 2:** Der PAT muss auf die Organisation ausgestellt sein. Ein Fine-Grained PAT mit Resource Owner = persönlicher Account hat keinen Zugriff auf Organisations-Repos und Projects.
 
 > **Hinweis 3:** Alle relevanten Repos und Projects müssen in der Organisation liegen. Persönliche User-Repos und Organisations-Repos lassen sich nicht mit demselben PAT abdecken.
 
-Wer das verinnerlicht hat – auf geht's.
+Alles klar? Auf geht's.
 
-# GitHub App in der Organisation erstellen
+# Schritt 1: GitHub App in der Organisation erstellen
 
 Als erstes erstellen wir eine GitHub App in unserer Organisation. Dazu gehen wir wie folgt vor:
 
@@ -92,7 +95,7 @@ Auf der Folgeseite füllen wir folgende Felder aus:
 | **Homepage URL** | eure Website (oder einfach das Org-Repo) |
 | **Webhook** | das **Active**-Häkchen entfernen |
 
-Den ganzen Block unter **Identifying and authorizing users** (Callback URL, Device Flow, User Authorization) können wir überspringen – wir machen App-to-App Auth, da loggt sich niemand ein.
+Den ganzen Block unter **Identifying and authorizing users** (Callback URL, Device Flow, User Authorization) können wir überspringen. Wir machen App-to-App Auth, da loggt sich niemand ein.
 
 Bei den **Repository permissions** brauchen wir:
 
@@ -114,24 +117,24 @@ Bei **Where can this GitHub App be installed?** wählen wir **Only on this accou
 ![Ausgefüllte Permissions-Sektion der GitHub App.](/images/MCP_App_Permissions.png "Permissions")
 
 
-Anschliessend ganz unten auf **Create GitHub App** klicken. Die App-Konfigurationsseite öffnet sich – und schon haben wir die App.
+Anschliessend ganz unten auf **Create GitHub App** klicken. Die App-Konfigurationsseite öffnet sich, und schon haben wir die App.
 
-# Private Key generieren
+# Schritt 2: Private Key generieren
 
 Wir bleiben auf der App-Konfigurationsseite (falls nicht: **Org Settings → Developer settings → GitHub Apps → unsere App → Edit**) und scrollen runter bis zum Abschnitt **Private keys**. Dort klicken wir auf **Generate a private key**.
 
 GitHub lädt automatisch eine `.pem`-Datei herunter.
 
-> **Hinweis:** Die `.pem`-Datei kann nicht erneut heruntergeladen werden. Bitte sicher aufbewahren – ist sie weg, müssen wir einen neuen Key generieren.
+> **Hinweis:** Die `.pem`-Datei kann nicht erneut heruntergeladen werden. Bitte sicher aufbewahren. Ist sie weg, müssen wir einen neuen Key generieren.
 
 Was wir uns notieren:
 
 - **App ID** (steht ganz oben auf der App-Seite, eine Zahl)
 - Den Pfad zur `.pem`-Datei
 
-![PLATZHALTER: Bereich "Private keys" mit dem "Generate a private key"-Button und/oder oben die App ID.](/images/MCP_PrivateKey.png "Private Key")
+![Abschnitt "Private keys" in den Einstellungen der GitHub App mit dem Button "Generate a private key".](/images/MCP_PrivateKey.png "Private Key")
 
-# GitHub App in der Organisation installieren
+# Schritt 3: GitHub App in der Organisation installieren
 
 Die App existiert jetzt, ist aber noch nicht in der Organisation installiert. Das holen wir nach.
 
@@ -147,7 +150,7 @@ Die Zahl am Ende ist unsere **Installation ID**. Auch die notieren wir uns.
 
 ![Browser-Adressleiste mit markierter Installation ID nach der Installation.](/images/MCP_InstallationID.png " Installation ID")
 
-# Fine-Grained PAT erstellen
+# Schritt 4: Fine-Grained PAT erstellen
 
 Bevor wir loslegen, eine wichtige Voraussetzung:
 
@@ -163,7 +166,7 @@ Die Felder füllen wir wie folgt:
 |---|---|
 | **Token name** | `meine-org-mcp-server` |
 | **Expiration** | 1 year (oder kürzer, je nach Policy) |
-| **Resource owner** | unsere Organisation (Dropdown – nicht der persönliche Account!) |
+| **Resource owner** | unsere Organisation (Dropdown, nicht der persönliche Account!) |
 | **Repository access** | All repositories |
 
 **Repository permissions:**
@@ -183,13 +186,13 @@ Die Felder füllen wir wie folgt:
 
 Anschliessend auf **Generate token** klicken.
 
-> **Hinweis:** Der PAT wird genau einmal angezeigt. Bitte sofort kopieren und sicher ablegen – ist der Tab erst zu, hilft nur noch ein neuer Token.
+> **Hinweis:** Der PAT wird genau einmal angezeigt. Bitte sofort kopieren und sicher ablegen. Ist der Tab erst zu, hilft nur noch ein neuer Token.
 
 ![Erfolgsseite mit generiertem PAT.](/images/MCP_PAT_generated.png "PAT generiert")
 
-# Wrapper-Code erstellen
+# Schritt 5: Wrapper-Code erstellen
 
-Jetzt wird es technisch. Wir brauchen fünf Dateien in folgender Struktur:
+Jetzt wird es technisch. Wir brauchen diese Dateien in folgender Struktur:
 
 ```
 github-mcp-wrapper/
@@ -204,7 +207,7 @@ github-mcp-wrapper/
 └── README.md
 ```
 
-> **Hinweis:** Den Code gibt es auch im Repository auf GitHub: [github-mcp-wrapper Repository](https://github.com/d-zurwerra/github-mcp-wrapper) – wer nicht alles selbst tippen möchte, kann sich das einfach klonen.
+> **Hinweis:** Den Code gibt es auch auf GitHub, unter MIT-Lizenz: [github-mcp-wrapper Repository](https://github.com/TheRaccoonWay/github-mcp-wrapper). Wer nicht alles selbst tippen möchte, klont sich das Repo.
 
 ## `requirements.txt`
 
@@ -241,7 +244,7 @@ CMD ["python", "-u", "app/main.py"]
 
 ## `app/main.py`
 
-Das Skript holt das Installation Token von der GitHub App, startet den `github-mcp-server` und rotiert das Token alle 50 Minuten. Hier muss ich ehrlich sein: Beim Python-Teil war Claude eine echte Hilfe – ich bin nicht der Coder. Aber das Ergebnis tut, was es soll.
+Das Skript holt das Installation Token von der GitHub App, startet den `github-mcp-server` und rotiert das Token alle 50 Minuten. Beim Python-Teil war Claude eine echte Hilfe, denn ich bin nicht der Coder. Das Ergebnis tut, was es soll.
 
 ```python
 #!/usr/bin/env python3
@@ -384,19 +387,19 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
 ```
 
-# Repository anlegen und Code pushen
+# Schritt 6: Repository anlegen und Code pushen
 
-Jetzt brauchen wir ein Zuhause für den Code. In der Organisation klicken wir oben rechts auf **+** und wählen **New repository**. Als Name nehmen wir z.B. `github-mcp-wrapper`. Wichtig: **Private** auswählen – wir wollen den Wrapper-Code nicht öffentlich liegen haben. Beim Erstellen aktivieren wir noch **Add .gitignore** mit dem Template **Python** und klicken auf **Create repository**.
+Jetzt brauchen wir ein Zuhause für den Code. In der Organisation klicken wir oben rechts auf **+** und wählen **New repository**. Als Name nehmen wir z.B. `github-mcp-wrapper`. Am besten **Private** auswählen, denn euer eigenes Setup muss nicht öffentlich liegen. Beim Erstellen aktivieren wir noch **Add .gitignore** mit dem Template **Python** und klicken auf **Create repository**.
 
-Anschliessend klonen wir das Repo lokal, legen die fünf Dateien in der oben gezeigten Struktur ab, committen und pushen.
+Anschliessend klonen wir das Repo lokal, legen die Dateien in der oben gezeigten Struktur ab, committen und pushen.
 
-Sobald wir nach `main` pushen, läuft die GitHub Action automatisch los, baut das Image und pusht es nach GHCR. Beim ersten Mal lohnt sich ein Blick in den Reiter **Actions** – falls dort etwas rot ist, klemmt es noch und Azure würde später nichts ziehen können.
+Sobald wir nach `main` pushen, läuft die GitHub Action automatisch los, baut das Image und pusht es nach GHCR. Beim ersten Mal lohnt sich ein Blick in den Reiter **Actions**. Falls dort etwas rot ist, klemmt es noch und Azure würde später nichts ziehen können.
 
 ![Actions-Tab des Repos mit einem grünen Build – der "es funktioniert"-Beweis.](/images/MCP_Actions_Build.png "GitHub Actions Build")
 
-> **Hinweis zum CI/CD-Prinzip:** GitHub Actions baut das Image und pusht es nach GHCR. Azure Container Apps zieht das Image direkt von GHCR – GitHub pusht nichts nach Azure. Nach einem neuen Build erstellen wir in ACA einfach eine neue Revision.
+> **Hinweis zum CI/CD-Prinzip:** GitHub Actions baut das Image und pusht es nach GHCR. Azure Container Apps zieht das Image direkt von GHCR, GitHub pusht nichts nach Azure. Nach einem neuen Build erstellen wir in ACA eine neue Revision.
 
-# Azure Container App erstellen
+# Schritt 7: Azure Container App erstellen
 
 Jetzt nach Azure. Wir öffnen **portal.azure.com**, loggen uns ein und tippen in die Suchleiste oben **Container Apps**. Dort klicken wir oben links auf **+ Create** und wählen **Container App**.
 
@@ -411,7 +414,7 @@ Jetzt nach Azure. Wir öffnen **portal.azure.com**, loggen uns ein und tippen in
 
 ## Container
 
-Hier wird es spannend, weil wir das Image aus GHCR ziehen.
+Das Image ziehen wir aus GHCR. Dafür füllen wir diese Felder aus:
 
 | Feld | Wert |
 |---|---|
@@ -422,13 +425,13 @@ Hier wird es spannend, weil wir das Image aus GHCR ziehen.
 | **Registry password** | ein GitHub PAT mit Scope `read:packages` |
 | **Image and tag** | `<username>/<repo-name>:latest` |
 
-> **Hinweis:** Im Feld **Image and tag** tragen wir **nur** `<username>/<repo-name>:latest` ein – **ohne** `ghcr.io/` davor. Der Login Server liefert das Präfix bereits. Andernfalls entsteht `ghcr.io/ghcr.io/...` und Azure beschwert sich mit einer entsprechenden Fehlermeldung. Diese Falle hat mich überraschend lange aufgehalten.
+> **Hinweis:** Im Feld **Image and tag** tragen wir **nur** `<username>/<repo-name>:latest` ein, **ohne** `ghcr.io/` davor. Der Login Server liefert das Präfix bereits. Andernfalls entsteht `ghcr.io/ghcr.io/...` und Azure beschwert sich mit einer entsprechenden Fehlermeldung. Diese Falle hat mich überraschend lange aufgehalten.
 
 ![Korrekt ausgefülltes Container-Formular mit dem richtigen Image-Pfad.](/images/MCP_Azure_Container.png "Container-Formular")
 
 ## Environment Variables
 
-Diese Variablen brauchen wir – Achtung beim Private Key, der ist ein Sonderfall.
+Diese Variablen brauchen wir. Achtung beim Private Key, der ist ein Sonderfall.
 
 | Name | Wert |
 |---|---|
@@ -452,9 +455,9 @@ Diese Variablen brauchen wir – Achtung beim Private Key, der ist ein Sonderfal
 | **Ingress type** | HTTP |
 | **Target port** | `8080` |
 
-Unten auf **Review + create** klicken, dann auf **Create**. Azure deployt jetzt unsere App – das dauert je nach Tag und Wetterlage zwei bis fünf Minuten.
+Unten auf **Review + create** klicken, dann auf **Create**. Azure deployt jetzt unsere App. Das dauert je nach Tag und Wetterlage zwei bis fünf Minuten.
 
-# Endpoint testen
+# Schritt 8: Endpoint testen
 
 Bevor wir Copilot Studio (und damit Oskar) einbinden, prüfen wir kurz, ob der Server überhaupt antwortet. Die ACA-URL finden wir auf der **Overview**-Seite der Container App ganz oben rechts unter `Application Url`.
 
@@ -467,7 +470,7 @@ curl -X POST https://<eure-aca-url>/mcp \
 
 Wenn alles passt, kommt JSON mit einer Liste aller verfügbaren MCP Tools zurück. Falls nicht: einmal in die Logs schauen unter **ca-mcp-github → Monitoring → Log stream**. Da steht meistens schon, was klemmt.
 
-# Copilot Studio verbinden
+# Schritt 9: Copilot Studio verbinden
 
 Der letzte Schritt. Wir öffnen **make.powerapps.com** (oder direkt `copilotstudio.microsoft.com`), wählen unseren Agent aus, gehen oben auf den Reiter **Tools** und klicken auf **+ Add a tool**. In der Auswahl wählen wir **Model Context Protocol (MCP)**.
 
@@ -486,13 +489,13 @@ Die Felder füllen wir wie folgt:
 | **Header name** | `Authorization` |
 | **API Key value** | `Bearer github_pat_...` |
 
-> **Hinweis:** Im Feld **API Key value** muss `Bearer ` (mit Leerzeichen!) **vor** dem PAT stehen. Copilot Studio übernimmt den Wert 1:1 als Header – es ergänzt kein automatisches `Bearer ` davor. Also **nicht** nur `github_pat_xxx`, sondern `Bearer github_pat_xxx`. Wenn die Tools nach dem Speichern nicht aufgelöst werden, ist das in den meisten Fällen die Ursache. Auch dieser Punkt hat mich Zeit gekostet.
+> **Hinweis:** Im Feld **API Key value** muss `Bearer ` (mit Leerzeichen!) **vor** dem PAT stehen. Copilot Studio übernimmt den Wert 1:1 als Header und ergänzt kein automatisches `Bearer ` davor. Also **nicht** nur `github_pat_xxx`, sondern `Bearer github_pat_xxx`. Wenn die Tools nach dem Speichern nicht aufgelöst werden, ist das in den meisten Fällen die Ursache. Auch dieser Punkt hat mich Zeit gekostet.
 
 Nach dem Speichern dauert es ein paar Sekunden, dann werden alle Tools automatisch in der Liste aufgelöst. Falls nicht: einmal neu laden, dann in Azure und Copilot Studio in die Logs schauen.
 
 ![Konfigurierter MCP-Server in Copilot Studio mit aufgelöster Tool-Liste.](/images/MCP_CopilotStudio_Tools.png "Tools aufgelöst")
 
-# Teams Connection zurücksetzen (falls nötig)
+# Schritt 10: Teams Connection zurücksetzen (falls nötig)
 
 Wer den Agent in Microsoft Teams nutzt, kennt vielleicht das Phänomen: Nach einer Konfigurationsänderung verwendet der Bot trotzdem noch den alten Token. Teams cached den Conversation State. Die Lösung ist ein kurzer Befehl im Teams-Chat mit dem Bot:
 
@@ -504,9 +507,9 @@ Damit ist der Cache geleert und die neue Konfiguration greift sofort.
 
 **FERTIG**
 
-Das war's. Wir haben einen eigenen GitHub MCP Server, der in Azure läuft, von Copilot Studio aus erreichbar ist – und das ohne GitHub Copilot Lizenz.
+Wir haben einen eigenen GitHub MCP Server, der in Azure läuft und von Copilot Studio aus erreichbar ist.
 
-# Warum GitHub App UND PAT?
+# Warum braucht es GitHub App UND PAT?
 
 Klingt erstmal überflüssig, hat aber einen Grund.
 
@@ -514,33 +517,61 @@ Die GitHub App löst das Token-Ablauf-Problem: sie generiert kurzlebige Installa
 
 Den PAT brauchen wir aus einem rein technischen Grund: Der `github-mcp-server` Binary akzeptiert im HTTP-Modus nur PATs (`github_pat_...`). Installation Tokens (`ghs_...`) lehnt er ab. Der PAT übernimmt dabei zwei Aufgaben gleichzeitig:
 
-1. **Endpoint-Schutz** – wer den PAT nicht kennt, kommt nicht an den MCP Server
-2. **GitHub-API-Fallback** – der Server kann ihn theoretisch auch für API-Calls nutzen
+1. **Endpoint-Schutz:** Wer den PAT nicht kennt, kommt nicht an den MCP Server
+2. **GitHub-API-Fallback:** Der Server kann ihn theoretisch auch für API-Calls nutzen
 
-Teams sieht von der GitHub App übrigens gar nichts. Was Teams (bzw. Copilot Studio) braucht, ist ausschliesslich der PAT als Bearer Token. Die GitHub App ist eine reine Backend-Mechanik im Wrapper – wichtig wegen des Repo-Zugriffs, nicht wegen Teams.
+Teams sieht von der GitHub App nichts. Teams (bzw. Copilot Studio) braucht nur den PAT als Bearer Token. Die GitHub App arbeitet im Wrapper und regelt den Repo-Zugriff.
 
-# Stolpersteine im Überblick
+# Typische Fehler und ihre Lösung
 
-Falls ihr irgendwo hängt, hier nochmal eine Sammlung an Dingen, die mich überrascht haben:
+Falls ihr irgendwo hängt, hier nochmal die Stolpersteine gesammelt:
 
-- **Binary-Dateiname.** Das Release heisst `github-mcp-server_Linux_x86_64.tar.gz` – grosses **L** in `Linux`, `x86_64` statt `amd64`. Falscher Name = 404 im Build.
-- **HTTP-Modus Flags.** `--port` funktioniert. `--host` gibt es nicht (Server lauscht automatisch auf `0.0.0.0`). `--auth-token` gibt es auch nicht – der Token-Schutz läuft über die Env-Variable `GITHUB_MCP_SERVER_AUTH_TOKEN`.
-- **Authentifizierung.** Der Server akzeptiert im HTTP-Modus nur echte GitHub Tokens (`ghp_...` oder `github_pat_...`). Eigene zufällige Bearer-Tokens werden mit `bad request: Authorization header is badly formatted` abgelehnt.
-- **GitHub App auf persönlichem Account.** Sieht nach einem funktionierenden Setup aus – tut aber nicht. Auch wenn ihr Owner der Organisation seid: persönliche Apps kommen nicht an Org-Repos.
-- **PAT mit persönlichem Resource Owner.** Gleiche Geschichte. Resource Owner muss die Organisation sein. Falls die Orga das verbietet: zuerst in den Org-Einstellungen Fine-Grained PATs aktivieren.
-- **Repos und Projects in der Organisation.** Persönliche User-Repos und Organisations-Repos lassen sich nicht mit einem PAT abdecken. Bestehende Repos können über **Repo → Settings → Danger Zone → Transfer repository** in die Org geschoben werden. **GitHub Projects lassen sich nicht transferieren** – die müssen in der Org neu angelegt werden.
-- **Markdown-Rendering.** Manche Editoren machen aus Underscores in URLs Kursivschrift. Wenn der Download-Link plötzlich nicht mehr geht: im Raw-View prüfen.
+## Warum löst Copilot Studio die Tools nicht auf?
 
-# Umgebungsvariablen-Übersicht
+Meistens fehlt das `Bearer ` (mit Leerzeichen) vor dem PAT. **Lösung:** Im Feld **API Key value** muss `Bearer github_pat_...` stehen. Copilot Studio ergänzt das nicht von selbst.
+
+## Warum findet Azure das Image nicht?
+
+`ghcr.io` steht doppelt im Pfad. **Lösung:** Im Feld **Image and tag** nur `<username>/<repo-name>:latest` eintragen, der Login Server liefert das Präfix.
+
+## Warum wird der Private Key nicht akzeptiert?
+
+Der PEM-Key ist mehrzeilig, und als normale Env-Variable gehen die Zeilenumbrüche verloren. **Lösung:** Den Key als ACA Secret anlegen und in der Env-Variable darauf verweisen.
+
+## Warum kommt „Authorization header is badly formatted“?
+
+Der Server akzeptiert im HTTP-Modus nur echte GitHub Tokens (`ghp_...` oder `github_pat_...`). Eigene zufällige Bearer-Tokens lehnt er mit dieser Meldung ab. **Lösung:** Den Fine-Grained PAT verwenden.
+
+## Warum bricht der Build mit 404 ab?
+
+Der Dateiname stimmt nicht. **Lösung:** Das Release heisst `github-mcp-server_Linux_x86_64.tar.gz`, mit grossem **L** in `Linux` und `x86_64` statt `amd64`. Manche Editoren machen ausserdem aus Underscores in URLs Kursivschrift. Dann hilft ein Blick in den Raw-View.
+
+## Warum startet der Server mit `--host` oder `--auth-token` nicht?
+
+Beide Flags gibt es nicht. **Lösung:** Nur `--port` verwenden. Der Server lauscht automatisch auf `0.0.0.0`, und der Token-Schutz läuft über die Env-Variable `GITHUB_MCP_SERVER_AUTH_TOKEN`.
+
+## Warum sieht der Agent meine Repos oder Projects nicht?
+
+App, PAT, Repos und Projects müssen zur selben Organisation gehören. Persönliche GitHub Apps kommen nicht an Org-Repos, auch wenn ihr Owner der Organisation seid. **Lösung:**
+
+- Die GitHub App in der Organisation anlegen.
+- Beim PAT die Organisation als Resource Owner wählen. Falls die Orga das verbietet: zuerst in den Org-Einstellungen Fine-Grained PATs aktivieren.
+- Bestehende Repos über **Repo → Settings → Danger Zone → Transfer repository** in die Org schieben. **GitHub Projects lassen sich nicht transferieren**, die müssen in der Org neu angelegt werden.
+
+## Warum nutzt der Bot in Teams noch den alten Token?
+
+Teams merkt sich den Conversation State. **Lösung:** Im Teams-Chat mit dem Bot `/debug clearstate` eingeben.
+
+# Welche Umgebungsvariablen braucht der Server?
 
 | Variable | Beschreibung |
 |---|---|
 | `GITHUB_APP_ID` | GitHub App ID (Zahl) |
-| `GITHUB_APP_PRIVATE_KEY` | RSA Private Key (PEM) – als ACA Secret speichern |
+| `GITHUB_APP_PRIVATE_KEY` | RSA Private Key (PEM), als ACA Secret speichern |
 | `GITHUB_INSTALLATION_ID` | App Installation ID |
-| `GITHUB_MCP_SERVER_AUTH_TOKEN` | Fine-Grained PAT – Endpoint-Schutz und API-Fallback |
-| `GITHUB_PERSONAL_ACCESS_TOKEN` | Fine-Grained PAT – wird vom Wrapper an den Server gereicht |
-| `MCP_AUTH_TOKEN` | Fine-Grained PAT – wird intern vom Wrapper verwendet |
+| `GITHUB_MCP_SERVER_AUTH_TOKEN` | Fine-Grained PAT, Endpoint-Schutz und API-Fallback |
+| `GITHUB_PERSONAL_ACCESS_TOKEN` | Fine-Grained PAT, wird vom Wrapper an den Server gereicht |
+| `MCP_AUTH_TOKEN` | Fine-Grained PAT, wird intern vom Wrapper verwendet |
 | `GITHUB_TOOLSETS` | aktivierte Tool-Gruppen (Standard: `repos,issues,actions,projects`) |
 | `MCP_PORT` | Port des MCP Servers (Standard: `8080`) |
 
@@ -551,8 +582,10 @@ Falls ihr irgendwo hängt, hier nochmal eine Sammlung an Dingen, die mich überr
 - **Webhook-basierter Restart:** Statt fix alle 50 Minuten zu rotieren, wäre eine Token-Erneuerung knapp vor Ablauf eleganter.
 - **Mehr Tools:** Aktuell habe ich `repos,issues,actions,projects` aktiviert. Je nach Use Case lassen sich noch weitere Toolsets ergänzen.
 
-Bei mir spricht Oskar inzwischen ohne Murren mit GitHub – triagiert neue Issues, fasst Threads zusammen und legt Projects-Einträge an, ohne dass ich GitHub überhaupt aufmachen muss. Genau dafür hat sich der Aufwand gelohnt.
+Bei mir spricht Oskar inzwischen ohne Murren mit GitHub. Er triagiert neue Issues, fasst Threads zusammen und legt Projects-Einträge an, ohne dass ich GitHub aufmachen muss. Dafür hat sich der Aufwand gelohnt.
 
-Was ihr mit eurem MCP Server macht, würde mich interessieren – schreibt mir gerne auf [LinkedIn](https://www.linkedin.com/in/danielazurwerra/), woran ihr arbeitet. Ich beisse auch nicht.
+Euer Agent soll auch mit Teams, SharePoint und Planner arbeiten? Dann schaut euch die Anleitung zum [M365 MCP Server mit Managed Identity und OAuth](/posts/m365-mcp-server-oauth/) an.
 
-![Abschlussbild – Oskar in Aktion, z.B. beim Zusammenfassen eines Issues oder Anlegen eines Project-Eintrags.](/images/MCP_Oskar_Action.png "Oskar in Aktion")
+Was ihr mit eurem MCP Server macht, würde mich interessieren. Schreibt mir gerne auf [LinkedIn](https://www.linkedin.com/in/danielazurwerra/), woran ihr arbeitet. Ich beisse auch nicht.
+
+![Teams-Chat mit Oskar: Er schlägt eine Content-Idee vor, übernimmt eine Änderung und legt sie als Issue #120 im Video-Projekt an.](/images/MCP_Oskar_Action.png "Oskar in Aktion")

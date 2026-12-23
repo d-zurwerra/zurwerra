@@ -1,6 +1,7 @@
 ---
 title: "LinkedIn Custom Connector"
-description: "LinkedIn-Posts direkt aus Power Automate erstellen."
+seotitel: "LinkedIn Custom Connector für Power Automate"
+description: "Fertige Solution für Power Automate: LinkedIn-Posts und Artikel-Links mit Vorschaukarte erstellen, mit einfacher Aktion ohne JSON."
 weight: 4
 repo: https://github.com/d-zurwerra/LinkedIn-CustomConnector
 kann:
