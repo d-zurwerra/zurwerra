@@ -41,6 +41,7 @@
   }
   .banner {
     width: 100%;
+    height: auto;
     border-radius: 16px;
     display: block;
     margin-bottom: 28px;
@@ -105,7 +106,7 @@
 <body>
   <main class="card">
     {{ with .Resources.GetMatch "images/*" }}
-      <img class="banner" src="{{ .RelPermalink }}" alt="Oskar, das Maskottchen von The Raccoon Way">
+      <img class="banner" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Oskar, das Maskottchen von The Raccoon Way">
     {{ end }}
     <h1>The Raccoon Way</h1>
     <p class="tagline">From No-Code to No-Limits</p>
