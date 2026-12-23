@@ -1,0 +1,32 @@
+{{ define "main" }}
+<a class="zurueck" href="/">← Zurück zur Startseite</a>
+<h1>{{ .Title }}</h1>
+<input id="q" type="search" aria-label="Suchbegriff" placeholder="z. B. SharePoint oder MCP">
+<div class="chips">{{ range slice (slice "" "Alles") (slice "video" "Videos") (slice "news" "Raccoon News") (slice "talk" "Raccoon Talks") (slice "artikel" "Artikel") (slice "werkzeug" "Werkzeuge") }}<button class="chip" data-art="{{ index . 0 }}" aria-pressed="false">{{ index . 1 }}</button>{{ end }}</div>
+<p id="treffer" class="lead" aria-live="polite"></p>
+<div class="grid" id="liste">
+{{ $marken := dict "1" "Stufe 1" "2" "Stufe 2" "3" "Stufe 3" "news" "Raccoon News" "talk" "Raccoon Talk" "intro" "Kennenlernen" }}
+{{ range hugo.Data.videos }}<div data-art="video {{ .stufe }}" data-text="{{ lower .titel }}">{{ partial "video.html" (dict "video" . "marke" (index $marken .stufe)) }}</div>
+{{ end }}{{ range where site.RegularPages "Section" "posts" }}{{ if .Params.tags }}<div data-art="artikel" data-text="{{ lower (printf "%s %s %s" .Title .Description (delimit .Params.tags " ")) }}">{{ partial "artikel-karte.html" . }}</div>
+{{ end }}{{ end }}{{ range (where site.RegularPages "Section" "werkzeuge").ByWeight }}<div data-art="werkzeug" data-text="{{ lower (printf "%s %s %s" .Title .Description (delimit .Params.kann " ")) }}">{{ partial "werkzeug.html" . }}</div>
+{{ end }}</div>
+<script>
+const param = new URLSearchParams(location.search), feld = document.getElementById('q');
+const karten = [...document.querySelectorAll('#liste>div')], chips = [...document.querySelectorAll('.chip[data-art]')];
+let art = param.get('art') || '';
+feld.value = param.get('q') || '';
+function suchen() {
+  const worte = feld.value.toLowerCase().split(/\s+/).filter(Boolean);
+  let n = 0;
+  for (const k of karten) {
+    const passt = (!art || k.dataset.art.split(' ').includes(art)) && worte.every(w => k.dataset.text.includes(w));
+    k.hidden = !passt; n += passt;
+  }
+  chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.art === art));
+  document.getElementById('treffer').textContent = n ? n + ' Treffer' : 'Nichts gefunden. Probier einen kürzeren Begriff.';
+}
+feld.oninput = suchen;
+chips.forEach(c => c.onclick = () => { art = c.dataset.art; suchen(); });
+suchen();
+</script>
+{{ end }}

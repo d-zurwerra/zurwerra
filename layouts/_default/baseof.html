@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="de">
+<head>
+{{ partial "head.html" . }}
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<div class="wrap">
+{{ partial "kopf.html" . }}
+<main id="inhalt">{{ block "main" . }}{{ end }}</main>
+<footer class="fuss"><span>&copy; {{ now.Format "2006" }} The Raccoon Way</span>{{ range site.Menus.footer }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}</footer>
+</div>
+</body>
+</html>

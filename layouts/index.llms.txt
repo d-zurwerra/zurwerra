@@ -3,8 +3,16 @@
 > {{ site.Params.description }} Autorin: {{ site.Params.author }}. Sprache: Deutsch.
 
 ## Artikel
-{{ range where site.RegularPages "Section" "posts" -}}
+{{ range where (where site.RegularPages "Section" "posts") "Params.tags" "ne" nil -}}{{ if .Params.tags -}}
 - [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . }}{{ end }}
+{{ end }}{{ end }}
+## Werkzeuge
+{{ range (where site.RegularPages "Section" "werkzeuge").ByWeight -}}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
+{{ end }}
+## Videos
+{{ range hugo.Data.videos -}}
+- [{{ .titel }}](https://www.youtube.com/watch?v={{ .id }})
 {{ end }}
 ## Mehr
 - [Über mich]({{ site.Home.Permalink }}posts/ueber-mich/)

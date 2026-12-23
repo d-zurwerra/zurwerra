@@ -1,6 +1,6 @@
 ---
 title: "Links"
-description: ""
+description: "Blog, YouTube, LinkedIn, GitHub und Sessions von The Raccoon Way auf einen Blick."
 date: 2026-09-24
 draft: false
 links:

@@ -1,0 +1,128 @@
+[
+  {
+    "id": "X47vhIWzVwI",
+    "titel": "Mein Environment-Inventory kann jetzt Backup und Restore (Teil 2)",
+    "datum": "2026-12-04",
+    "stufe": "2"
+  },
+  {
+    "id": "--nCte8kNO4",
+    "titel": "Raccoon News #2: Power Automate schaltet “Describe it to design it” ab",
+    "datum": "2026-11-19",
+    "stufe": "news"
+  },
+  {
+    "id": "Q5FDbX8fue4",
+    "titel": "Inventur per Pipeline: Meine Power-Platform-Umgebungen im Überblick (Teil 1)",
+    "datum": "2026-11-17",
+    "stufe": "2"
+  },
+  {
+    "id": "TsaqKEyQJiM",
+    "titel": "Nie wieder 25 Controls umändern – Mein tool Zur PowerApps Personalisierung",
+    "datum": "2026-11-04",
+    "stufe": "1"
+  },
+  {
+    "id": "E4-vmfiCn_k",
+    "titel": "Raccoon News #1: Unmanaged Dev-Umgebungen sind deprecated",
+    "datum": "2026-10-31",
+    "stufe": "news"
+  },
+  {
+    "id": "X56HczbZ0_A",
+    "titel": "Von der Dev-Umgebung zu Test und Prod: Solutions per Pipeline weitergeben (Teil 4)",
+    "datum": "2026-10-22",
+    "stufe": "2"
+  },
+  {
+    "id": "4W3kkFbptEo",
+    "titel": "Vom Antrag zur fertigen Dev-Umgebung, jetzt mit eigenem Publisher, Prefix und Default Solution!",
+    "datum": "2026-09-30",
+    "stufe": "2"
+  },
+  {
+    "id": "PxtiF7lweP0",
+    "titel": "Power Automate trifft Azure DevOps: Vom Antrag zur fertigen Dev-Umgebung (Teil 2)",
+    "datum": "2026-09-24",
+    "stufe": "2"
+  },
+  {
+    "id": "FDDIJ4dEXkA",
+    "titel": "Wie ich Entwicklungsumgebungs-Anfragen mit Power Automate automatisiere (Teil 1)",
+    "datum": "2026-09-18",
+    "stufe": "2"
+  },
+  {
+    "id": "M4-AMqKbygM",
+    "titel": "Request Files automatisieren: Uploads von außen – Forms bis SharePoint (ohne Gastzugang)",
+    "datum": "2026-08-13",
+    "stufe": "1"
+  },
+  {
+    "id": "9E-CrDE9-6c",
+    "titel": "Audiofile auswerten mit Whisper & GPT-5-nano: Transkript, Analyse, SharePoint – fertig",
+    "datum": "2026-08-07",
+    "stufe": "3"
+  },
+  {
+    "id": "Zr7Jym2LM2Y",
+    "titel": "Attachment aus Power Apps per Flow in SharePoint ablegen – ohne Formular, ohne graue Haare",
+    "datum": "2026-07-29",
+    "stufe": "1"
+  },
+  {
+    "id": "1HfDlisvlsc",
+    "titel": "M365 MCP Server mit OAuth",
+    "datum": "2026-07-02",
+    "stufe": "3"
+  },
+  {
+    "id": "YFCJedK24vg",
+    "titel": "Copilot Cowork aktivieren (oder: warum es nicht einfach auftaucht)",
+    "datum": "2026-06-04",
+    "stufe": "1"
+  },
+  {
+    "id": "NdmYQ0zuo04",
+    "titel": "Github MCP Server – Nutzung mit Copilot Custom Agent",
+    "datum": "2026-05-14",
+    "stufe": "3"
+  },
+  {
+    "id": "eGGHAmos3TM",
+    "titel": "ECS - ein persönlicher Rückblick auf 3 Jahre ECS",
+    "datum": "2026-05-12",
+    "stufe": "talk"
+  },
+  {
+    "id": "gHTNNAhgwYg",
+    "titel": "ECS 2026 - Meine persönlichen Tech Highlights",
+    "datum": "2026-05-07",
+    "stufe": "talk"
+  },
+  {
+    "id": "LCyUPY8bnFM",
+    "titel": "Custom Connector vs  MCP Server",
+    "datum": "2026-04-30",
+    "stufe": "3"
+  },
+  {
+    "id": "a55w1p-bTMc",
+    "titel": "Von der Idee zum GitHub Issue – mein Content-Assistent \"Oskar\" in Aktion",
+    "datum": "2026-04-23",
+    "stufe": "3"
+  },
+  {
+    "id": "DJ8GEC1cYsc",
+    "titel": "Kein Lernpartner? Dieser KI-Agent übernimmt den Job",
+    "datum": "2026-04-16",
+    "stufe": "1"
+  },
+  {
+    "id": "JFhKWuCysrw",
+    "titel": "Hallo, ich bin Daniela — willkommen bei The Raccoon Way!",
+    "datum": "2026-04-14",
+    "stufe": "intro"
+  }
+]

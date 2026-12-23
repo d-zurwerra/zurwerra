@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{ $artikel := and (eq .Section "posts") .Params.tags }}
+<article class="artikel">
+{{ if $artikel }}<a class="zurueck" href="/posts/">← Alle Artikel</a>{{ else }}<a class="zurueck" href="/">← Zurück zur Startseite</a>{{ end }}
+<h1>{{ .Title }}</h1>
+{{ if $artikel }}<p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01.2006" }}</time> · {{ .ReadingTime }} Min. Lesezeit · {{ site.Params.author }}</p>{{ end }}
+{{ with .Params.cover }}{{ partial "bild.html" (dict "src" .image "alt" .alt "class" "cover") }}{{ end }}
+{{ $inhalt := .Content }}{{ if in $inhalt "<h1" }}{{ range slice 5 4 3 2 1 }}{{ $inhalt = replaceRE (printf "<(/?)h%d([ >])" .) (printf "<${1}h%d${2}" (add . 1)) $inhalt }}{{ end }}{{ end -}}
+<div class="text">{{ $inhalt | safeHTML }}</div>
+{{ if $artikel }}<div class="chips">{{ range .GetTerms "tags" }}<a class="chip" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</div>{{ end }}
+</article>
+{{ $seite := . }}{{ range where site.RegularPages "Section" "werkzeuge" }}{{ if and .Params.artikel (eq (site.GetPage .Params.artikel) $seite) }}
+<h2>Dazu passend</h2><div class="grid">{{ partial "werkzeug.html" . }}{{ range where hugo.Data.videos "id" "in" .Params.videos }}{{ partial "video.html" (dict "video" . "marke" "Video") }}{{ end }}</div>{{ end }}{{ end }}
+{{ if findRE "<pre" .Content 1 }}<script>
+document.querySelectorAll('.text pre').forEach(pre => {
+  const huelle = pre.closest('.highlight') || pre, knopf = document.createElement('button');
+  knopf.className = 'kopieren'; knopf.textContent = 'Kopieren';
+  const code = pre.innerText;
+  knopf.onclick = () => navigator.clipboard.writeText(code).then(() => { knopf.textContent = 'Kopiert'; setTimeout(() => knopf.textContent = 'Kopieren', 2000); });
+  huelle.append(knopf);
+});
+</script>{{ end }}
+{{ end }}

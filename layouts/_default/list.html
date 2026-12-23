@@ -1,0 +1,6 @@
+{{ define "main" }}
+<a class="zurueck" href="/">← Zurück zur Startseite</a>
+<h1>{{ .Title }}</h1>{{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+{{ if eq .Kind "taxonomy" }}<div class="chips">{{ range .Pages.ByTitle }}<a class="chip" href="{{ .RelPermalink }}">{{ .Title }} ({{ len .Pages }})</a>{{ end }}</div>
+{{ else }}<div class="grid" style="margin-top:24px">{{ range .RegularPages.ByDate.Reverse }}{{ if .Params.tags }}{{ partial "artikel-karte.html" . }}{{ end }}{{ end }}</div>{{ end }}
+{{ end }}

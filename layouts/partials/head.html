@@ -1,0 +1,41 @@
+{{- $titel := cond .IsHome (printf "%s – Power Platform, Power Automate und Copilot Studio" site.Title) (printf "%s | %s" .Title site.Title) -}}
+{{- $text := .Description | default site.Params.description -}}
+{{- $bild := ((site.GetPage "/links").Resources.GetMatch "images/oskar*").Permalink -}}
+{{- with .Params.cover.image }}{{ $bild = . | absURL }}{{ with resources.Get (printf "bilder/%s" (path.Base .)) }}{{ $bild = (.Fit "1200x1200 jpg q82").Permalink }}{{ end }}{{ end -}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ $titel }}</title>
+<meta name="description" content="{{ $text }}">
+<meta name="author" content="{{ site.Params.author }}">
+{{ with .Params.robots }}<meta name="robots" content="{{ . }}">{{ end }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{ with site.Home.OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">{{ end }}
+<link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0D0D1A">
+<meta property="og:site_name" content="{{ site.Title }}"><meta property="og:locale" content="de_DE">
+<meta property="og:type" content="{{ cond (and .IsPage (eq .Section "posts")) "article" "website" }}">
+<meta property="og:title" content="{{ $titel }}"><meta property="og:description" content="{{ $text }}">
+<meta property="og:url" content="{{ .Permalink }}"><meta property="og:image" content="{{ $bild }}">
+<meta name="twitter:card" content="summary_large_image">
+{{ with resources.Get "css/site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
+{{ $autorin := dict "@type" "Person" "name" site.Params.author "url" site.Home.Permalink -}}
+{{ $daten := slice -}}
+{{ if or .IsHome (eq .RelPermalink "/posts/ueber-mich/") -}}
+{{ $daten = $daten | append (merge $autorin (dict "jobTitle" "Principal Consultant Power Platform" "knowsAbout" (slice "Power Platform" "Power Automate" "Copilot Studio" "Azure" "Low Code" "MCP") "sameAs" site.Params.profile)) -}}
+{{ end -}}
+{{ if .IsHome -}}
+{{ $daten = $daten | append (dict "@type" "WebSite" "name" site.Title "url" .Permalink "description" $text "inLanguage" "de" "author" $autorin) -}}
+{{ else if and .IsPage (eq .Section "posts") .Params.tags -}}
+{{ $daten = $daten | append (dict "@type" "BlogPosting" "headline" .Title "description" $text "image" $bild "inLanguage" "de" "keywords" .Params.tags "datePublished" (.Date.Format "2006-01-02") "dateModified" (.Lastmod.Format "2006-01-02") "author" $autorin "mainEntityOfPage" .Permalink) -}}
+{{ else if and .IsPage (eq .Section "werkzeuge") -}}
+{{ $daten = $daten | append (dict "@type" "SoftwareSourceCode" "name" .Title "description" $text "codeRepository" .Params.repo "url" .Permalink "inLanguage" "de" "author" $autorin) -}}
+{{ end -}}
+{{ if and .IsPage (in (slice "posts" "werkzeuge") .Section) -}}
+{{ $krumen := slice -}}
+{{ range $i, $s := slice site.Home .CurrentSection . -}}
+{{ $krumen = $krumen | append (dict "@type" "ListItem" "position" (add $i 1) "name" (.Title | default site.Title) "item" .Permalink) -}}
+{{ end -}}
+{{ $daten = $daten | append (dict "@type" "BreadcrumbList" "itemListElement" $krumen) -}}
+{{ end -}}
+{{ with $daten }}<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" . | jsonify | safeJS }}</script>{{ end }}
+{{ partial "umami.html" . }}

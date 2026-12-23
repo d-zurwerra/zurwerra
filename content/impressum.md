@@ -4,9 +4,8 @@ date: 2026-03-10
 draft: false
 robots: "noindex, nofollow"
 ---
-# Impressum
-Daniela Zurwerra
-Max-Gutmann-Str. 11
+Daniela Zurwerra\
+Max-Gutmann-Str. 11\
 86159 Augsburg
 
 ## Kontakt
