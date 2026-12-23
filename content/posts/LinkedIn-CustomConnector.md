@@ -18,7 +18,7 @@ cover:
 
 Mit diesem Custom Connector könnt ihr ganz normale LinkedIn-Posts erstellen. Das ist praktisch, wenn ihr den Content zum Beispiel in einer SharePoint-Liste vorbereitet und nur noch hochpushen wollt.
 
-> **Hinweis:** Wer den Custom Connector nicht selbst erstellen möchte, findet ihn im [LinkedIn CustomConnector Repository](https://github.com/d-zurwerra/LinkedIn-CustomConnector "LinkedIn CustomConnector Repository") zum Herunterladen, eine Übersicht dazu gibt es in der [Werkzeugkiste](/werkzeuge/linkedin/). Die Voraussetzungen müsst ihr trotzdem schaffen, da sonst die Gegenseite fehlt.
+> **Hinweis:** Wer den Custom Connector nicht selbst erstellen möchte, findet ihn im [LinkedIn CustomConnector Repository](https://github.com/TheRaccoonWay/LinkedIn-CustomConnector "LinkedIn CustomConnector Repository") zum Herunterladen, eine Übersicht dazu gibt es in der [Werkzeugkiste](/werkzeuge/linkedin/). Die Voraussetzungen müsst ihr trotzdem schaffen, da sonst die Gegenseite fehlt.
 
 # Welche Voraussetzungen braucht ihr?
 
