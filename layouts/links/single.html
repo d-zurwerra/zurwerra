@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ .Title }} · {{ .Site.Title }}</title>
 {{ if .Description }}<meta name="description" content="{{ .Description }}">{{ end }}
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ .Site.Title }}"><meta property="og:locale" content="de_DE"><meta property="og:type" content="website">
+<meta property="og:title" content="{{ .Title }} · {{ .Site.Title }}"><meta property="og:description" content="{{ .Description }}">
+<meta property="og:url" content="{{ .Permalink }}">{{ with .Resources.GetMatch "images/*" }}<meta property="og:image" content="{{ .Permalink }}">{{ end }}
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face{font-family:'Bebas Neue';font-weight:400;font-display:swap;src:url(/fonts/bebas-neue-latin.woff2) format('woff2')}
@@ -98,7 +103,7 @@
 {{ partial "umami.html" . }}
 </head>
 <body>
-  <div class="card">
+  <main class="card">
     {{ with .Resources.GetMatch "images/*" }}
       <img class="banner" src="{{ .RelPermalink }}" alt="Oskar, das Maskottchen von The Raccoon Way">
     {{ end }}
@@ -111,6 +116,6 @@
       {{ end }}
     </ul>
     <footer>&copy; {{ now.Format "2006" }} The Raccoon Way</footer>
-  </div>
+  </main>
 </body>
 </html>

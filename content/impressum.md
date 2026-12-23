@@ -3,6 +3,8 @@ title: 'Impressum'
 date: 2026-03-10
 draft: false
 robots: "noindex, nofollow"
+sitemap:
+  disable: true
 ---
 Daniela Zurwerra\
 Max-Gutmann-Str. 11\
