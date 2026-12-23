@@ -1,6 +1,7 @@
 ---
 title: "PowerApps Personalisierung"
-description: "Farben, Schrift und Radius einmal festlegen, die ganze Canvas-App zieht mit."
+seotitel: "Power Apps Theme: Farben und Schrift zentral festlegen"
+description: "Theme für Canvas Apps im Browser erstellen: Farben, Schrift und Radius einmal festlegen, für klassische und moderne Controls, mit Kontrastprüfung."
 weight: 2
 repo: https://github.com/TheRaccoonWay/PowerApps-Personalization
 kann:

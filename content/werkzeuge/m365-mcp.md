@@ -1,6 +1,7 @@
 ---
 title: "M365 MCP Server"
-description: "29 Werkzeuge für deinen Agenten: Teams, SharePoint, Planner, Outlook und mehr."
+seotitel: "M365 MCP Server mit 29 Tools für Copilot Studio"
+description: "MCP Server für Copilot Studio mit 29 Werkzeugen für Teams, SharePoint, Planner und Outlook. Läuft in Azure Container Apps, Code auf GitHub."
 weight: 3
 repo: https://github.com/d-zurwerra/mcp-m365-graph-server
 kann:

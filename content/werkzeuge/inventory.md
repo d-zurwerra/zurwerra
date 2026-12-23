@@ -1,6 +1,7 @@
 ---
 title: "Environment Inventory"
-description: "Alle Umgebungen und Solutions eines Tenants im Blick, mit Backup und Restore."
+seotitel: "Power-Platform-Umgebungen inventarisieren und sichern"
+description: "Kostenloses Tool: alle Power-Platform-Umgebungen und Solutions eines Tenants auflisten, in Azure DevOps sichern und wiederherstellen."
 weight: 1
 repo: https://github.com/TheRaccoonWay/powerplatform-environment-inventory
 kann:

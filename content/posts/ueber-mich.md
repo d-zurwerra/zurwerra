@@ -2,7 +2,8 @@
 title: 'Über mich'
 date: 2026-03-03
 draft: false
-description: 'Wer ich bin und warum ich diesen Blog schreibe'
+seotitel: 'Daniela Zurwerra, Principal Consultant Power Platform'
+description: 'Daniela Zurwerra ist Principal Consultant für die Microsoft Power Platform. Wer hinter The Raccoon Way steckt und warum es den Blog gibt.'
 tags: []
 categories: []
 cover:

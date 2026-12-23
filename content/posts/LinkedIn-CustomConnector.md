@@ -1,9 +1,11 @@
 ---
-title: 'LinkedIn CustomConnector'
+title: 'LinkedIn-Posts mit Power Automate erstellen: Custom Connector selbst bauen'
 date: 2026-03-04
+lastmod: 2026-12-23
 draft: false
 stufe: 3
-description: 'Wie ihr mit einem Custom Connector und Power Automate LinkedIn Posts direkt aus SharePoint heraus automatisiert erstellen könnt – Schritt für Schritt erklärt, inklusive vereinfachter Oberfläche ohne JSON-Kenntnisse.'
+seotitel: 'LinkedIn-Posts mit Power Automate erstellen'
+description: 'LinkedIn-Posts aus Power Automate veröffentlichen: Custom Connector Schritt für Schritt bauen, von der LinkedIn-App bis zum fertigen Flow.'
 tags: ['Power Automate', 'Custom Connector', 'LinkedIn', 'API', 'SharePoint', 'Tutorial']
 categories: ['Power Platform']
 cover:
@@ -11,42 +13,44 @@ cover:
   alt: 'LinkedIn Custom Connector'
   hiddenInList: true
 ---
-Mit diesem Custom Connector ist es möglich, ganz normale LinkedIn Post zu erstellen. Sehr von Vorteil, wenn der Content zum Beispiel in einer SharePoint Liste vorbereitet und nur noch hochgepusht werden soll.
 
-> **Hinweis:** Wer den Custom Connector nicht selbst erstellen möchte, findet ihn hier [LinkedIn CustomConnector Repository](https://github.com/d-zurwerra/LinkedIn-CustomConnector "LinkedIn CustomConnector Repository")  zum herunterladen. Die Voraussetzungen müssen allerdings dennoch geschaffen werden, da ansonsten die Gegenseite fehlt
+> **Kurz gesagt:** LinkedIn-Posts erstellt ihr aus Power Automate mit einem Custom Connector, der die LinkedIn API anspricht. Dafür braucht ihr eine Unternehmensseite und eine registrierte App bei LinkedIn. Der Connector bringt drei Aktionen mit, eine davon kommt ohne JSON aus.
 
-# Voraussetzungen
+Mit diesem Custom Connector könnt ihr ganz normale LinkedIn-Posts erstellen. Das ist praktisch, wenn ihr den Content zum Beispiel in einer SharePoint-Liste vorbereitet und nur noch hochpushen wollt.
 
-Um LinkedIn Posts per Custom Connector erstellen zu können, benötigen wir eine registrierte App auf Seiten von LinkedIn, die über die benötigen Berechtigungen verfügt. Dazu gehen wir wie folgt vor:
+> **Hinweis:** Wer den Custom Connector nicht selbst erstellen möchte, findet ihn im [LinkedIn CustomConnector Repository](https://github.com/d-zurwerra/LinkedIn-CustomConnector "LinkedIn CustomConnector Repository") zum Herunterladen, eine Übersicht dazu gibt es in der [Werkzeugkiste](/werkzeuge/linkedin/). Die Voraussetzungen müsst ihr trotzdem schaffen, da sonst die Gegenseite fehlt.
 
-Wir benötigen Zugang zu einer Company Site. Wer das aktuell noch nicht hat, kann sich über die Seite LinkedIn Unternehmensseite erstellen auch eine erstellen.
-Danach benötigen wir eine registrierte App. Hierzu wechseln wir auf die Seite [LinkedIn Developer](https://developer.linkedin.com "LinkedIn Developer Seite") und gehen dann auf **My Apps**. Hier müsst ihr eine neue App erstellen - und dabei auch das Unternehmen unter Punkt 1 verlinken. Ausserdem benötigt ihr einen Namen und ein Icon
-Nachdem die App erstellt wurde, speichert euch bitte im Reiter **Auth** die Client ID und das Secret
-Letzter Schritt in der Vorbereitung: die Berechtigungen. Ihr benötigt zum Post erstellen die Berechtigungen **Share on LinkedIn** und **Sign In with LinkedIn using OpenID Connect**. Beide Punkte findet ihr unter **Products**.
-Damit sind die Vorraussetzungen aus LinkedIn Perspektive schon erledigt.
+# Welche Voraussetzungen braucht ihr?
 
-# Custom Connector
+Wir benötigen auf Seiten von LinkedIn eine registrierte App mit den passenden Berechtigungen. Dazu gehen wir wie folgt vor:
 
-Um den Custom Connector zu erstellen nutzen wir als Grundlage eine Solution.
-Darin erstellen wir einen neuen Custom Connector.
+1. **Company Site:** Wir benötigen Zugang zu einer LinkedIn-Unternehmensseite. Wer noch keine hat, kann bei LinkedIn eine erstellen.
+2. **App registrieren:** Auf der Seite [LinkedIn Developer](https://developer.linkedin.com "LinkedIn Developer Seite") gehen wir auf **My Apps** und erstellen eine neue App. Dort verlinken wir das Unternehmen aus Punkt 1. Ausserdem benötigt ihr einen Namen und ein Icon.
+3. **Client ID und Secret:** Beides findet ihr im Reiter **Auth**. Bitte speichern, wir brauchen die Werte gleich.
+4. **Berechtigungen:** Unter **Products** fügt ihr **Share on LinkedIn** und **Sign In with LinkedIn using OpenID Connect** hinzu.
+
+Damit sind die Voraussetzungen auf der LinkedIn-Seite erledigt.
+
+# Schritt 1: Custom Connector anlegen
+
+Als Grundlage nutzen wir eine Solution. Darin erstellen wir einen neuen Custom Connector.
 
 ![Screenshot vom Erstellen eines Custom Connectors. New, dann Automation und dann Custom Connector auswählen](/images/CustomConnector_erstellen.png "Screenshot Custom Connector erstellen")
 
-## General
-Auf der ersten Seite füllen wir den Host und Base aus
+# Schritt 2: Host und Base URL eintragen (General)
+
+Auf der ersten Seite füllen wir Host und Base aus:
 
 | Feld | Wert |
 |---|---|
 |Host|api.linkedin.com|
-|Base|/v2|‚
+|Base|/v2|
 
-CustomConnector_General
 ![Screenshot von der General Seite des Custom Connectors. Man sieht einen Waschbären als Icon, darunter die Description "Custom Connector for posting to LinkedIn via API" und unten drunter die Felder Host und Base, die mit den oben genannten Werten ausgefüllt sind.](/images/CustomConnector_General.png "Screenshot Custom Connector General Reiter")
 
-## Security
-Im Reiter **Security** wir **OAuth 2.0** als **Authentication Type**.
+# Schritt 3: OAuth 2.0 einrichten (Security)
 
-Die darauf folgenden Felder werden wie folgt gefüllt:
+Im Reiter **Security** wählen wir **OAuth 2.0** als **Authentication Type**. Die folgenden Felder füllen wir so:
 
 | Feld | Wert |
 |---|---|
@@ -58,30 +62,29 @@ Die darauf folgenden Felder werden wie folgt gefüllt:
 |Refresh URL|https://www.linkedin.com/oauth/v2/accessToken|
 |Scope|openid profile w_member_social|
 
-Danach wird der CustomConnector per **Create Connector** erstellt, da nur so die Redirect URL am unteren Ende generiert wird.
+Danach erstellen wir den Custom Connector per **Create Connector**. Erst dann erscheint am unteren Ende die Redirect URL.
 
 ![Screenshot von der erstellten CustomConnector Redirect URL](/images/CustomConnector_RedirectURL.png "Screenshot Custom Connector Redirect URL")
 
-Diese URL bitte einmal kopieren und in die Redirect URL in der App auf LinkedIn hinzufügen.
+Diese URL bitte kopieren und in der LinkedIn App als Redirect URL hinzufügen.
 
-![Screenshot von der der eingetragenen Redirect URL in der LinkedIn App](/images/LinkedIn_RedirectURL.png "Screenshot LinkedIn App Redirect URL")
+![Screenshot von der eingetragenen Redirect URL in der LinkedIn App](/images/LinkedIn_RedirectURL.png "Screenshot LinkedIn App Redirect URL")
 
-## Definitionen
+# Schritt 4: Aktionen definieren (Definition)
 
-Als nächsten Step geht es an die Definitionen. Heisst: Welche Aktionen und/oder Träger stellen wir zur Verfügung. In unserem Fall sind es 3 Aktionen:
+Jetzt legen wir fest, welche Aktionen und/oder Trigger wir zur Verfügung stellen. In unserem Fall sind es 3 Aktionen:
 
-- **GetUserInfo**: Damit können wir den aktuellen User abfragen und erfahren so unter anderem die UserID, die wir zum Posten eines Artikels benötigen
-- **CreatePost**: Damit erstellen wir einen LinkedIn Post mit einem mitgeschickten JSON
-- **CreatePostSimple**: Auch hier wird ein LinkedIn Post erstellt. Das JSON wird allerdings benutzerfreundlicher aufbereitet, so dass der User die notwendigen Informationen direkt in Power Automate ausfüllen kann. Wichtig an der Stelle: die Aktion ist in diesem Step noch genau die gleiche - die "Magie" passiert über den Code
+- **GetUserInfo**: Fragt den aktuellen User ab. So erfahren wir unter anderem die User-ID, die wir zum Posten benötigen
+- **CreatePost**: Erstellt einen LinkedIn-Post mit einem mitgeschickten JSON
+- **CreatePostSimple**: Erstellt ebenfalls einen LinkedIn-Post, aber die Informationen füllt ihr direkt in Power Automate aus. In diesem Schritt ist die Aktion noch genau die gleiche, die "Magie" passiert über den Code
 
-![Screenshot von der der Aktion GetUserInfo](/images/CustomConnector_GetUserInfo.png "Screenshot GetUserInfo")
+![Screenshot von der Aktion GetUserInfo](/images/CustomConnector_GetUserInfo.png "Screenshot GetUserInfo")
 
-![Screenshot von der der Aktion CreatePost](/images/CustomConnector_CreatePost.png "Screenshot CreatePost")
+![Screenshot von der Aktion CreatePost](/images/CustomConnector_CreatePost.png "Screenshot CreatePost")
 
-![Screenshot von der der Aktion CreatePostSimple](/images/CustomConnector_CreatePost_Simple.png "Screenshot CreatePostSimple")
+![Screenshot von der Aktion CreatePostSimple](/images/CustomConnector_CreatePost_Simple.png "Screenshot CreatePostSimple")
 
-> **Hinweis:** Die einzelnen Aktionen könnt ihr über den Swagger-Editor mit den nachfolgenden Zeilen einfügen. Hierzu einfach den Punkt Path mit dem Code ersetzen. Den kompletten Swagger-Eintrag gibt es ebenfalls im Repository auf Github
-
+> **Hinweis:** Die einzelnen Aktionen könnt ihr über den Swagger-Editor mit den nachfolgenden Zeilen einfügen. Hierzu den Punkt Path mit dem Code ersetzen. Den kompletten Swagger-Eintrag gibt es ebenfalls im Repository auf GitHub.
 
 ```yaml
 paths:
@@ -307,9 +310,10 @@ paths:
                 description: HTTP status code
       x-ms-visibility: important
 ```
-## Code
 
-Nun kommen wir zum Code. Claude war mir hier eine Hilfe, da ich nicht der Coder bin. Was macht der Code? Vereinfacht gesagt: er bildet die zusätzlichen Felder, die normalerweise im JSON abgefragt werden, damit ein User diese ausfüllen kann, ohne das JSON erstellen zu müssen. Nachfolgend also einmal die "Magie".
+# Schritt 5: Code für die einfache Aktion einfügen
+
+Claude war mir hier eine Hilfe, da ich nicht der Coder bin. Vereinfacht gesagt bildet der Code die Felder ab, die sonst im JSON stehen. So könnt ihr sie ausfüllen, ohne ein JSON zu schreiben. Hier also die "Magie":
 
 ```csharp
 using System;
@@ -488,28 +492,23 @@ public class Script : ScriptBase
 }
 ```
 
-Nun wird der Custom Connector gespeichert - und schon können wir in Power Automate testen.
+Nun speichern wir den Custom Connector, und schon können wir in Power Automate testen.
 
-# Power Automate
+# Schritt 6: Flow anlegen und Person ID abrufen
 
-Da die Grundlage mit dem Custom Connector nun erstellt wurde, können wir direkt mit Power Automate testen.
+In der Solution erstellen wir einen neuen Flow. Der Trigger kann zum Test gern auf "Manually trigger flow" stehen. Später könnt ihr zum Beispiel täglich prüfen, ob in einer SharePoint-Liste vorbereiteter Content für heute liegt.
 
-Hierzu erstellen wir in der Solution einen neuen Flow.
-Der Trigger des Flows kann zum test gern auf "Manually trigger flow" stehen - später ist es zum Beispiel auch denkbar, dass wir täglich prüfen, ob in einer SharePointliste vorbereiteter Content für heute verfügbar ist.
+Bevor wir posten können, benötigen wir die **Person ID**. Diese erhalten wir über die Aktion **Get User Info** aus unserem Custom Connector.
 
-Bevor mit dem eigentlichen Posten starten können, benötigen wir die **Person ID**. Diese erhalten wir über die Aktion **Get User Info** aus unserem Custom Connector.
-
-## Userinformationen abrufen
-
-Um die Aktion hinzuzufügen, klicken wir auf das Plus, wählen dann als Connector "Custom".
+Um die Aktion hinzuzufügen, klicken wir auf das Plus und wählen als Connector "Custom":
 
 ![Bereich Custom auswählen, um den neuen Custom Connector zu finden](/images/PowerAutomate_CustomConnector_Auswahl.png "Screenshot Auswahl Custom Connector")
 
-und dann die Aktion **Get User Info**
+Dann wählen wir die Aktion **Get User Info**:
 
-![Es werden die drei erstellten Aktionen angezeigt. Hier dann die Aktion Get User Info auswählen](/images/PowerAutomate_CustomConnector_Aktionen.png "Screenshot Aktionen Custum Connector")
+![Es werden die drei erstellten Aktionen angezeigt. Hier dann die Aktion Get User Info auswählen](/images/PowerAutomate_CustomConnector_Aktionen.png "Screenshot Aktionen Custom Connector")
 
-Wenn wir die Aktion das erste Mal durchführen bzw. noch keine Connection-Informationen vorhanden sind, müssen wir uns einmal anmelden.
+Beim ersten Mal gibt es noch keine Connection, deshalb müssen wir uns anmelden.
 
 ![Aufforderung, eine Connection zu erstellen (oder auszuwählen)](/images/PowerAutomate_CustomConnector_Connection.png "Screenshot Connection erstellen")
 
@@ -517,15 +516,17 @@ Wenn wir die Aktion das erste Mal durchführen bzw. noch keine Connection-Inform
 
 Für die Aktion "Get User Info" sind keine weiteren Einträge notwendig.
 
-## LinkedIn Post erstellen
-Jetzt können wir unseren Post erstellen. Wie im Vorfeld schon definiert, haben wir zwei Möglichkeiten dazu: den "normalen" Post und eine vereinfachte Oberfläche.
+# Schritt 7: LinkedIn-Post erstellen
 
-### Aktion: Create LinkedIn Post
-Wenn wir einen Post per JSON hinzufügen wollen, dann können wir die Aktion **Create LinkedIn Post** nutzen. Diese wie gewohnt hinzufügen und das JSON ausfüllen
+Für den Post haben wir zwei Möglichkeiten: die Aktion mit JSON und die vereinfachte Oberfläche.
+
+## Mit JSON: Create LinkedIn Post
+
+Wenn wir einen Post per JSON erstellen wollen, nutzen wir die Aktion **Create LinkedIn Post**. Diese wie gewohnt hinzufügen und das JSON ausfüllen:
 
 ![Screenshot der CreatePost Aktion](/images/PowerAutomate_CreatePost.png "Screenshot CreatePost")
 
-Als Beispiel hier direkt ein mögliches JSON
+Ein mögliches JSON:
 
 ```JSON
 {
@@ -544,42 +545,65 @@ Als Beispiel hier direkt ein mögliches JSON
   }
 }
 ```
-Anschliessend abschicken - und schon ist dein Post erstellt
 
-### LinkedIn Post einfacher erstellen
-Damit es auch für Menschen, die vielleicht kein JSON erstellen wollen, einfacher ist, gibt es die Aktion **Create LinkedIn Post (simple)**
+Anschliessend abschicken, und schon ist euer Post erstellt.
+
+## Ohne JSON: Create LinkedIn Post (simple)
+
+Für alle, die kein JSON schreiben wollen, gibt es die Aktion **Create LinkedIn Post (simple)**:
 
 ![Screenshot der Aktion CreatePost Simple.](/images/PowerAutomate_CustomConnector_PostSimple.png "Screenshot CreatePost (Simple)")
 
-Zugegeben, es sind viele Optionen, die ausgefüllt werden können und teilweise müssen. Jede davon hat allerdings eine eigene Description, die erklärt, was hier reingehört.
+Zugegeben, es sind viele Optionen. Jede davon hat eine eigene Description, die erklärt, was hier reingehört.
 
-Fangen wir mit der Person ID an. Diese ist Pflicht und verweist auf die Person, die den Post erstellen soll. Die Info zur ID bekommen wir über die Aktion "Get User Info"
+**Person ID:** Sie ist Pflicht und verweist auf die Person, die den Post erstellen soll. Die ID bekommen wir über die Aktion "Get User Info".
 
 ![Ausgefüllte Person ID. Information kommt aus der Aktion Get User Info und wird hier nur eingefügt](/images/PowerAutomate_PersonID.png "Screenshot Option Person ID")
 
-Als nächsts müssen wir den eigentlichen Text eingeben. Auch. hierbei handelt es sich logischerweise um ein Pflichtfeld. Und das gute: der Text kann so eingegeben werden, wie er nachher erscheinen soll (Emoji sind also erlaubt)
+**Text:** Auch das ist ein Pflichtfeld. Ihr gebt den Text so ein, wie er nachher erscheinen soll, Emojis sind also erlaubt.
 
 ![Ausgefülltes Textfeld mit einem Text, der genau auf diesen Artikel verweist](/images/PowerAutomate_LinkedIn-Text.png "Screenshot Option Text")
 
-Als nächstes folgen die Informationen zum Artikel. LinkedIn macht daraus direkt einen Link inkl. Vorschau - wer nur einen normalen Post erstellen will, lässt diese vier Felder einfach leer.
+**Artikel:** Aus diesen Angaben macht LinkedIn einen Link inkl. Vorschau. Wer nur einen normalen Post erstellen will, lässt diese vier Felder leer.
 
-![Ausgefüllte Artikelfelder. Einmal mit dem Link zum Artikel, dann einem kurzen Artikel-Titel und zu guter letzt mit einer Beschreibung zum Artikel](/images/PowerAutomate_ArtikelFelder.png "Screenshot Optionen Artikel")
+![Ausgefüllte Artikelfelder. Einmal mit dem Link zum Artikel, dann einem kurzen Artikel-Titel und einer Beschreibung zum Artikel](/images/PowerAutomate_ArtikelFelder.png "Screenshot Optionen Artikel")
 
-Und (fast) zum Schluss wird noch bestimmt, ob der Post direkt gepublished werden soll oder erst mal als Entwurf hochgeladen. Letzters ist sinnvoll, wenn man nochmal nachprüfen oder den Post innerhalb von Linkedin vorplanen möchte.
+**Lifecycle:** Hier bestimmt ihr, ob der Post direkt online geht oder erst mal als Entwurf. Der Entwurf ist sinnvoll, wenn ihr nochmal nachprüfen oder den Post in LinkedIn vorplanen möchtet.
 
 ![Lifecycle Informationen zum Post wie direkt Publishen oder Entwurf können per Dropdown ausgewählt werden](/images/PowerAutomate_CustomConnector_Lifecylcle.png "Screenshot Optionen Lifecycle")
 
-Wer dann noch festlegen möchte, ob der Post Öffentlich sein soll oder nur den Kontakten zur Verfügung stehen soll, kann dies über die Option **Visibility**
+**Visibility:** Damit legt ihr fest, ob der Post öffentlich ist oder ob ihn nur eure Kontakte sehen.
 
 ![Visibility Informationen, um den Post Public oder auf Connections zu setzen](/images/PowerAutomate_CustomConnector_Visibility.png "Screenshot Optionen Visibility")
 
 **FERTIG**
 
-Mehr braucht es nicht - einmal abschicken und sich über den veröffentlichten Post freuen.
+Mehr braucht es nicht. Einmal abschicken und sich über den veröffentlichten Post freuen.
+
+# Typische Fehler und ihre Lösung
+
+Diese Meldungen gibt der Code aus Schritt 5 zurück, wenn bei der einfachen Aktion etwas fehlt:
+
+## Was bedeutet „Person ID is required“?
+
+Das Feld Person ID ist leer. **Lösung:** Vorher die Aktion **Get User Info** ausführen und die ID daraus einfügen.
+
+## Was bedeutet „Post text is required“?
+
+Der Text fehlt. **Lösung:** Das Textfeld ausfüllen. Wenn der Text aus einer SharePoint-Liste kommt, prüft, ob das Feld im Eintrag gefüllt ist.
+
+## Was bedeutet „Post text exceeds 3000 character limit“?
+
+Der Text ist länger als 3000 Zeichen. **Lösung:** Den Text kürzen.
+
+## Wo finde ich die Redirect URL?
+
+Sie erscheint erst, wenn der Connector erstellt ist. **Lösung:** Im Reiter **Security** auf **Create Connector** klicken, die URL kopieren und in der LinkedIn App eintragen (Schritt 3).
 
 # Weitere Punkte für eine nächste Version
-- Aktuell habe ich noch keine Bilder in einem normalen Posts integriert - das erfordert einen vorherigen Upload, was eine neue Aktion wäre. Diese Aktion kommt in der nächsten Version rein
 
-- das taggen von Personen ist noch nicht getestet und wird ebenfalls in Version zwei ggf. noch mit rein fliessen
+- **Bilder:** In normalen Posts habe ich noch keine Bilder integriert. Das erfordert einen vorherigen Upload, also eine neue Aktion. Sie kommt in der nächsten Version rein.
+- **Personen taggen:** Das ist noch nicht getestet und kommt ggf. ebenfalls in Version zwei.
+- **Zugriffstoken erneuern:** Das Zugriffstoken läuft LinkedIn-seitig [nach 60 Tagen ab](https://learn.microsoft.com/linkedin/shared/authentication/authorization-code-flow). Auch hier wird es noch eine Erweiterung geben, um das Token einfacher zu erneuern.
 
-- Das Secret der App läuft LinkedIn seitig nach 2 Monaten aus. Auch hier wird es noch eine erweiterung geben, um das Secret vereinfacht zu erneuern.
+Ihr wollt eine API ohne eigenen Connector ansprechen? Wie das per HTTP-Aktion geht, zeige ich am Beispiel [Jira Forms mit Power Automate auslesen](/posts/jira-power-automate-http/).
