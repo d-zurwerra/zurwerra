@@ -3,16 +3,16 @@
 > Praxiswissen zu Power Platform, Power Automate, Copilot Studio und Azure von Daniela Zurwerra: Tutorials, MCP-Server und Low-Code-Automatisierung. Autorin: Daniela Zurwerra. Sprache: Deutsch.
 
 ## Artikel
-- [M365 MCP Server selbst hosten — mit Managed Identity und OAuth](https://the-raccoon-way.de/posts/m365-mcp-server-oauth/): Wie ihr einen M365 MCP Server in Azure Container Apps betreibt, mit Managed Identity gegen die Graph API authentifiziert und per OAuth an Copilot Studio anbindet. Schritt für Schritt, mit allen Stolpersteinen.
-- [GitHub MCP Server selbst hosten — für Copilot Studio Agents](https://the-raccoon-way.de/posts/github-mcp-server/): Wie ihr einen eigenen GitHub MCP Server in Azure Container Apps aufbaut und an Copilot Studio anbindet – ohne GitHub Copilot Lizenz. Schritt für Schritt, mit allen Stolpersteinen.
-- [Jira trifft Power Automate – wenn der Standard Connector nicht reicht](https://the-raccoon-way.de/posts/jira-power-automate-http/): Wie man mit HTTP Requests statt dem Standard Connector Jira Formulare ausliest und die Daten in Power Automate weiterverarbeitet – inklusive Lösungsansatz und praktischem Beispiel.
-- [LinkedIn CustomConnector](https://the-raccoon-way.de/posts/linkedin-customconnector/): Wie ihr mit einem Custom Connector und Power Automate LinkedIn Posts direkt aus SharePoint heraus automatisiert erstellen könnt – Schritt für Schritt erklärt, inklusive vereinfachter Oberfläche ohne JSON-Kenntnisse.
+- [M365 MCP Server selbst hosten: mit Managed Identity und OAuth](https://the-raccoon-way.de/posts/m365-mcp-server-oauth/): M365 MCP Server in Azure Container Apps betreiben: Graph API per Managed Identity, Copilot Studio per OAuth. Anleitung mit typischen Fehlern.
+- [GitHub MCP Server für Copilot Studio Agents selbst hosten](https://the-raccoon-way.de/posts/github-mcp-server/): Eigenen GitHub MCP Server in Azure Container Apps aufbauen und mit Copilot Studio verbinden: Anleitung mit Code, Voraussetzungen und typischen Fehlern.
+- [Jira trifft Power Automate – wenn der Standard Connector nicht reicht](https://the-raccoon-way.de/posts/jira-power-automate-http/): Der Jira Connector in Power Automate kennt keine Forms. So liest du Formulare per HTTP Request über die REST API aus, mit Praxisbeispiel.
+- [LinkedIn-Posts mit Power Automate erstellen: Custom Connector selbst bauen](https://the-raccoon-way.de/posts/linkedin-customconnector/): LinkedIn-Posts aus Power Automate veröffentlichen: Custom Connector Schritt für Schritt bauen, von der LinkedIn-App bis zum fertigen Flow.
 
 ## Werkzeuge
-- [Environment Inventory](https://the-raccoon-way.de/werkzeuge/inventory/): Alle Umgebungen und Solutions eines Tenants im Blick, mit Backup und Restore.
-- [PowerApps Personalisierung](https://the-raccoon-way.de/werkzeuge/personalisierung/): Farben, Schrift und Radius einmal festlegen, die ganze Canvas-App zieht mit.
-- [M365 MCP Server](https://the-raccoon-way.de/werkzeuge/m365-mcp/): 29 Werkzeuge für deinen Agenten: Teams, SharePoint, Planner, Outlook und mehr.
-- [LinkedIn Custom Connector](https://the-raccoon-way.de/werkzeuge/linkedin/): LinkedIn-Posts direkt aus Power Automate erstellen.
+- [Environment Inventory](https://the-raccoon-way.de/werkzeuge/inventory/): Kostenloses Tool: alle Power-Platform-Umgebungen und Solutions eines Tenants auflisten, in Azure DevOps sichern und wiederherstellen.
+- [PowerApps Personalisierung](https://the-raccoon-way.de/werkzeuge/personalisierung/): Theme für Canvas Apps im Browser erstellen: Farben, Schrift und Radius einmal festlegen, für klassische und moderne Controls, mit Kontrastprüfung.
+- [M365 MCP Server](https://the-raccoon-way.de/werkzeuge/m365-mcp/): MCP Server für Copilot Studio mit 29 Werkzeugen für Teams, SharePoint, Planner und Outlook. Läuft in Azure Container Apps, Code auf GitHub.
+- [LinkedIn Custom Connector](https://the-raccoon-way.de/werkzeuge/linkedin/): Fertige Solution für Power Automate: LinkedIn-Posts und Artikel-Links mit Vorschaukarte erstellen, mit einfacher Aktion ohne JSON.
 
 ## Videos
 - [Mein Environment-Inventory kann jetzt Backup und Restore (Teil 2)](https://www.youtube.com/watch?v=X47vhIWzVwI)
