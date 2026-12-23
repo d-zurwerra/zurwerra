@@ -4,7 +4,7 @@ Die Stufe kommt aus dem Link the-raccoon-way.de/#stufe-1 (bis 3) in der Videobes
 den der Skill raccoon-video-metadata einfügt. Ohne Link behalten vorhandene Einträge ihre
 Stufe und neue bekommen eine per Titel-Regel. Von Hand ändern geht in der JSON-Datei.
 """
-import json, pathlib, re, urllib.request
+import json, pathlib, re, time, urllib.error, urllib.request
 import xml.etree.ElementTree as ET
 
 DATEI = pathlib.Path(__file__).parent.parent / "data" / "videos.json"
@@ -31,8 +31,15 @@ def stufe_aus_text(text):
 
 def feed(quelle):
     # shortcut: der Feed liefert nur die 15 neuesten Videos, reicht bei täglichem Abruf
-    with urllib.request.urlopen(FEED + quelle, timeout=30) as antwort:
-        wurzel = ET.fromstring(antwort.read())
+    for versuch in range(5):  # YouTube antwortet hier zeitweise mit 404 oder 5xx
+        try:
+            with urllib.request.urlopen(FEED + quelle, timeout=30) as antwort:
+                wurzel = ET.fromstring(antwort.read())
+            break
+        except urllib.error.URLError:
+            if versuch == 4:
+                raise
+            time.sleep(2 ** versuch)
     return [{"id": e.findtext("yt:videoId", namespaces=NS), "titel": e.findtext("a:title", namespaces=NS),
              "datum": e.findtext("a:published", namespaces=NS)[:10],
              "stufe": stufe_aus_text(e.findtext(".//media:description", namespaces=NS))} for e in wurzel.findall("a:entry", NS)]
