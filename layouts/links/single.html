@@ -95,9 +95,7 @@
     font-size: 12px;
   }
 </style>
-{{- with site.Params.analytics.umami }}{{ if hugo.IsProduction }}
-<script defer src="{{ .jsURL }}" data-website-id="{{ .websiteID }}"></script>
-{{- end }}{{ end }}
+{{ partial "umami.html" . }}
 </head>
 <body>
   <div class="card">

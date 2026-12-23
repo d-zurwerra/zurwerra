@@ -2,8 +2,17 @@ baseURL = 'https://the-raccoon-way.de/'
 languageCode = 'de'
 defaultContentLanguage = 'de'
 title = 'The Raccoon Way'
-theme = 'PaperMod'
-paginate = 10
+
+[[module.mounts]]
+  source = 'assets'
+  target = 'assets'
+
+[[module.mounts]]
+  source = 'static/images'
+  target = 'assets/bilder'
+
+[markup.highlight]
+  style = 'github-dark'
 
 [outputFormats.llms]
   baseName = 'llms'
@@ -17,58 +26,44 @@ paginate = 10
 [params]
   author = 'Daniela Zurwerra'
   description = 'Praxiswissen zu Power Platform, Power Automate, Copilot Studio und Azure von Daniela Zurwerra: Tutorials, MCP-Server und Low-Code-Automatisierung.'
-  keywords = ['Power Platform', 'Power Automate', 'Low Code', 'Automatisierung']
-  ShowReadingTime = true
-  ShowPostNavLinks = true
-  ShowBreadCrumbs = true
-  ShowCodeCopyButtons = true
-  defaultTheme = 'auto'
+  email = 'hello@the-raccoon-way.de'
+  profile = ['https://www.linkedin.com/in/danielazurwerra/', 'https://www.youtube.com/@TheRaccoonWay', 'https://github.com/TheRaccoonWay', 'https://github.com/d-zurwerra']
 
   [params.analytics.umami]
     websiteID = 'af09530a-757f-4427-ac84-f5f3452f3000'
     jsURL = 'https://cloud.umami.is/script.js'
 
-  [params.profileMode]
-    enabled = true
-    title = 'The Raccoon Way'
-    subtitle = 'From No-Code to No-Limits'
-    imageUrl = '/images/Raccoon-Sticker.png'
-    imageWidth = 200
-    imageHeight = 200
-    imageTitle = 'The Raccoon Way'
-    [[params.profileMode.buttons]]
-      name = 'Blog'
-      url = '/posts'
-    [[params.profileMode.buttons]]
-      name = 'Links'
-      url = '/links/'
-
-  [params.cover]
-    hiddenInList = true
-
-[[params.socialIcons]]
-  name = 'linkedin'
-  url = 'https://www.linkedin.com/in/danielazurwerra/'
-
-[[params.socialIcons]]
-  name = 'youtube'
-  url = 'https://www.youtube.com/@TheRaccoonWay'
-
-[[params.socialIcons]]
-  name = 'github'
-  url = 'https://github.com/TheRaccoonWay'
-
 [[menu.main]]
-  name = 'Kategorien'
-  url = '/categories/'
+  name = 'Dein Weg'
+  url = '/#weg'
   weight = 10
 
 [[menu.main]]
-  name = 'Impressum'
-  url = '/impressum/'
+  name = 'Werkzeugkiste'
+  url = '/#werkzeuge'
   weight = 20
 
 [[menu.main]]
+  name = 'Sessions'
+  url = '/#sessions'
+  weight = 30
+
+[[menu.footer]]
+  name = 'Artikel'
+  url = '/posts/'
+  weight = 40
+
+[[menu.footer]]
+  name = 'Links'
+  url = '/links/'
+  weight = 50
+
+[[menu.footer]]
+  name = 'Impressum'
+  url = '/impressum/'
+  weight = 60
+
+[[menu.footer]]
   name = 'Datenschutz'
   url = '/datenschutz/'
-  weight = 30
+  weight = 70

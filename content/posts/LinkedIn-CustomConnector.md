@@ -2,6 +2,7 @@
 title: 'LinkedIn CustomConnector'
 date: 2026-03-04
 draft: false
+stufe: 3
 description: 'Wie ihr mit einem Custom Connector und Power Automate LinkedIn Posts direkt aus SharePoint heraus automatisiert erstellen könnt – Schritt für Schritt erklärt, inklusive vereinfachter Oberfläche ohne JSON-Kenntnisse.'
 tags: ['Power Automate', 'Custom Connector', 'LinkedIn', 'API', 'SharePoint', 'Tutorial']
 categories: ['Power Platform']

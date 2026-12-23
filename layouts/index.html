@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{ $videos := hugo.Data.videos }}{{ $s := hugo.Data.startseite }}
+<header class="hero"><div><h1>From No-Code<br>to <i>No-Limits</i></h1>{{ .Content }}<a class="btn" href="#weg">Finde deinen Einstieg</a> <a class="btn ghost" href="https://www.youtube.com/@TheRaccoonWay">YouTube-Kanal</a></div>
+{{ with (site.GetPage "/links").Resources.GetMatch "images/oskar*" }}{{ with .Resize "1000x webp q85" }}<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Oskar, der Waschbär von The Raccoon Way">{{ end }}{{ end }}</header>
+
+<div class="bento">
+{{ with index $videos 0 }}{{ $link := printf "https://www.youtube.com/watch?v=%s" .id }}<div class="haupt"><div><h2>Videos</h2><small>Neu im Kanal</small><strong><a href="{{ $link }}" target="_blank" rel="noopener">{{ .titel }}</a></strong><a class="alle" href="/suche/?art=video">Alle Videos ansehen →</a></div><a class="thumb" href="{{ $link }}" target="_blank" rel="noopener" aria-label="Video ansehen: {{ .titel }}">{{ partialCached "thumb.html" .id .id }}<span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span></a></div>{{ end }}
+<a href="/posts/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z M9 11h7 M9 15h7"/></svg><h2>Artikel</h2><span>Schritt für Schritt zum Nachbauen, samt Stolpersteinen.</span><i class="pfeil" aria-hidden="true">→</i></a>
+<a href="#werkzeuge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v11H3z M9 9V5h6v4 M3 14h18 M12 12v4"/></svg><h2>Werkzeugkiste</h2><span>Fertige Tools von GitHub zum Mitnehmen.</span><i class="pfeil" aria-hidden="true">→</i></a>
+<a href="#sessions"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0 M12 18v3"/></svg><h2>Sessions</h2><span>Themen, Slides und Anfragen für dein Event.</span><i class="pfeil" aria-hidden="true">→</i></a>
+</div>
+
+<section id="weg"><h2>Dein Weg</h2><p class="lead">Steig ein, wo du gerade stehst.</p><div class="path">
+{{ range $s.stufen }}{{ $stufe := string .stufe }}{{ $hier := where $videos "stufe" $stufe }}
+<div class="step" id="stufe-{{ $stufe }}"><div class="dot" aria-hidden="true">{{ $stufe }}</div><details class="klapp">{{ partial "klapp-kopf.html" (dict "titel" .titel "text" .text "anzahl" (len $hier)) }}
+<div class="split">{{ with index $hier 0 }}{{ partial "video.html" (dict "video" . "marke" "Neu auf dieser Stufe") }}{{ end }}
+<div class="list">{{ range first 5 (after 1 $hier) }}{{ partial "video-mini.html" . }}{{ end }}
+{{ with after 6 $hier }}<details><summary>{{ len . }} weitere</summary><div class="list">{{ range . }}{{ partial "video-mini.html" . }}{{ end }}</div></details>{{ end }}</div></div>
+{{ with where (where site.RegularPages "Section" "posts") "Params.stufe" (int $stufe) }}<div class="chips">{{ range . }}<a class="chip" href="{{ .RelPermalink }}">Artikel: {{ .Title }}</a>{{ end }}</div>{{ end }}</details></div>{{ end }}
+</div></section>
+
+<section id="formate"><h2>Raccoon-Formate</h2>
+{{ range $s.formate }}{{ $f := . }}{{ $hier := where $videos "stufe" .stufe }}
+<details class="klapp">{{ partial "klapp-kopf.html" (dict "titel" .titel "text" .text "anzahl" (len $hier)) }}<div class="grid">{{ range $hier }}{{ partial "video.html" (dict "video" . "marke" $f.titel) }}{{ end }}</div></details>{{ end }}</section>
+
+<section id="werkzeuge"><h2>Werkzeugkiste</h2><p class="lead">{{ (site.GetPage "/werkzeuge").Description }}</p><div class="two">{{ range (where site.RegularPages "Section" "werkzeuge").ByWeight }}{{ partial "werkzeug.html" . }}{{ end }}</div></section>
+
+<section id="sessions"><h2>Sessions</h2><div class="two">
+<div class="box"><h3>Darüber spreche ich</h3><dl>{{ range $s.themen }}<dt>{{ .titel }}</dt><dd>{{ .text }}</dd>{{ end }}</dl><a class="btn klein" href="mailto:{{ site.Params.email }}">Für dein Event anfragen</a> <a class="btn ghost klein" href="https://sessionize.com/d-zurwerra">Alle Sessions auf Sessionize</a></div>
+<div class="box"><h3>Hier war ich dabei</h3><ul>{{ range $s.events }}<li><b>{{ .name }}</b>, {{ .wann }}{{ with .text }}<br>{{ . | markdownify }}{{ end }}</li>{{ end }}</ul></div></div></section>
+
+<section class="me">{{ with resources.Get "images/daniela.jpeg" }}<img src="{{ .RelPermalink }}" width="120" height="120" loading="lazy" alt="Daniela Zurwerra">{{ end }}<div><h3>Hallo, ich bin Daniela</h3>{{ $s.vorstellung | $.Page.RenderString (dict "display" "block") }}</div></section>
+{{ end }}

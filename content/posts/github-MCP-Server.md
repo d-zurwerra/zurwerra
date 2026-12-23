@@ -2,6 +2,7 @@
 title: 'GitHub MCP Server selbst hosten — für Copilot Studio Agents'
 date: 2026-05-20
 draft: false
+stufe: 3
 description: 'Wie ihr einen eigenen GitHub MCP Server in Azure Container Apps aufbaut und an Copilot Studio anbindet – ohne GitHub Copilot Lizenz. Schritt für Schritt, mit allen Stolpersteinen.'
 tags: ['GitHub', 'MCP', 'Copilot Studio', 'Azure Container Apps', 'GitHub App', 'Tutorial']
 categories: ['Power Platform', 'Copilot Studio', 'MCP']

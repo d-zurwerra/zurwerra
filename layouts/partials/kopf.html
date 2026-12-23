@@ -1,0 +1,14 @@
+<nav class="kopf" aria-label="Hauptmenü"><a class="brand" href="/">{{ with resources.Get "images/logo.png" }}<img src="{{ .RelPermalink }}" alt="" width="40" height="40">{{ end }}The Raccoon Way</a>
+{{- range site.Menus.main }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}
+{{- if ne .Layout "suche" }}
+<form class="suche" action="/suche/"><input name="q" id="sq" aria-label="Suchbegriff" placeholder="Oskar, such …"><button aria-label="Suchen" aria-expanded="false" aria-controls="sq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></form>
+<script>
+{
+  const form = document.querySelector('.suche'), feld = form.q, knopf = form.querySelector('button');
+  const auf = an => { form.classList.toggle('auf', an); knopf.setAttribute('aria-expanded', an); };
+  form.onsubmit = e => { if (feld.value.trim()) return; e.preventDefault(); const an = !form.classList.contains('auf'); auf(an); if (an) feld.focus(); };
+  form.onkeydown = e => { if (e.key === 'Escape') { feld.value = ''; auf(false); knopf.focus(); } };
+  document.addEventListener('click', e => { if (!form.contains(e.target) && !feld.value) auf(false); });
+}
+</script>
+{{- end }}</nav>
