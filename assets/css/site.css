@@ -66,8 +66,7 @@ dl{margin:14px 0 20px}dt{font-weight:700}dd{margin:2px 0 14px;color:var(--dim)}
 .bento>a:hover,.bento>a:focus-visible{background:linear-gradient(#181832,#1c1c3a) padding-box,linear-gradient(140deg,#6d8bff,#c06cf0) border-box}
 .bento svg{width:26px;height:26px;fill:none;stroke:var(--lila);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .bento h2{font-size:32px;margin:0}.bento span{color:var(--dim)}.pfeil{position:absolute;top:20px;right:22px;font-size:20px;font-style:normal}
-.bento .haupt{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:center;padding:26px}
-.haupt>div{display:flex;flex-direction:column;gap:8px}.bento .haupt h2{font-size:52px}.haupt strong{font-size:18px;line-height:1.35}.haupt a:hover{text-decoration:underline}
+.bento .haupt{grid-column:1/-1;display:grid;grid-template-columns:1.15fr 1fr;gap:28px;align-items:center}.haupt>div{display:flex;flex-direction:column;gap:6px}.haupt strong{font-size:18px;line-height:1.35}.haupt a:hover{text-decoration:underline}
 .alle{color:var(--link);font-weight:600;margin-top:8px;align-self:start}.haupt .thumb{border-radius:14px;overflow:hidden}
 .play{position:absolute;right:14px;bottom:18px;width:52px;height:52px;border-radius:50%;background:var(--text);display:grid;place-items:center}.bento .play svg{stroke:none;fill:var(--bg);width:22px;height:22px}
 .path{position:relative;padding-left:64px}.path:before{content:"";position:absolute;left:21px;top:24px;bottom:0;width:4px;border-radius:4px;background:linear-gradient(var(--blue),var(--purple))}
@@ -101,7 +100,7 @@ dl{margin:14px 0 20px}dt{font-weight:700}dd{margin:2px 0 14px;color:var(--dim)}
 
 @media(prefers-reduced-motion:no-preference){.suche input{transition:width .25s,padding .25s}.pfeil{transition:transform .2s}.bento>a:hover .pfeil{transform:translateX(4px)}}
 @media(max-width:720px){
-.hero,.split,.two,.bento,.bento .haupt{grid-template-columns:1fr}.bento .haupt{gap:16px;padding:20px}.haupt .thumb{order:-1}
+.hero,.split,.two,.bento,.bento .haupt{grid-template-columns:1fr}.haupt .thumb{display:none}
 .kopf .brand{width:100%}.suche{position:absolute;right:0;top:14px}.suche.auf{left:0;z-index:2}.suche.auf input{flex:1;width:auto}
 .path{padding-left:48px}.path:before{left:15px}.dot{left:-48px;width:34px;height:34px}
 .klapp{padding:0 14px}.klapp>summary{gap:10px}.klapp em{display:none}.me{align-items:flex-start}.me img{width:80px;height:80px}}

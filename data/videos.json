@@ -3,91 +3,106 @@
     "id": "X47vhIWzVwI",
     "titel": "Mein Environment-Inventory kann jetzt Backup und Restore (Teil 2)",
     "datum": "2026-12-04",
-    "stufe": "2"
+    "stufe": "2",
+    "teaser": "Mein Tool für Application Lifecycle Management und die Inventarisierung von Power-Platform-Umgebungen ist gewachsen."
   },
   {
     "id": "--nCte8kNO4",
     "titel": "Raccoon News #2: Power Automate schaltet “Describe it to design it” ab",
     "datum": "2026-11-19",
-    "stufe": "news"
+    "stufe": "news",
+    "teaser": "Microsoft schaltet in Power Automate eine Funktion ab, die ich selbst nicht so wahnsinnig oft genutzt habe, ihr vielleicht aber schon: \"Describe it to design it\"."
   },
   {
     "id": "Q5FDbX8fue4",
     "titel": "Inventur per Pipeline: Meine Power-Platform-Umgebungen im Überblick (Teil 1)",
     "datum": "2026-11-17",
-    "stufe": "2"
+    "stufe": "2",
+    "teaser": "Welche Umgebungen hat dein Tenant, und in welchen liegen Solutions, die du sichern musst?"
   },
   {
     "id": "TsaqKEyQJiM",
     "titel": "Nie wieder 25 Controls umändern – Mein tool Zur PowerApps Personalisierung",
     "datum": "2026-11-04",
-    "stufe": "1"
+    "stufe": "1",
+    "teaser": "Neue Power App, neuer Button, und der ist wieder blau statt in euren Firmenfarben."
   },
   {
     "id": "E4-vmfiCn_k",
     "titel": "Raccoon News #1: Unmanaged Dev-Umgebungen sind deprecated",
     "datum": "2026-10-31",
-    "stufe": "news"
+    "stufe": "news",
+    "teaser": "Diese Woche hab ich mich geärgert."
   },
   {
     "id": "X56HczbZ0_A",
     "titel": "Von der Dev-Umgebung zu Test und Prod: Solutions per Pipeline weitergeben (Teil 4)",
     "datum": "2026-10-22",
-    "stufe": "2"
+    "stufe": "2",
+    "teaser": "Die Dev-Umgebung steht, die Solution ist fertig, und jetzt?"
   },
   {
     "id": "4W3kkFbptEo",
     "titel": "Vom Antrag zur fertigen Dev-Umgebung, jetzt mit eigenem Publisher, Prefix und Default Solution!",
     "datum": "2026-09-30",
-    "stufe": "2"
+    "stufe": "2",
+    "teaser": "Jede Dev-Umgebung startet gleich: Default Solution, Default Publisher, und am Ende weiß keiner mehr, wer was gebaut hat."
   },
   {
     "id": "PxtiF7lweP0",
     "titel": "Power Automate trifft Azure DevOps: Vom Antrag zur fertigen Dev-Umgebung (Teil 2)",
     "datum": "2026-09-24",
-    "stufe": "2"
+    "stufe": "2",
+    "teaser": "Im letzten Video ging's um die Anfrage – heute schauen wir, was passiert, sobald der Status auf \"Ready for Provisioning\" springt: die automatische Erstellung der Dev-Umgebung über eine Azure DevOps Pipeline."
   },
   {
     "id": "FDDIJ4dEXkA",
     "titel": "Wie ich Entwicklungsumgebungs-Anfragen mit Power Automate automatisiere (Teil 1)",
     "datum": "2026-09-18",
-    "stufe": "2"
+    "stufe": "2",
+    "teaser": "Wer entscheidet in eurem Tenant, wer eine Power Platform Developer-Umgebung bekommt – und wie behaltet ihr da den Überblick?"
   },
   {
     "id": "M4-AMqKbygM",
     "titel": "Request Files automatisieren: Uploads von außen – Forms bis SharePoint (ohne Gastzugang)",
     "datum": "2026-08-13",
-    "stufe": "1"
+    "stufe": "1",
+    "teaser": "Ein externer Kunde soll euch Dateien schicken – aber ohne Gastaccount, ohne Verifizierung, ohne Login gegen euren Tenant."
   },
   {
     "id": "9E-CrDE9-6c",
     "titel": "Audiofile auswerten mit Whisper & GPT-5-nano: Transkript, Analyse, SharePoint – fertig",
     "datum": "2026-08-07",
-    "stufe": "3"
+    "stufe": "3",
+    "teaser": "Teil 2/2 unserer kleinen Audio-Reise: In Teil 1 haben wir das Audiofile aus der Power App per Flow als Attachment in SharePoint abgelegt."
   },
   {
     "id": "Zr7Jym2LM2Y",
     "titel": "Attachment aus Power Apps per Flow in SharePoint ablegen – ohne Formular, ohne graue Haare",
     "datum": "2026-07-29",
-    "stufe": "1"
+    "stufe": "1",
+    "teaser": "Heute habe ich euch mal was anderes mitgebracht: Wir nehmen in Power Apps direkt ein Audiofile auf und legen es sauber in einer SharePoint-Liste ab – als Attachment."
   },
   {
     "id": "1HfDlisvlsc",
     "titel": "M365 MCP Server mit OAuth",
     "datum": "2026-07-02",
-    "stufe": "3"
+    "stufe": "3",
+    "teaser": "Ein M365 MCP Server für Copilot Studio – selbst gehostet in Azure, ohne Secrets zwischen Container App und Graph API."
   },
   {
     "id": "YFCJedK24vg",
     "titel": "Copilot Cowork aktivieren (oder: warum es nicht einfach auftaucht)",
     "datum": "2026-06-04",
-    "stufe": "1"
+    "stufe": "1",
+    "teaser": "Copilot Cowork im eigenen Tenant aktivieren – aber nicht einfach nur einschalten und fertig."
   },
   {
     "id": "NdmYQ0zuo04",
     "titel": "Github MCP Server – Nutzung mit Copilot Custom Agent",
     "datum": "2026-05-14",
-    "stufe": "3"
+    "stufe": "3",
+    "teaser": "GitHub MCP Server in Copilot Studio – aber nicht einfach nur anbinden und fertig."
   },
   {
     "id": "eGGHAmos3TM",
