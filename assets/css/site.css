@@ -104,3 +104,43 @@ dl{margin:14px 0 20px}dt{font-weight:700}dd{margin:2px 0 14px;color:var(--dim)}
 .kopf .brand{width:100%}.suche{position:absolute;right:0;top:14px}.suche.auf{left:0;z-index:2}.suche.auf input{flex:1;width:auto}
 .path{padding-left:48px}.path:before{left:15px}.dot{left:-48px;width:34px;height:34px}
 .klapp{padding:0 14px}.klapp>summary{gap:10px}.klapp em{display:none}.me{align-items:flex-start}.me img{width:80px;height:80px}}
+
+/* Startseite: Bühne mit Oskar, Farbverlauf, Band. Ergänzt die Regeln oben. */
+body:has(.start){overflow-x:clip}
+.start{--a:#6d8bff;--b:#c06cf0}
+.start h2{font-size:clamp(38px,5vw,52px);margin:0 0 18px}.start section{margin-top:88px}.start .lead{font-size:17px;margin-top:-10px}
+.start .hero{position:relative;grid-template-columns:1fr 1fr;padding:28px 0 0;min-height:560px}
+.start .hero:before{content:"";position:absolute;z-index:-1;top:-180px;bottom:-110px;left:50%;width:100vw;transform:translateX(-50%);background:radial-gradient(620px 520px at calc(50% + 280px) 52%,#7B2FBE8c,transparent 72%),radial-gradient(760px 560px at calc(50% - 380px) 0,#3B5BDB59,transparent 70%);-webkit-mask:linear-gradient(#000 65%,transparent);mask:linear-gradient(#000 65%,transparent)}
+.start .hero h1{font-size:clamp(58px,8.2vw,104px);line-height:.95;white-space:nowrap}.start .hero p{font-size:18px;margin:22px 0 28px}
+.start .hero .btn:not(.ghost){background:linear-gradient(90deg,#4560e0,#9238d6);border-color:transparent;background-origin:border-box;color:#fff}.start .hero .btn:not(.ghost):hover{background-image:linear-gradient(90deg,#3B5BDB,#7B2FBE)}
+.start .hero .btn{padding:14px 26px}
+.buehne{position:relative;justify-self:center;align-self:end;width:min(100%,460px);aspect-ratio:1}
+.start .buehne .oskar{position:absolute;inset:0;margin:auto;width:auto;height:100%;border-radius:0;object-fit:contain;filter:drop-shadow(0 18px 30px #0008)}
+.kreise{position:absolute;inset:0;width:100%;overflow:visible;fill:none;stroke:#b79cf059;stroke-width:1.5}.kreise circle+circle{fill:#7b2fbe33;stroke-dasharray:3 9}
+.flug{position:absolute;width:54px;height:54px;border-radius:17px;display:grid;place-items:center;background:#1d1d3ae6;border:1px solid #6f6f9c99;box-shadow:0 10px 24px #0006}
+.flug svg{width:26px;height:26px;fill:none;stroke:var(--hell);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.f1{left:-3%;top:60%}.f2{right:-1%;top:16%}.f3{right:-3%;top:66%}
+.flug.mensch{left:-3%;top:-5%;width:24%;height:24%;animation:none;border-radius:50%;background:linear-gradient(135deg,#4560e0,#9238d6);border:3px solid var(--text);box-shadow:0 0 0 10px #b79cf02e,0 0 60px #c06cf099}.mensch svg{width:58%;height:58%;fill:#fff;stroke:none}
+.start .bento>a{min-height:190px;padding-right:158px}.start .bento>a .oskar{position:absolute;right:10px;bottom:-32px;width:auto;height:166px;max-width:none}
+.start .bento h2{font-size:32px;margin:0}
+.start .step{--f:var(--a)}.start .step:nth-child(2){--f:#9a86f8}.start .step:nth-child(3){--f:var(--b)}
+.start .path{padding-left:88px}.start .path:before{left:30px;width:4px;top:40px;bottom:50px;background:linear-gradient(var(--a),var(--b))}
+.start .dot{left:-88px;top:14px;width:64px;height:64px;font-size:38px;background:var(--bg);border:3px solid var(--f);color:var(--f)}
+.start .step .klapp{border-color:color-mix(in srgb,var(--f) 38%,var(--linie));background:linear-gradient(100deg,color-mix(in srgb,var(--f) 17%,var(--panel)),var(--panel) 60%)}.start .step .klapp:hover,.start .step .klapp[open]{border-color:var(--f)}
+.start .klapp h3{font-size:30px}
+.formate{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.formate .klapp{margin:0;overflow:hidden}.formate .klapp[open]{grid-column:1/-1}
+.formate .oskar{width:120px;height:128px;object-fit:cover;object-position:top;align-self:end;margin-bottom:-18px;flex:none}.formate .klapp em{display:block}.formate .klapp[open] .grid{margin-top:18px}
+.start .band{position:relative;padding:64px 0 72px}.start .band:before{content:"";position:absolute;z-index:-1;inset:0 auto 0 50%;width:100vw;transform:translateX(-50%);background:linear-gradient(115deg,#2a3f9e,#5b2596)}
+.start .band .lead{color:#e2dcff}.start .band h2{margin-top:0}.start .band .card{background:#0D0D1Ae0;border-color:#ffffff26;padding:24px}.start .band h3{font-size:30px}
+.buehnen{display:grid;grid-template-columns:1.7fr 1fr;gap:18px}.start .box{padding:28px}.start .themen dl{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;margin:20px 0 16px}.start .themen dt{font-size:16px}
+.start .events ul{list-style:none;padding:0;margin:20px 0 0}.start .events li{position:relative;margin:0;padding:0 0 22px 26px}
+.start .events li:before{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;border-radius:50%;background:var(--b)}.start .events li:not(:last-child):after{content:"";position:absolute;left:5px;top:22px;bottom:-2px;width:2px;background:var(--rand)}
+.start .me{gap:32px;margin-top:88px}.start .me img{width:160px;height:160px;padding:4px;background:linear-gradient(135deg,var(--a),var(--b))}.start .me h3{font-size:40px}.start .me p{font-size:17px;max-width:62ch}
+@media(prefers-reduced-motion:no-preference){.flug{animation:schweben 6s ease-in-out infinite alternate}.f2{animation-delay:-2s}.f3{animation-delay:-4s}@keyframes schweben{to{transform:translateY(-12px)}}}
+@media(max-width:1000px){.start .bento>a{min-height:0;padding-right:22px}.start .bento>a .oskar,.formate .klapp em{display:none}}
+@media(max-width:720px){
+.start .hero{grid-template-columns:1fr;gap:36px;min-height:0;padding-top:12px}.start .hero p{font-size:16px;margin:16px 0 20px}.buehne{width:min(82%,330px)}.flug{width:44px;height:44px;border-radius:14px}
+.start section,.start .me{margin-top:64px}.start .bento{margin-top:20px}
+.start .path{padding-left:58px}.start .path:before{left:20px}.start .dot{left:-58px;top:18px;width:44px;height:44px;font-size:26px}
+.formate,.buehnen,.start .themen dl{grid-template-columns:1fr}.formate .oskar{width:84px;height:96px}.start .box{padding:20px}
+.start .me{gap:18px}.start .me img{width:96px;height:96px}.start .me h3{font-size:32px}}
