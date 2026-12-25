@@ -16,7 +16,7 @@ cover:
 
 > **Kurz gesagt:** Ein eigener GitHub MCP Server läuft als Container in Azure Container Apps und wird in Copilot Studio als MCP-Tool mit API-Key eingebunden. Ihr braucht dafür eine GitHub App, einen Fine-Grained PAT und einen kleinen Python-Wrapper, der das Token der App alle 50 Minuten erneuert. Danach kann euer Agent mit Issues, Repos, Actions und Projects arbeiten.
 
-Mein Content-Assistent Oskar sollte eigentlich nur eines tun: meine GitHub Issues und Projects pflegen, damit ich nicht ständig zwischen Repo, Backlog und Editor hin und her springe. Klingt nach "anbinden, fertig, weiter". War es nicht. Ich habe drei Stunden Anleitungen und fünf Stack-Overflow-Threads gelesen und am Ende doch wieder von vorne angefangen, weil irgendwo ein Detail klemmte, das in keiner Doku stand.
+Mein Content-Assistent Oskar sollte eigentlich nur eines tun: meine GitHub Issues und Projects pflegen, damit ich nicht ständig zwischen Repo, Backlog und Editor hin und her springe. Klingt nach "anbinden, fertig, weiter", war es aber nicht. Ich habe drei Stunden Anleitungen und fünf Stack-Overflow-Threads gelesen und am Ende doch wieder von vorne angefangen, weil irgendwo ein Detail klemmte, das in keiner Doku stand.
 
 Damit ihr euch das spart, bekommt ihr hier die ausführliche Variante mit allem, was mich aufgehalten hat.
 
@@ -28,7 +28,7 @@ Am Ende läuft euer eigener GitHub MCP Server in Azure Container Apps und ist mi
 
 # Warum den GitHub MCP Server selbst hosten?
 
-GitHub bietet einen offiziellen, fertig gehosteten MCP Server unter `https://api.githubcopilot.com/mcp/`. Das klingt nach der einfachsten Lösung: URL eintragen, fertig.
+GitHub bietet einen offiziellen, fertig gehosteten MCP Server unter `https://api.githubcopilot.com/mcp/`. Die einfachste Lösung wäre also, diese URL einzutragen.
 
 Beim ersten Verbindungsversuch per OAuth bin ich allerdings an der GitHub Copilot Lizenz hängen geblieben. Laut [GitHub-Dokumentation](https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp-in-your-ide/set-up-the-github-mcp-server) steht der Server allen GitHub-Nutzern offen, unabhängig vom Tarif. Nur einzelne Tools brauchen die passende Lizenz. Es lohnt sich also, den fertigen Server zuerst auszuprobieren.
 
@@ -192,7 +192,7 @@ Anschliessend auf **Generate token** klicken.
 
 # Schritt 5: Wrapper-Code erstellen
 
-Jetzt wird es technisch. Wir brauchen diese Dateien in folgender Struktur:
+Wir brauchen diese Dateien in folgender Struktur:
 
 ```
 github-mcp-wrapper/
@@ -395,7 +395,7 @@ Anschliessend klonen wir das Repo lokal, legen die Dateien in der oben gezeigten
 
 Sobald wir nach `main` pushen, läuft die GitHub Action automatisch los, baut das Image und pusht es nach GHCR. Beim ersten Mal lohnt sich ein Blick in den Reiter **Actions**. Falls dort etwas rot ist, klemmt es noch und Azure würde später nichts ziehen können.
 
-![Actions-Tab des Repos mit einem grünen Build – der "es funktioniert"-Beweis.](/images/MCP_Actions_Build.png "GitHub Actions Build")
+![Actions-Tab des Repos mit einem grünen Build.](/images/MCP_Actions_Build.png "GitHub Actions Build")
 
 > **Hinweis zum CI/CD-Prinzip:** GitHub Actions baut das Image und pusht es nach GHCR. Azure Container Apps zieht das Image direkt von GHCR, GitHub pusht nichts nach Azure. Nach einem neuen Build erstellen wir in ACA eine neue Revision.
 
@@ -472,7 +472,7 @@ Wenn alles passt, kommt JSON mit einer Liste aller verfügbaren MCP Tools zurüc
 
 # Schritt 9: Copilot Studio verbinden
 
-Der letzte Schritt. Wir öffnen **make.powerapps.com** (oder direkt `copilotstudio.microsoft.com`), wählen unseren Agent aus, gehen oben auf den Reiter **Tools** und klicken auf **+ Add a tool**. In der Auswahl wählen wir **Model Context Protocol (MCP)**.
+Wir öffnen **make.powerapps.com** (oder direkt `copilotstudio.microsoft.com`), wählen unseren Agent aus, gehen oben auf den Reiter **Tools** und klicken auf **+ Add a tool**. In der Auswahl wählen wir **Model Context Protocol (MCP)**.
 
 !["Add a tool"-Menü mit hervorgehobener MCP-Option.](/images/MCP_CopilotStudio_AddTool.png "Add Tool")
 
@@ -489,7 +489,7 @@ Die Felder füllen wir wie folgt:
 | **Header name** | `Authorization` |
 | **API Key value** | `Bearer github_pat_...` |
 
-> **Hinweis:** Im Feld **API Key value** muss `Bearer ` (mit Leerzeichen!) **vor** dem PAT stehen. Copilot Studio übernimmt den Wert 1:1 als Header und ergänzt kein automatisches `Bearer ` davor. Also **nicht** nur `github_pat_xxx`, sondern `Bearer github_pat_xxx`. Wenn die Tools nach dem Speichern nicht aufgelöst werden, ist das in den meisten Fällen die Ursache. Auch dieser Punkt hat mich Zeit gekostet.
+> **Hinweis:** Im Feld **API Key value** muss `Bearer ` (mit Leerzeichen!) **vor** dem PAT stehen. Copilot Studio übernimmt den Wert 1:1 als Header und ergänzt kein automatisches `Bearer ` davor. Also **nicht** nur `github_pat_xxx`, sondern `Bearer github_pat_xxx`. Wenn die Tools nach dem Speichern nicht aufgelöst werden, ist das in den meisten Fällen die Ursache.
 
 Nach dem Speichern dauert es ein paar Sekunden, dann werden alle Tools automatisch in der Liste aufgelöst. Falls nicht: einmal neu laden, dann in Azure und Copilot Studio in die Logs schauen.
 
@@ -511,11 +511,9 @@ Wir haben einen eigenen GitHub MCP Server, der in Azure läuft und von Copilot S
 
 # Warum braucht es GitHub App UND PAT?
 
-Klingt erstmal überflüssig, hat aber einen Grund.
+Die GitHub App löst das Problem mit ablaufenden Tokens: Sie generiert kurzlebige Installation Tokens (60 Minuten Gültigkeit), die unser Wrapper alle 50 Minuten automatisch erneuert. So läuft der Server weiter, ohne dass ihr euch um das Token kümmern müsst.
 
-Die GitHub App löst das Token-Ablauf-Problem: sie generiert kurzlebige Installation Tokens (60 Minuten Gültigkeit), die unser Wrapper alle 50 Minuten automatisch erneuert. So bleibt der Server beliebig lang produktiv ohne manuelle Token-Pflege.
-
-Den PAT brauchen wir aus einem rein technischen Grund: Der `github-mcp-server` Binary akzeptiert im HTTP-Modus nur PATs (`github_pat_...`). Installation Tokens (`ghs_...`) lehnt er ab. Der PAT übernimmt dabei zwei Aufgaben gleichzeitig:
+Den PAT brauchen wir trotzdem, denn der `github-mcp-server` Binary akzeptiert im HTTP-Modus nur PATs (`github_pat_...`). Installation Tokens (`ghs_...`) lehnt er ab. Der PAT übernimmt dabei zwei Aufgaben gleichzeitig:
 
 1. **Endpoint-Schutz:** Wer den PAT nicht kennt, kommt nicht an den MCP Server
 2. **GitHub-API-Fallback:** Der Server kann ihn theoretisch auch für API-Calls nutzen
