@@ -33,9 +33,9 @@ Wenn für das Team "Projektmanagement" als Vorlage ausgewählt wurde, sollen wei
 
 Bislang hat ein Admin diese Schritte erledigt, sobald das Team erstellt war. Das hat den Admin Zeit gekostet und den ganzen Prozess verzögert.
 
-Auf Kundenseite gibt es jetzt eine Azure Function, die diese Schritte abdeckt. Ihr Trigger ist ein HTTP Request, über den der Flow die Group ID des neuen Teams mitgibt. Bleibt die Frage: Woher weiss der Flow, dass ein neues Ticket zur Bearbeitung vorliegt?
+Auf Kundenseite gibt es jetzt eine Azure Function, die diese Schritte abdeckt. Ihr Trigger ist ein HTTP Request, über den der Flow die Group ID des neuen Teams mitgibt. Der Flow muss also nur noch erfahren, dass ein neues Ticket zur Bearbeitung vorliegt.
 
-> ℹ️ **Hinweis:** Auf die Azure Function gehe ich in einem späteren Post genauer ein.
+> **Hinweis:** Auf die Azure Function gehe ich in einem späteren Post genauer ein.
 
 # Warum reicht der Jira Connector nicht?
 

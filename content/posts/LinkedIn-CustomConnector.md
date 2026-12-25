@@ -578,7 +578,7 @@ Zugegeben, es sind viele Optionen. Jede davon hat eine eigene Description, die e
 
 **FERTIG**
 
-Mehr braucht es nicht. Einmal abschicken und sich über den veröffentlichten Post freuen.
+Einmal abschicken und sich über den veröffentlichten Post freuen.
 
 # Typische Fehler und ihre Lösung
 
