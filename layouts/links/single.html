@@ -16,107 +16,48 @@
   @font-face{font-family:'Montserrat';font-weight:400 700;font-display:swap;src:url(/fonts/montserrat-latin.woff2) format('woff2')}
 </style>
 <style>
-  :root {
-    --bg: #0D0D1A;
-    --blue: #3B5BDB;
-    --purple: #7B2FBE;
-    --text: #F0F0FF;
-    --dim: #A0A0C0;
-  }
+  /* Gleicher Look wie die Startseite: Dunkelblau, Gelb als Akzent, Oskar auf Weiß */
+  :root { --tinte: #17173a; --akzent: #ffc93c; }
   * { box-sizing: border-box; }
-  html { background: var(--bg); }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Montserrat', sans-serif;
-    display: flex;
-    justify-content: center;
-    padding: 40px 20px 64px;
-  }
-  .card {
-    width: 100%;
-    max-width: 460px;
-    text-align: center;
-  }
-  .banner {
-    width: 100%;
-    height: auto;
-    border-radius: 16px;
-    display: block;
-    margin-bottom: 28px;
-  }
-  h1 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 42px;
-    letter-spacing: 0.5px;
-    margin: 0 0 6px;
-  }
-  .tagline {
-    color: var(--dim);
-    font-size: 15px;
-    margin: 0 0 32px;
-    letter-spacing: 0.3px;
-  }
-  .description {
-    font-size: 15px;
-    color: var(--text);
-    margin: 0 0 32px;
-    line-height: 1.5;
-    max-width: 40ch;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  .links {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  .links a {
-    display: block;
-    padding: 16px 20px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, var(--blue), var(--purple));
-    color: var(--text);
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 16px;
-  }
-  .links a:hover {
-    filter: brightness(1.1);
-  }
-  .links a:focus-visible {
-    outline: 2px solid var(--text);
-    outline-offset: 3px;
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .links a { transition: filter 0.15s ease; }
-  }
-  footer {
-    margin-top: 40px;
-    color: var(--dim);
-    font-size: 12px;
+  body { margin: 0; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); background: var(--tinte); color: #fff; font: 17px/1.6 'Montserrat', Arial, sans-serif; }
+  main { align-self: center; width: 100%; max-width: 720px; justify-self: end; padding: 56px 64px 40px 32px; }
+  h1 { font: 400 clamp(60px, 7.4vw, 112px)/.9 'Bebas Neue', 'Arial Narrow', sans-serif; margin: 0; }
+  .tagline { margin: 16px 0 0; font-size: 20px; }
+  ul { list-style: none; margin: 36px 0 0; padding: 0; }
+  li { border-bottom: 1px solid #ffffff40; }
+  li a { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 68px; color: #fff; text-decoration: none; font: 400 34px/1 'Bebas Neue', 'Arial Narrow', sans-serif; }
+  li svg { flex: none; width: 26px; fill: none; stroke: var(--akzent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  a:hover { color: var(--akzent); }
+  a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  footer { margin-top: 32px; font-size: 15px; color: #d5d5e6; }
+  .oskar { display: flex; align-items: flex-end; justify-content: center; padding: 40px 32px 0; background: #fff; border-left: 12px solid var(--akzent); }
+  .oskar img { display: block; width: 100%; max-width: 380px; height: auto; }
+  @media (max-width: 760px) {
+    body { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+    main { padding: 32px 20px 28px; }
+    h1 { font-size: min(15.4vw, 100px); }
+    .tagline { margin-top: 10px; font-size: 18px; }
+    ul { margin-top: 20px; }
+    li a { min-height: 60px; font-size: 30px; }
+    .oskar { border-left: 0; border-top: 10px solid var(--akzent); padding-top: 28px; }
+    .oskar img { width: 62%; }
   }
 </style>
 {{ partial "umami.html" . }}
 </head>
 <body>
-  <main class="card">
-    {{ with .Resources.GetMatch "images/*" }}
-      <img class="banner" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Oskar, das Maskottchen von The Raccoon Way">
-    {{ end }}
+  <main>
     <h1>The Raccoon Way</h1>
     <p class="tagline">From No-Code to No-Limits</p>
-    {{ if .Description }}<p class="description">{{ .Description }}</p>{{ end }}
-    <ul class="links">
+    <ul>
       {{ range .Params.links }}
-        <li><a href="{{ .url }}" target="_blank" rel="noopener">{{ .label }}</a></li>
+        <li><a href="{{ .url }}" target="_blank" rel="noopener">{{ .label }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
       {{ end }}
     </ul>
     <footer>&copy; {{ now.Format "2006" }} The Raccoon Way</footer>
   </main>
+  {{ with resources.Get "images/oskar/blitz.webp" }}
+    <div class="oskar"><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Oskar, das Maskottchen von The Raccoon Way"></div>
+  {{ end }}
 </body>
 </html>

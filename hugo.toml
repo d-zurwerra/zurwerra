@@ -36,7 +36,7 @@ title = 'The Raccoon Way'
   author = 'Daniela Zurwerra'
   description = 'Praxiswissen zu Power Platform, Power Automate, Copilot Studio und Azure von Daniela Zurwerra: Tutorials, MCP-Server und Low-Code-Automatisierung.'
   email = 'hello@the-raccoon-way.de'
-  profile = ['https://www.linkedin.com/in/danielazurwerra/', 'https://www.youtube.com/@TheRaccoonWay', 'https://github.com/TheRaccoonWay', 'https://github.com/d-zurwerra']
+  profile = ['https://www.linkedin.com/in/danielazurwerra/', 'https://www.youtube.com/@TheRaccoonWay', 'https://github.com/TheRaccoonWay']
 
   [params.analytics.umami]
     websiteID = 'af09530a-757f-4427-ac84-f5f3452f3000'
