@@ -10,10 +10,12 @@
 
 ## Themen
 - [Audio auswerten mit Whisper und GPT](https://the-raccoon-way.de/themen/audio-auswerten/): Sprachaufnahmen mit Power Automate transkribieren und auswerten: Whisper schreibt den Text, GPT-5-nano sucht die Kontaktdaten heraus, SharePoint speichert alles.
+- [Content-Assistent „Oskar“](https://the-raccoon-way.de/themen/content-assistent-oskar/): Eine Nachricht in Teams wird zum fertigen GitHub Issue: Power Automate fängt die Idee ab, ein Sprachmodell sortiert sie ein und prüft auf Duplikate, du bestätigst.
 - [Copilot Cowork aktivieren](https://the-raccoon-way.de/themen/copilot-cowork-aktivieren/): Copilot Cowork wird nicht angezeigt? So schaltest du es im Microsoft 365 Admin Center frei, mit Abrechnung, Ausgabenrichtlinie und Anthropic-Modellen in der EU.
 - [Custom Connector oder MCP Server?](https://the-raccoon-way.de/themen/custom-connector-oder-mcp-server/): Was ist der Unterschied zwischen Custom Connector und MCP Server, und wann nimmst du was? Mit Vergleich für Power Automate, Power Apps und Copilot Studio.
 - [Dateien nach SharePoint bringen](https://the-raccoon-way.de/themen/dateien-nach-sharepoint/): Zwei Wege, wie Dateien automatisch in SharePoint landen: von Externen ohne Gastzugang per Dateianforderung und aus Power Apps als Anhang per Flow.
 - [Dev-Umgebungen: vom Antrag bis Prod](https://the-raccoon-way.de/themen/dev-umgebungen/): Wie du Power-Platform-Entwicklungsumgebungen per Formular anfragen lässt, automatisch erstellst und Solutions per Azure-DevOps-Pipeline nach Test und Prod bringst.
+- [KI-Agent als Lernpartner](https://the-raccoon-way.de/themen/ki-agent-als-lernpartner/): So baust du in Microsoft 365 Copilot einen Lernassistenten, der dich mit deinen eigenen Unterlagen abfragt und jede Antwort begründet. Mit Aufbau und Stolpersteinen.
 
 ## Werkzeuge
 - [Environment Inventory](https://the-raccoon-way.de/werkzeuge/inventory/): Kostenloses Tool: alle Power-Platform-Umgebungen und Solutions eines Tenants auflisten, in Azure DevOps sichern und wiederherstellen.
