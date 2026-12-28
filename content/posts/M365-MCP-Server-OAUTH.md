@@ -1,7 +1,7 @@
 ---
 title: 'M365 MCP Server selbst hosten: mit Managed Identity und OAuth'
 date: 2026-06-25
-lastmod: 2026-12-23
+lastmod: 2026-12-28
 draft: false
 stufe: 3
 seotitel: 'M365 MCP Server für Copilot Studio mit OAuth selbst hosten'
@@ -341,7 +341,14 @@ Dann auf **Add scope** klicken.
 
 Dann auf **Add application** klicken.
 
-> **Hinweis:** Die Client ID `1fec8e78-bce4-4aaf-ab1b-5451cc387264` ist die feste ID von Microsoft Teams (Desktop und Mobil). Bitte nicht ändern.
+Nutzt ihr Teams auch im Browser, wiederholt ihr den Schritt mit dieser Client ID:
+
+| Feld | Wert |
+|---|---|
+| Client ID | `5e3ce6c0-2b1f-4285-8d4b-75ee78787346` |
+| Authorized scopes | `access_as_agent` anhaken |
+
+> **Hinweis:** Beide Client IDs sind [feste IDs von Microsoft](https://learn.microsoft.com/microsoft-copilot-studio/configure-sso-teams#add-microsoft-teams-client-ids): die erste für Teams auf Desktop und Handy, die zweite für Teams im Browser. Bitte nicht ändern.
 
 ### 7.5 Admin Consent erteilen
 
