@@ -8,6 +8,10 @@
 - [Jira trifft Power Automate – wenn der Standard Connector nicht reicht](https://the-raccoon-way.de/posts/jira-power-automate-http/): Der Jira Connector in Power Automate kennt keine Forms. So liest du Formulare per HTTP Request über die REST API aus, mit Praxisbeispiel.
 - [LinkedIn-Posts mit Power Automate erstellen: Custom Connector selbst bauen](https://the-raccoon-way.de/posts/linkedin-customconnector/): LinkedIn-Posts aus Power Automate veröffentlichen: Custom Connector Schritt für Schritt bauen, von der LinkedIn-App bis zum fertigen Flow.
 
+## Themen
+- [Copilot Cowork aktivieren](https://the-raccoon-way.de/themen/copilot-cowork-aktivieren/): Copilot Cowork wird nicht angezeigt? So schaltest du es im Microsoft 365 Admin Center frei, mit Abrechnung, Ausgabenrichtlinie und Anthropic-Modellen in der EU.
+- [Dateien nach SharePoint bringen](https://the-raccoon-way.de/themen/dateien-nach-sharepoint/): Zwei Wege, wie Dateien automatisch in SharePoint landen: von Externen ohne Gastzugang per Dateianforderung und aus Power Apps als Anhang per Flow.
+
 ## Werkzeuge
 - [Environment Inventory](https://the-raccoon-way.de/werkzeuge/inventory/): Kostenloses Tool: alle Power-Platform-Umgebungen und Solutions eines Tenants auflisten, in Azure DevOps sichern und wiederherstellen.
 - [PowerApps Personalisierung](https://the-raccoon-way.de/werkzeuge/personalisierung/): Theme für Canvas Apps im Browser erstellen: Farben, Schrift und Radius einmal festlegen, für klassische und moderne Controls, mit Kontrastprüfung.
