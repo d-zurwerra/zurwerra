@@ -68,6 +68,11 @@ title = 'The Raccoon Way'
   weight = 50
 
 [[menu.footer]]
+  name = 'KI-Nutzung'
+  url = '/ki/'
+  weight = 55
+
+[[menu.footer]]
   name = 'Impressum'
   url = '/impressum/'
   weight = 60
