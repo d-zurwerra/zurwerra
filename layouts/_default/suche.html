@@ -1,6 +1,6 @@
 {{ define "main" }}
-<a class="zurueck" href="/">← Zurück zur Startseite</a>
-<h1>{{ .Title }}</h1>
+<header class="titel"><a class="zurueck" href="/">← Zurück zur Startseite</a>
+<h1>{{ .Title }}</h1></header>
 <input id="q" type="search" aria-label="Suchbegriff" placeholder="z. B. SharePoint oder MCP">
 <div class="chips">{{ range slice (slice "" "Alles") (slice "video" "Videos") (slice "news" "Raccoon News") (slice "talk" "Raccoon Talks") (slice "artikel" "Artikel") (slice "werkzeug" "Werkzeuge") }}<button class="chip" data-art="{{ index . 0 }}" aria-pressed="false">{{ index . 1 }}</button>{{ end }}</div>
 <p id="treffer" class="lead" aria-live="polite"></p>
