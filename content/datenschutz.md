@@ -3,6 +3,9 @@ title: 'Datenschutzerklärung'
 date: 2026-11-13
 draft: false
 description: 'Datenschutzerklärung von The Raccoon Way: Hosting, Reichweitenmessung mit Umami und Ihre Rechte.'
+robots: "noindex, nofollow"
+sitemap:
+  disable: true
 ---
 
 ## 1. Datenschutz auf einen Blick
