@@ -17,6 +17,10 @@
   videos: ["TsaqKEyQJiM"]
   seite: /werkzeuge/personalisierung
 - stufe: 2
+  titel: "Dev-Umgebungen: vom Antrag bis Prod"
+  videos: ["X56HczbZ0_A", "4W3kkFbptEo", "PxtiF7lweP0", "FDDIJ4dEXkA"]
+  seite: /themen/dev-umgebungen
+- stufe: 2
   titel: Umgebungen im Blick, mit Backup und Restore
   videos: ["X47vhIWzVwI", "Q5FDbX8fue4"]
   seite: /werkzeuge/inventory
@@ -31,9 +35,11 @@
 - stufe: 3
   titel: Custom Connector oder MCP Server?
   videos: ["LCyUPY8bnFM"]
+  seite: /themen/custom-connector-oder-mcp-server
 - stufe: 3
   titel: Audio auswerten mit Whisper und GPT
   videos: ["9E-CrDE9-6c"]
+  seite: /themen/audio-auswerten
 - stufe: 3
   titel: Content-Assistent „Oskar“
   videos: ["a55w1p-bTMc"]
