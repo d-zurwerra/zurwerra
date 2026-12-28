@@ -5,8 +5,8 @@
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
-<div class="wrap">
-{{ partial "kopf.html" . }}
+<div{{ if not .IsHome }} class="wrap"{{ end }}>
+{{ block "kopf" . }}{{ partial "kopf.html" . }}{{ end }}
 <main id="inhalt">{{ block "main" . }}{{ end }}</main>
 <footer class="fuss"><span>&copy; {{ now.Format "2006" }} The Raccoon Way</span>{{ range site.Menus.footer }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}</footer>
 </div>

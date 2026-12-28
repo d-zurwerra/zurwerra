@@ -24,6 +24,8 @@ function suchen() {
   }
   chips.forEach(c => c.setAttribute('aria-pressed', c.dataset.art === art));
   document.getElementById('treffer').textContent = n ? n + ' Treffer' : 'Nichts gefunden. Probier einen kürzeren Begriff.';
+  for (const [name, wert] of [['q', feld.value.trim()], ['art', art]]) wert ? param.set(name, wert) : param.delete(name);
+  history.replaceState(history.state, '', location.pathname + (String(param) && '?' + param) + location.hash);
 }
 feld.oninput = suchen;
 chips.forEach(c => c.onclick = () => { art = c.dataset.art; suchen(); });

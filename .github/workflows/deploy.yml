@@ -6,8 +6,8 @@ on:
       - master
   pull_request: # nur bauen, nicht veröffentlichen
   schedule:
-    - cron: '17 5 * * *' # täglich neue Videos holen
-  workflow_dispatch: # Knopf "Run workflow", z. B. direkt nach einem Upload
+    - cron: '17 5 * * *' # täglich neue Videos und Termine holen
+  workflow_dispatch: # Knopf "Run workflow", z. B. direkt nach einem Upload oder neuen Termin
 
 jobs:
   deploy:
@@ -19,15 +19,16 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Neue Videos holen
+      - name: Neue Videos und Termine holen
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        continue-on-error: true # YouTube-Ausfall darf die Seite nicht blockieren
+        continue-on-error: true # Ausfall von YouTube oder Sessionize darf die Seite nicht blockieren
         run: |
-          python3 scripts/videos.py
-          git diff --quiet data/videos.json && exit 0
+          python3 scripts/videos.py || echo '::warning::Videos nicht abgerufen'
+          python3 scripts/termine.py || echo '::warning::Termine nicht abgerufen'
+          git diff --quiet data/videos.json data/termine.json && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Neue Videos von YouTube' data/videos.json
+          git commit -m 'Neue Videos und Termine' data/videos.json data/termine.json
           git push
 
       - name: Setup Hugo

@@ -13,13 +13,13 @@
 {{ with site.Home.OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">{{ end }}
 <link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/bebas-neue-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/montserrat-latin.woff2" as="font" type="font/woff2" crossorigin>
-<meta name="theme-color" content="#0D0D1A">
+<meta name="theme-color" content="#17173a">
 <meta property="og:site_name" content="{{ site.Title }}"><meta property="og:locale" content="de_DE">
 <meta property="og:type" content="{{ cond (and .IsPage (eq .Section "posts")) "article" "website" }}">
 <meta property="og:title" content="{{ $titel }}"><meta property="og:description" content="{{ $text }}">
 <meta property="og:url" content="{{ .Permalink }}"><meta property="og:image" content="{{ $bild }}">
 <meta name="twitter:card" content="summary_large_image">
-{{ with resources.Get "css/site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
+{{ with slice (resources.Get "css/schriften.css") (resources.Get (cond .IsHome "css/start.css" "css/site.css")) | resources.Concat (cond .IsHome "css/start-seite.css" "css/unterseite.css") | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
 {{ $autorin := dict "@type" "Person" "name" site.Params.author "url" site.Home.Permalink -}}
 {{ $daten := slice -}}
 {{ if or .IsHome (eq .RelPermalink "/posts/ueber-mich/") -}}
