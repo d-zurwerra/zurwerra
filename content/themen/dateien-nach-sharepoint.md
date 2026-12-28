@@ -41,7 +41,7 @@ Normalerweise bindest du das Attachment-Control in ein Formular ein und schickst
 3. Wandle die Datei in Base64 um.
 4. Übergib sie an einen Flow, der sie als Anhang am Eintrag speichert.
 
-Wie du die Aufnahme danach auswertest, zeige ich in [einem eigenen Video](https://www.youtube.com/watch?v=9E-CrDE9-6c).
+Wie du die Aufnahme danach auswertest, steht unter [Audio auswerten mit Whisper und GPT](/themen/audio-auswerten/).
 
 ## Was tun, wenn etwas klemmt?
 
