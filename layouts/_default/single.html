@@ -1,9 +1,9 @@
 {{ define "main" }}
 {{ $artikel := and (eq .Section "posts") .Params.tags }}
 <article class="artikel">
-{{ if $artikel }}<a class="zurueck" href="/posts/">← Alle Artikel</a>{{ else }}<a class="zurueck" href="/">← Zurück zur Startseite</a>{{ end }}
+<header class="titel">{{ if $artikel }}<a class="zurueck" href="/posts/">← Alle Artikel</a>{{ else }}<a class="zurueck" href="/">← Zurück zur Startseite</a>{{ end }}
 <h1>{{ .Title }}</h1>
-{{ if $artikel }}<p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01.2006" }}</time> · {{ .ReadingTime }} Min. Lesezeit · {{ site.Params.author }}</p>{{ end }}
+{{ if $artikel }}<p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01.2006" }}</time> · {{ .ReadingTime }} Min. Lesezeit · {{ site.Params.author }}</p>{{ end }}</header>
 {{ with .Params.cover }}{{ partial "bild.html" (dict "src" .image "alt" .alt "class" "cover") }}{{ end }}
 {{ $inhalt := .Content }}{{ if in $inhalt "<h1" }}{{ range slice 5 4 3 2 1 }}{{ $inhalt = replaceRE (printf "<(/?)h%d([ >])" .) (printf "<${1}h%d${2}" (add . 1)) $inhalt }}{{ end }}{{ end -}}
 <div class="text">{{ $inhalt | safeHTML }}</div>
