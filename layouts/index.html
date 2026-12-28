@@ -1,7 +1,7 @@
 {{ define "kopf" }}<header class="auftakt">
 {{ partial "kopf.html" . }}
 <div class="text"><h1>From No-Code<br>to No-Limits</h1>{{ .Content }}<div class="wege"><a class="btn" href="#weg">Finde deinen Einstieg</a><a class="zwei" href="https://www.youtube.com/@TheRaccoonWay" target="_blank" rel="noopener">YouTube-Kanal</a></div></div>
-{{ with resources.Get "bilder/daniela.jpeg" }}{{/* unten beschnitten: Logo auf der Jacke */}}{{ with .Crop "1536x1890 TopLeft" }}{{ $klein := .Resize "800x webp q84" }}{{ with .Resize "1200x webp q84" }}<img class="foto" src="{{ .RelPermalink }}" srcset="{{ $klein.RelPermalink }} 800w, {{ .RelPermalink }} 1200w" sizes="(max-width:760px) 100vw, 47vw" width="{{ .Width }}" height="{{ .Height }}" alt="Daniela Zurwerra" fetchpriority="high">{{ end }}{{ end }}{{ end }}
+{{ with resources.Get "bilder/daniela.jpeg" }}{{ $klein := .Resize "800x webp q84" }}{{ with .Resize "1200x webp q84" }}<img class="foto" src="{{ .RelPermalink }}" srcset="{{ $klein.RelPermalink }} 800w, {{ .RelPermalink }} 1200w" sizes="(max-width:760px) 100vw, 47vw" width="{{ .Width }}" height="{{ .Height }}" alt="Daniela Zurwerra" fetchpriority="high">{{ end }}{{ end }}
 </header>{{ end }}
 
 {{ define "main" }}
