@@ -9,8 +9,11 @@
 - [LinkedIn-Posts mit Power Automate erstellen: Custom Connector selbst bauen](https://the-raccoon-way.de/posts/linkedin-customconnector/): LinkedIn-Posts aus Power Automate veröffentlichen: Custom Connector Schritt für Schritt bauen, von der LinkedIn-App bis zum fertigen Flow.
 
 ## Themen
+- [Audio auswerten mit Whisper und GPT](https://the-raccoon-way.de/themen/audio-auswerten/): Sprachaufnahmen mit Power Automate transkribieren und auswerten: Whisper schreibt den Text, GPT-5-nano sucht die Kontaktdaten heraus, SharePoint speichert alles.
 - [Copilot Cowork aktivieren](https://the-raccoon-way.de/themen/copilot-cowork-aktivieren/): Copilot Cowork wird nicht angezeigt? So schaltest du es im Microsoft 365 Admin Center frei, mit Abrechnung, Ausgabenrichtlinie und Anthropic-Modellen in der EU.
+- [Custom Connector oder MCP Server?](https://the-raccoon-way.de/themen/custom-connector-oder-mcp-server/): Was ist der Unterschied zwischen Custom Connector und MCP Server, und wann nimmst du was? Mit Vergleich für Power Automate, Power Apps und Copilot Studio.
 - [Dateien nach SharePoint bringen](https://the-raccoon-way.de/themen/dateien-nach-sharepoint/): Zwei Wege, wie Dateien automatisch in SharePoint landen: von Externen ohne Gastzugang per Dateianforderung und aus Power Apps als Anhang per Flow.
+- [Dev-Umgebungen: vom Antrag bis Prod](https://the-raccoon-way.de/themen/dev-umgebungen/): Wie du Power-Platform-Entwicklungsumgebungen per Formular anfragen lässt, automatisch erstellst und Solutions per Azure-DevOps-Pipeline nach Test und Prod bringst.
 
 ## Werkzeuge
 - [Environment Inventory](https://the-raccoon-way.de/werkzeuge/inventory/): Kostenloses Tool: alle Power-Platform-Umgebungen und Solutions eines Tenants auflisten, in Azure DevOps sichern und wiederherstellen.
