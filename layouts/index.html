@@ -16,8 +16,10 @@
 <div class="tabs" role="tablist" aria-label="Dein Weg">{{ range $s.stufen }}<button role="tab" id="tab-{{ .stufe }}" aria-controls="stufe-{{ .stufe }}">{{ index (split .titel ": ") 0 }}</button>{{ end }}</div>
 {{ range $s.stufen }}{{ $hier := where $videos "stufe" (string .stufe) }}
 <div class="stufe" role="tabpanel" id="stufe-{{ .stufe }}" aria-labelledby="tab-{{ .stufe }}"><div class="wort"><h3>{{ index (split .titel ": ") 1 }}</h3><p>{{ .text }}</p></div>
-{{ with index $hier 0 }}<a class="film" href="https://www.youtube.com/watch?v={{ .id }}" target="_blank" rel="noopener">{{ partialCached "thumb.html" .id .id }}<strong>{{ .titel }}</strong></a>{{ end }}
-<div><ul class="filme">{{ range first 5 (after 1 $hier) }}{{ partial "film.html" . }}{{ end }}</ul>{{ with after 6 $hier }}<details class="mehr"><summary>{{ len . }} weitere</summary><ul class="filme">{{ range . }}{{ partial "film.html" . }}{{ end }}</ul></details>{{ end }}</div></div>{{ end }}
+{{ $themen := where hugo.Data.themen "stufe" (int .stufe) }}{{ $drin := slice }}{{ range hugo.Data.themen }}{{ $drin = $drin | append .videos }}{{ end }}
+{{ $neu := slice }}{{ range $hier }}{{ if not (in $drin .id) }}{{ $neu = $neu | append (dict "titel" .titel "videos" (slice .id)) }}{{ end }}{{ end }}{{ $themen = $neu | append $themen }}
+{{ with index $themen 0 }}{{ partial "thema.html" (dict "thema" . "gross" true) }}{{ end }}
+<div><ul class="filme">{{ range after 1 $themen }}<li>{{ partial "thema.html" (dict "thema" .) }}</li>{{ end }}</ul></div></div>{{ end }}
 <script>
 {
   const tabs = [...document.querySelectorAll('[role=tab]')];
@@ -34,6 +36,45 @@
   addEventListener('load', ausAdresse);
 }
 </script></section>
+
+<dialog id="fenster" aria-label="Übersicht zum Thema"><div class="leiste"><a href="/">Als eigene Seite öffnen</a><button class="btn" type="button">Schließen</button></div><div class="inhalt"></div></dialog>
+<script>
+{
+  // Übersichten im Fenster zeigen. Ohne JavaScript oder bei Fehlern öffnet sich die normale Seite.
+  // Eigener Bereich (Shadow DOM), weil Unterseiten site.css nutzen und die Startseite start.css.
+  const fenster = document.getElementById('fenster'), link = fenster.querySelector('.leiste a');
+  const inhalt = fenster.querySelector('.inhalt').attachShadow({ mode: 'open' });
+  const rand = document.createElement('style');
+  rand.textContent = ':host{display:block;padding:0 28px 28px;font:15px/1.55 Mont,MontErsatz,sans-serif;color:var(--text)}.titel{margin:0 -28px 32px;padding:16px 28px 28px}h1{font-size:clamp(34px,5vw,52px)}h2,h3{scroll-margin-top:76px}@media(max-width:760px){:host{padding:0 20px 24px}.titel{margin-inline:-20px;padding-inline:20px}}';
+  let karte;
+  document.querySelectorAll('a[data-fenster]').forEach(a => a.addEventListener('click', async e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    try {
+      const antwort = await fetch(a.href);
+      if (!antwort.ok) throw antwort.status;
+      const seite = new DOMParser().parseFromString(await antwort.text(), 'text/html');
+      const stil = document.importNode(seite.querySelector('link[rel=stylesheet]')), haupt = seite.querySelector('main');
+      haupt.querySelectorAll('.zurueck, script').forEach(x => x.remove());
+      const geladen = new Promise((ja, nein) => { stil.onload = ja; stil.onerror = nein; });
+      inhalt.replaceChildren(stil, rand, ...haupt.childNodes);
+      await geladen;
+    } catch { location.href = a.href; return; }
+    link.href = a.href; karte = a;
+    fenster.showModal(); fenster.scrollTop = 0;
+    history.pushState({ fenster: true }, '', a.href);
+  }));
+  const zu = () => history.state?.fenster ? history.back() : fenster.close();
+  addEventListener('popstate', () => fenster.close());
+  fenster.addEventListener('close', () => setTimeout(() => karte?.focus()));
+  fenster.addEventListener('cancel', e => { e.preventDefault(); zu(); });
+  fenster.addEventListener('click', e => { if (e.target === fenster || e.target.closest('.leiste button')) zu(); });
+  inhalt.addEventListener('click', e => {
+    const anker = e.target.closest('a[href^="#"]');
+    if (anker) { e.preventDefault(); inhalt.getElementById(decodeURIComponent(anker.hash.slice(1)))?.scrollIntoView(); }
+  });
+}
+</script>
 
 <section class="artikel">{{ partial "oskar.html" (dict "pose" "lupe" "hoehe" 720) }}<div class="inhalt"><h2>Artikel</h2><p>Schritt für Schritt zum Nachbauen, samt Stolpersteinen.</p><ul>{{ range first 5 (where (where site.RegularPages "Section" "posts") "Params.stufe" "ne" nil) }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul><a class="btn" href="/posts/">Alle Artikel lesen</a></div></section>
 

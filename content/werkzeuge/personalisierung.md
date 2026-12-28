@@ -49,3 +49,5 @@ Bei einer neuen Marke ersetzt du nur den Teil zwischen `BEGIN Branding` und `END
 - **Der Import meldet einen Namenskonflikt:** Wähle „Aktualisieren“ oder trage im Tool unter „Weitere Optionen“ einen neuen Namen ein. Das geht nur bei Paketen.
 
 Die Firmenfarben kannst du auch aus einer SharePoint-Liste laden. Wie du die Liste aufbaust, steht in der [README](https://github.com/TheRaccoonWay/PowerApps-Personalization#schritt-firmenfarben-aus-sharepoint-optional).
+
+Ein riesiges Danke an Luise Freese und Robin Rosengrün: Ihre Material-Design-Vorlage steckt im OnStart-Block, ich habe sie nur etwas abgewandelt.

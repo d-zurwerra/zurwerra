@@ -1,0 +1,39 @@
+# Themen in "Dein Weg". Reihenfolge hier = Reihenfolge auf der Startseite.
+# seite: optional. Ohne seite führt das Thema direkt zu den Videos.
+# Videos, die hier fehlen, erscheinen auf ihrer Stufe von allein als eigenes Thema.
+- stufe: 1
+  titel: Dateien nach SharePoint bringen
+  videos: ["M4-AMqKbygM", "Zr7Jym2LM2Y"]
+  seite: /themen/dateien-nach-sharepoint
+- stufe: 1
+  titel: Copilot Cowork aktivieren
+  videos: ["YFCJedK24vg"]
+  seite: /themen/copilot-cowork-aktivieren
+- stufe: 1
+  titel: KI-Agent als Lernpartner
+  videos: ["DJ8GEC1cYsc"]
+- stufe: 1
+  titel: Power Apps personalisieren
+  videos: ["TsaqKEyQJiM"]
+  seite: /werkzeuge/personalisierung
+- stufe: 2
+  titel: Umgebungen im Blick, mit Backup und Restore
+  videos: ["X47vhIWzVwI", "Q5FDbX8fue4"]
+  seite: /werkzeuge/inventory
+- stufe: 3
+  titel: M365 MCP Server
+  videos: ["1HfDlisvlsc"]
+  seite: /werkzeuge/m365-mcp
+- stufe: 3
+  titel: GitHub MCP Server
+  videos: ["NdmYQ0zuo04"]
+  seite: /posts/github-MCP-Server
+- stufe: 3
+  titel: Custom Connector oder MCP Server?
+  videos: ["LCyUPY8bnFM"]
+- stufe: 3
+  titel: Audio auswerten mit Whisper und GPT
+  videos: ["9E-CrDE9-6c"]
+- stufe: 3
+  titel: Content-Assistent „Oskar“
+  videos: ["a55w1p-bTMc"]
