@@ -1,0 +1,4 @@
+{{- /* {{< video ID >}} zeigt ein Video aus data/videos.json mitten im Text. */ -}}
+{{- with index (where hugo.Data.videos "id" (.Get 0)) 0 -}}
+<a class="teil" href="https://www.youtube.com/watch?v={{ .id }}" target="_blank" rel="noopener"><span class="thumb">{{ partialCached "thumb.html" .id .id }}</span><span><small>Video ansehen</small><strong>{{ .titel }}</strong></span></a>
+{{- else }}{{ errorf "Video nicht gefunden: %s" (.Get 0) }}{{ end -}}

@@ -6,6 +6,10 @@
 {{ range where (where site.RegularPages "Section" "posts") "Params.tags" "ne" nil -}}{{ if .Params.tags -}}
 - [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . }}{{ end }}
 {{ end }}{{ end }}
+## Themen
+{{ range where site.RegularPages "Section" "themen" -}}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
+{{ end }}
 ## Werkzeuge
 {{ range (where site.RegularPages "Section" "werkzeuge").ByWeight -}}
 - [{{ .Title }}]({{ .Permalink }}): {{ .Description }}

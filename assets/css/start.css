@@ -51,6 +51,12 @@ h1{font-size:clamp(64px,8.6vw,136px);line-height:.9;white-space:nowrap}
 .filme{display:grid;gap:18px}.filme a{display:grid;grid-template-columns:132px 1fr;gap:18px;align-items:center;font-size:16px;line-height:1.4;font-weight:600;text-decoration:none}.filme img{border-radius:6px}
 .stufe .mehr{margin-top:20px}.stufe .mehr summary{cursor:pointer;font-weight:700;padding:10px 0}.stufe .mehr ul{margin-top:10px}
 .film:hover strong,.filme a:hover span{text-decoration:underline}
+.weg small{display:block;margin-top:4px;color:var(--akzent);font-size:14px;font-weight:600}
+
+/* Übersicht zu einem Thema als Fenster über der Startseite */
+#fenster{width:min(920px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 48px);padding:0;border:0;border-radius:14px;background:#fff;color:var(--tinte);overflow-y:auto;overscroll-behavior:contain}
+#fenster::backdrop{background:#0b0b20d9}body:has(#fenster[open]){overflow:hidden}
+.leiste{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 28px;background:var(--tinte);color:#fff;font-size:16px}.leiste a:hover{color:#fff}.leiste .btn{min-height:44px;padding:0 20px;border:0;font:inherit;font-weight:700;cursor:pointer}.leiste .btn:hover{background:#fff;color:var(--tinte)}.leiste :focus-visible{outline-color:#fff}
 
 .artikel{display:grid;grid-template-columns:1fr 1.7fr;gap:40px 72px;align-items:end;padding-bottom:0}
 .artikel .oskar{width:min(100%,360px)}.artikel h2{margin-bottom:16px}.artikel .inhalt{padding-bottom:clamp(80px,9vw,136px)}
@@ -101,5 +107,6 @@ h1{font-size:clamp(64px,8.6vw,136px);line-height:.9;white-space:nowrap}
 .hallo{gap:24px}.naechste li{padding:28px 24px}.naechste li+li{padding:14px 24px;gap:4px}.naechste .btn{justify-self:start}.hallo h2:nth-of-type(2){margin-top:32px}.maskottchen{gap:18px;font-size:17px}.maskottchen .oskar{width:104px}.tabs{justify-content:space-between;gap:10px;margin:32px 0}.tabs button{font-size:min(9.2vw,60px)}
 .artikel .inhalt{order:-1;padding-bottom:32px}.kiste .inhalt{padding-bottom:40px}.buehne .inhalt{order:-1;padding-bottom:40px}.artikel .oskar,.kiste .oskar,.buehne .oskar{width:62%;justify-self:center}
 .buehne dl{grid-template-columns:1fr;gap:24px}.format{grid-template-columns:104px 1fr;gap:18px;align-items:start}.format .oskar{width:104px;height:124px}
-.filme a{grid-template-columns:112px 1fr;gap:14px}}
+.filme a{grid-template-columns:112px 1fr;gap:14px}
+#fenster{width:100%;height:100dvh;max-height:none;margin:0;border-radius:0}.leiste{padding:10px 20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
