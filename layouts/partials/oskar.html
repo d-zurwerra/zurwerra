@@ -1,0 +1,1 @@
+{{ with resources.Get (printf "images/oskar/%s.webp" .pose) }}{{ $b := . }}{{ if gt .Height $.hoehe }}{{ $b = .Resize (printf "x%d webp q85" $.hoehe) }}{{ end }}<img class="oskar" src="{{ $b.RelPermalink }}" width="{{ $b.Width }}" height="{{ $b.Height }}" alt="" loading="lazy">{{ end }}

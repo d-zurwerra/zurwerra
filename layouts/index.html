@@ -1,40 +1,50 @@
+{{ define "kopf" }}<header class="auftakt">
+{{ partial "kopf.html" . }}
+<div class="text"><h1>From No-Code<br>to No-Limits</h1>{{ .Content }}<div class="wege"><a class="btn" href="#weg">Finde deinen Einstieg</a><a class="zwei" href="https://www.youtube.com/@TheRaccoonWay" target="_blank" rel="noopener">YouTube-Kanal</a></div></div>
+{{ with resources.Get "bilder/daniela.jpeg" }}{{/* unten beschnitten: Logo auf der Jacke */}}{{ with .Crop "1536x1890 TopLeft" }}{{ $klein := .Resize "800x webp q84" }}{{ with .Resize "1200x webp q84" }}<img class="foto" src="{{ .RelPermalink }}" srcset="{{ $klein.RelPermalink }} 800w, {{ .RelPermalink }} 1200w" sizes="(max-width:760px) 100vw, 47vw" width="{{ .Width }}" height="{{ .Height }}" alt="Daniela Zurwerra" fetchpriority="high">{{ end }}{{ end }}{{ end }}
+</header>{{ end }}
+
 {{ define "main" }}
 {{ $videos := hugo.Data.videos }}{{ $s := hugo.Data.startseite }}
-<div class="start">
-<header class="hero"><div><h1>From No-Code<br>to <i>No-Limits</i></h1>{{ .Content }}<a class="btn" href="#weg">Finde deinen Einstieg</a> <a class="btn ghost" href="https://www.youtube.com/@TheRaccoonWay">YouTube-Kanal</a></div>
-<div class="buehne"><svg class="kreise" viewBox="0 0 500 500" aria-hidden="true"><circle cx="250" cy="250" r="245"/><circle cx="250" cy="250" r="185"/></svg>
-{{ with resources.Get "images/oskar/blitz.webp" }}{{ with .Resize "760x webp q85" }}<img class="oskar" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Oskar, der Waschbär von The Raccoon Way" fetchpriority="high">{{ end }}{{ end }}
-<span class="flug mensch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.5 3.5-7.5 8-7.5s8 3 8 7.5z"/></svg></span>
-<span class="flug f1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5 M16 7l5 5-5 5 M13.5 5l-3 14"/></svg></span>
-<span class="flug f2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4 M6 16v-4h12v4"/></svg></span>
-<span class="flug f3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6 M10 21h4 M8.5 15a6 6 0 1 1 7 0c-.6.5-.5 1.5-.5 3H9c0-1.5.1-2.5-.5-3z"/></svg></span></div></header>
+<section class="hallo"><h2>Hallo, ich bin Daniela</h2><div class="satz">{{ $s.vorstellung | $.Page.RenderString (dict "display" "block") }}</div>
+<h2>Und das ist Oskar</h2><div class="maskottchen">{{ partial "oskar.html" (dict "pose" "blitz" "hoehe" 420) }}<p>{{ $s.oskar }}</p></div></section>
 
-<div class="bento">
-{{ with index $videos 0 }}{{ $link := printf "https://www.youtube.com/watch?v=%s" .id }}<div class="haupt"><div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9v6l5-3z"/></svg><h2>Videos</h2><small>Neu im Kanal</small><strong><a href="{{ $link }}" target="_blank" rel="noopener">{{ .titel }}</a></strong>{{ with .teaser }}<span>{{ . }}</span>{{ end }}<a class="alle" href="/suche/?art=video">Alle Videos ansehen →</a></div><a class="thumb" href="{{ $link }}" target="_blank" rel="noopener" aria-label="Video ansehen: {{ .titel }}">{{ partialCached "thumb.html" .id .id }}<span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span></a></div>{{ end }}
-<a href="/posts/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z M9 11h7 M9 15h7"/></svg><h2>Artikel</h2><span>Schritt für Schritt zum Nachbauen, samt Stolpersteinen.</span><i class="pfeil" aria-hidden="true">→</i>{{ with resources.Get "images/oskar/lupe.webp" }}{{ with .Resize "300x webp q85" }}<img class="oskar" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy">{{ end }}{{ end }}</a>
-<a href="#werkzeuge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v11H3z M9 9V5h6v4 M3 14h18 M12 12v4"/></svg><h2>Werkzeugkiste</h2><span>Fertige Tools von GitHub zum Mitnehmen.</span><i class="pfeil" aria-hidden="true">→</i>{{ with resources.Get "images/oskar/laptop.webp" }}{{ with .Resize "300x webp q85" }}<img class="oskar" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy">{{ end }}{{ end }}</a>
-<a href="#sessions"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0 M12 18v3"/></svg><h2>Sessions</h2><span>Themen, Slides und Anfragen für dein Event.</span><i class="pfeil" aria-hidden="true">→</i>{{ with resources.Get "images/oskar/mikro.webp" }}{{ with .Resize "300x webp q85" }}<img class="oskar" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy">{{ end }}{{ end }}</a>
-</div>
+{{ with index $videos 0 }}{{ $link := printf "https://www.youtube.com/watch?v=%s" .id }}
+<section class="neu"><a class="bild" href="{{ $link }}" target="_blank" rel="noopener" aria-label="Video ansehen: {{ .titel }}">{{ partialCached "thumb.html" .id .id }}</a><div><h2>Neu im Kanal</h2><h3>{{ .titel }}</h3>{{ with .teaser }}<p>{{ . }}</p>{{ end }}<div class="wege"><a class="btn" href="{{ $link }}" target="_blank" rel="noopener">Video ansehen</a><a class="zwei" href="/suche/?art=video">Alle Videos ansehen</a></div></div></section>{{ end }}
 
-<section id="weg"><h2>Dein Weg</h2><p class="lead">Steig ein, wo du gerade stehst.</p><div class="path">
-{{ range $s.stufen }}{{ $stufe := string .stufe }}{{ $hier := where $videos "stufe" $stufe }}
-<div class="step" id="stufe-{{ $stufe }}"><div class="dot" aria-hidden="true">{{ $stufe }}</div><details class="klapp">{{ partial "klapp-kopf.html" (dict "titel" .titel "text" .text "anzahl" (len $hier)) }}
-<div class="split">{{ with index $hier 0 }}{{ partial "video.html" (dict "video" . "marke" "Neu auf dieser Stufe") }}{{ end }}
-<div class="list">{{ range first 5 (after 1 $hier) }}{{ partial "video-mini.html" . }}{{ end }}
-{{ with after 6 $hier }}<details><summary>{{ len . }} weitere</summary><div class="list">{{ range . }}{{ partial "video-mini.html" . }}{{ end }}</div></details>{{ end }}</div></div>
-{{ with where (where site.RegularPages "Section" "posts") "Params.stufe" (int $stufe) }}<div class="chips">{{ range . }}<a class="chip" href="{{ .RelPermalink }}">Artikel: {{ .Title }}</a>{{ end }}</div>{{ end }}</details></div>{{ end }}
-</div></section>
+<section class="weg" id="weg"><h2>Dein Weg</h2><p class="unter">Steig ein, wo du gerade stehst.</p>
+<div class="tabs" role="tablist" aria-label="Dein Weg">{{ range $s.stufen }}<button role="tab" id="tab-{{ .stufe }}" aria-controls="stufe-{{ .stufe }}">{{ index (split .titel ": ") 0 }}</button>{{ end }}</div>
+{{ range $s.stufen }}{{ $hier := where $videos "stufe" (string .stufe) }}
+<div class="stufe" role="tabpanel" id="stufe-{{ .stufe }}" aria-labelledby="tab-{{ .stufe }}"><div class="wort"><h3>{{ index (split .titel ": ") 1 }}</h3><p>{{ .text }}</p></div>
+{{ with index $hier 0 }}<a class="film" href="https://www.youtube.com/watch?v={{ .id }}" target="_blank" rel="noopener">{{ partialCached "thumb.html" .id .id }}<strong>{{ .titel }}</strong></a>{{ end }}
+<div><ul class="filme">{{ range first 5 (after 1 $hier) }}{{ partial "film.html" . }}{{ end }}</ul>{{ with after 6 $hier }}<details class="mehr"><summary>{{ len . }} weitere</summary><ul class="filme">{{ range . }}{{ partial "film.html" . }}{{ end }}</ul></details>{{ end }}</div></div>{{ end }}
+<script>
+{
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  const tafel = b => document.getElementById(b.getAttribute('aria-controls'));
+  const zeig = b => { for (const t of tabs) { const an = t === b; t.setAttribute('aria-selected', an); t.tabIndex = an ? 0 : -1; tafel(t).hidden = !an; } };
+  for (const b of tabs) {
+    b.onclick = () => zeig(b);
+    b.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; const n = tabs[(tabs.indexOf(b) + d + tabs.length) % tabs.length]; zeig(n); n.focus(); };
+  }
+  // Links wie /#stufe-2 stehen in den Videobeschreibungen
+  const ausAdresse = () => { const b = tabs.find(t => '#' + t.getAttribute('aria-controls') === location.hash); if (b) { zeig(b); document.getElementById('weg').scrollIntoView(); } };
+  zeig(tabs[0]);
+  addEventListener('hashchange', ausAdresse);
+  addEventListener('load', ausAdresse);
+}
+</script></section>
 
-<section id="formate"><h2>Raccoon-Formate</h2><div class="formate">
-{{ range $s.formate }}{{ $f := . }}{{ $hier := where $videos "stufe" .stufe }}
-<details class="klapp">{{ partial "klapp-kopf.html" (dict "titel" .titel "text" .text "anzahl" (len $hier) "bild" (index (dict "news" "zeitung" "talk" "talk") .stufe)) }}<div class="grid">{{ range $hier }}{{ partial "video.html" (dict "video" . "marke" $f.titel) }}{{ end }}</div></details>{{ end }}</div></section>
+<section class="artikel">{{ partial "oskar.html" (dict "pose" "lupe" "hoehe" 720) }}<div class="inhalt"><h2>Artikel</h2><p>Schritt für Schritt zum Nachbauen, samt Stolpersteinen.</p><ul>{{ range first 5 (where (where site.RegularPages "Section" "posts") "Params.stufe" "ne" nil) }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul><a class="btn" href="/posts/">Alle Artikel lesen</a></div></section>
 
-<section id="werkzeuge" class="band"><h2>Werkzeugkiste</h2><p class="lead">{{ (site.GetPage "/werkzeuge").Description }}</p><div class="two">{{ range (where site.RegularPages "Section" "werkzeuge").ByWeight }}{{ partial "werkzeug.html" . }}{{ end }}</div></section>
+<section class="kiste" id="werkzeuge"><div class="inhalt"><h2>Werkzeugkiste</h2><p class="unter">{{ (site.GetPage "/werkzeuge").Description }}</p><ul>{{ range (where site.RegularPages "Section" "werkzeuge").ByWeight }}<li><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Description }}</p><a class="git" href="{{ .Params.repo }}" target="_blank" rel="noopener" aria-label="{{ .Title }} auf GitHub ansehen">Auf GitHub ansehen</a></li>{{ end }}</ul></div>{{ partial "oskar.html" (dict "pose" "laptop" "hoehe" 720) }}</section>
 
-<section id="sessions"><h2>Sessions</h2><div class="buehnen">
-<div class="box themen"><h3>Darüber spreche ich</h3><dl>{{ range $s.themen }}<div><dt>{{ .titel }}</dt><dd>{{ .text }}</dd></div>{{ end }}</dl><a class="btn klein" href="mailto:{{ site.Params.email }}">Für dein Event anfragen</a> <a class="btn ghost klein" href="https://sessionize.com/d-zurwerra">Alle Sessions auf Sessionize</a></div>
-<div class="box events"><h3>Hier war ich dabei</h3><ul>{{ range $s.events }}<li><b>{{ .name }}</b>, {{ .wann }}{{ with .text }}<br>{{ . | markdownify }}{{ end }}</li>{{ end }}</ul></div></div></section>
+<section class="formate" id="formate"><h2>Raccoon-Formate</h2>{{ range $s.formate }}{{ $hier := where $videos "stufe" .stufe }}<div class="format">{{ partial "oskar.html" (dict "pose" (index (dict "news" "zeitung" "talk" "talk") .stufe) "hoehe" 520) }}<div><h3>{{ .titel }}</h3><p>{{ .text }}</p><ul>{{ range first 5 $hier }}<li><a href="https://www.youtube.com/watch?v={{ .id }}" target="_blank" rel="noopener">{{ .titel }}</a></li>{{ end }}</ul>{{ if gt (len $hier) 5 }}<a class="zwei" href="/suche/?art={{ .stufe }}">Alle {{ len $hier }} ansehen</a>{{ end }}</div></div>{{ end }}</section>
 
-<section class="me">{{ with resources.Get "bilder/daniela.jpeg" }}{{ with .Resize "420x webp q85" }}<img src="{{ .RelPermalink }}" width="160" height="160" loading="lazy" alt="Daniela Zurwerra">{{ end }}{{ end }}<div><h3>Hallo, ich bin Daniela</h3>{{ $s.vorstellung | $.Page.RenderString (dict "display" "block") }}</div></section>
-</div>
+<section class="buehne" id="sessions">{{ partial "oskar.html" (dict "pose" "mikro" "hoehe" 720) }}<div class="inhalt"><h2>Darüber spreche ich</h2><dl>{{ range $s.themen }}<div><dt>{{ .titel }}</dt><dd>{{ .text }}</dd></div>{{ end }}</dl><div class="wege"><a class="btn" href="mailto:{{ site.Params.email }}">Für dein Event anfragen</a><a class="zwei" href="https://sessionize.com/d-zurwerra" target="_blank" rel="noopener">Alle Sessions auf Sessionize</a></div></div></section>
+
+{{ $termine := slice }}{{ range hugo.Data.termine }}{{ $termine = $termine | append (merge . (index $s.termin_zusatz .id | default dict)) }}{{ end }}
+{{ $heute := now.Format "2006-01-02" }}
+{{ with sort (where $termine "bis" "ge" $heute) "von" }}<section class="naechste"><h2>Hier triffst du mich</h2><ul>{{ range . }}<li><p class="wann">{{ .wann }}</p><div><h3>{{ .name }}</h3>{{ with .vorab | default .ort }}<p>{{ . }}</p>{{ end }}</div>{{ with .url }}<a class="btn" href="{{ . }}" target="_blank" rel="noopener">Zum Event</a>{{ end }}</li>{{ end }}</ul></section>{{ end }}
+{{ with sort (where $termine "bis" "lt" $heute) "bis" "desc" }}<section class="dabei"><h2>Hier war ich dabei</h2><ul>{{ range first 6 . }}{{ partial "rueckblick.html" . }}{{ end }}</ul>{{ with after 6 . }}<details><summary>{{ len . }} weitere</summary><ul>{{ range . }}{{ partial "rueckblick.html" . }}{{ end }}</ul></details>{{ end }}</section>{{ end }}
 {{ end }}
