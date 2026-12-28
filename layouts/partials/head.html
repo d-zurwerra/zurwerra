@@ -1,7 +1,7 @@
 {{- $titel := cond .IsHome (printf "%s – Power Platform, Power Automate und Copilot Studio" site.Title) (printf "%s | %s" .Title site.Title) -}}
 {{- with .Params.seotitel }}{{ $titel = . }}{{ end -}}
 {{- $text := .Description | default site.Params.description -}}
-{{- $bild := ((site.GetPage "/links").Resources.GetMatch "images/oskar*").Permalink -}}
+{{- $bild := ((site.GetPage "/links").Resources.GetMatch "images/teilen*").Permalink -}}
 {{- with .Params.cover.image }}{{ $bild = . | absURL }}{{ with resources.Get (printf "bilder/%s" (path.Base .)) }}{{ $bild = (.Fit "1200x1200 jpg q82").Permalink }}{{ end }}{{ end -}}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -16,7 +16,7 @@
 <meta name="theme-color" content="#17173a">
 <meta property="og:site_name" content="{{ site.Title }}"><meta property="og:locale" content="de_DE">
 <meta property="og:type" content="{{ cond (and .IsPage (eq .Section "posts")) "article" "website" }}">
-<meta property="og:title" content="{{ $titel }}"><meta property="og:description" content="{{ $text }}">
+<meta property="og:title" content="{{ cond .IsHome (printf "%s: From No-Code to No-Limits" site.Title) $titel }}"><meta property="og:description" content="{{ $text }}">
 <meta property="og:url" content="{{ .Permalink }}"><meta property="og:image" content="{{ $bild }}">
 <meta name="twitter:card" content="summary_large_image">
 {{ with slice (resources.Get "css/schriften.css") (resources.Get (cond .IsHome "css/start.css" "css/site.css")) | resources.Concat (cond .IsHome "css/start-seite.css" "css/unterseite.css") | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
