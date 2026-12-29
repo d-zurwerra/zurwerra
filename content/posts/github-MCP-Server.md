@@ -9,7 +9,7 @@ description: 'Eigenen GitHub MCP Server in Azure Container Apps aufbauen und mit
 tags: ['GitHub', 'MCP', 'Copilot Studio', 'Azure Container Apps', 'GitHub App', 'Tutorial']
 categories: ['Power Platform', 'Copilot Studio', 'MCP']
 cover:
-  image: 'https://the-raccoon-way.de/images/Artikel_GitHubMCP.png'
+  image: 'https://the-raccoon-way.de/images/Artikel_GitHubMCP_Oskar.jpg'
   alt: 'GitHub MCP Server für Copilot Studio'
   hiddenInList: true
 ---

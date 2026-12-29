@@ -9,7 +9,7 @@ description: 'LinkedIn-Posts aus Power Automate veröffentlichen: Custom Connect
 tags: ['Power Automate', 'Custom Connector', 'LinkedIn', 'API', 'SharePoint', 'Tutorial']
 categories: ['Power Platform']
 cover:
-  image: 'https://the-raccoon-way.de/images/Artikel_CustomConnector_LinkedIn.png'
+  image: 'https://the-raccoon-way.de/images/Artikel_LinkedIn_Oskar.jpg'
   alt: 'LinkedIn Custom Connector'
   hiddenInList: true
 ---
