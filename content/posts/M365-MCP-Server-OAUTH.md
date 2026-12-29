@@ -9,7 +9,7 @@ description: 'M365 MCP Server in Azure Container Apps betreiben: Graph API per M
 tags: ['M365', 'MCP', 'Copilot Studio', 'Azure Container Apps', 'Managed Identity', 'Microsoft Graph', 'OAuth', 'Tutorial']
 categories: ['Copilot Studio','MCP','Power Platform']
 cover:
-  image: 'https://the-raccoon-way.de/images/Artikel_M365MCP.png'
+  image: 'https://the-raccoon-way.de/images/Artikel_M365MCP_Oskar.jpg'
   alt: 'M365 MCP Server mit Managed Identity'
   hiddenInList: true
 ---

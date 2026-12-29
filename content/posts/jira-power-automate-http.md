@@ -9,7 +9,7 @@ description: 'Der Jira Connector in Power Automate kennt keine Forms. So liest d
 tags: ['Power Automate', 'Jira', 'HTTP Request', 'Tutorial', 'API']
 categories: ['Power Platform']
 cover:
-  image: 'https://the-raccoon-way.de/images/IMG_0585.png'
+  image: 'https://the-raccoon-way.de/images/Artikel_Jira_Oskar.jpg'
   alt: 'Jira trifft Power Automate'
   hiddenInList: true
 ---
