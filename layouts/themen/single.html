@@ -1,5 +1,5 @@
 {{ define "main" }}
 <header class="titel"><a class="zurueck" href="/#stufe-{{ .Params.stufe }}">← Zurück zu Dein Weg</a>
-<small>Dein Weg, Stufe {{ .Params.stufe }}</small><h1>{{ .Title }}</h1><p>{{ .Description }}</p></header>
+<small>Dein Weg, {{ partial "stufe.html" .Params.stufe }}</small><h1>{{ .Title }}</h1><p>{{ .Description }}</p></header>
 <article class="artikel text">{{ .Content }}</article>
 {{ end }}

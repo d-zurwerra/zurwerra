@@ -67,11 +67,11 @@ h1{font-size:clamp(64px,8.6vw,136px);line-height:.9;white-space:nowrap}
 .kiste .inhalt{padding-bottom:clamp(80px,9vw,136px)}
 .kiste .unter{margin-top:14px;font-size:19px}
 .kiste ul{display:grid;grid-template-columns:1fr 1fr;gap:48px 48px;margin-top:52px}.kiste h3 a{text-decoration:none}.kiste h3 a:hover{text-decoration:underline}
-.kiste li p{margin:12px 0 8px;font-size:16px}.git{display:inline-block;padding:8px 0;font-size:16px;font-weight:600}
+.kiste li p{margin:12px 0 8px;font-size:16px}.links{display:flex;flex-wrap:wrap;gap:0 24px}.git{display:inline-block;padding:8px 0;font-size:16px;font-weight:600}
 .kiste .oskar{width:100%;max-width:440px;justify-self:end}
 
 .formate{display:grid;grid-template-columns:1fr 1fr;gap:56px 64px}.formate h2{grid-column:1/-1}
-.format{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center}.format .oskar{width:200px;height:230px;object-fit:contain}
+.format{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:start}.format .oskar{width:200px;height:230px;object-fit:contain}
 .format p{color:var(--grau);margin:8px 0 14px}.format li a{display:block;padding:8px 0;font-size:16px;font-weight:600;line-height:1.4}
 
 .buehne{background:var(--tinte);color:#fff;display:grid;grid-template-columns:1fr 1.7fr;gap:0 72px;align-items:end;padding-bottom:0}
@@ -106,7 +106,7 @@ h1{font-size:clamp(64px,8.6vw,136px);line-height:.9;white-space:nowrap}
 .hallo,.neu,.stufe,.artikel,.kiste,.buehne,.naechste li,.dabei ul{grid-template-columns:minmax(0,1fr)}
 .hallo{gap:24px}.naechste li{padding:28px 24px}.naechste li+li{padding:14px 24px;gap:4px}.naechste .btn{justify-self:start}.hallo h2:nth-of-type(2){margin-top:32px}.maskottchen{gap:18px;font-size:17px}.maskottchen .oskar{width:104px}.tabs{justify-content:space-between;gap:10px;margin:32px 0}.tabs button{font-size:min(9.2vw,60px)}
 .artikel .inhalt{order:-1;padding-bottom:32px}.kiste .inhalt{padding-bottom:40px}.buehne .inhalt{order:-1;padding-bottom:40px}.artikel .oskar,.kiste .oskar,.buehne .oskar{width:62%;justify-self:center}
-.buehne dl{grid-template-columns:1fr;gap:24px}.format{grid-template-columns:104px 1fr;gap:18px;align-items:start}.format .oskar{width:104px;height:124px}
+.buehne dl{grid-template-columns:1fr;gap:24px}.format{grid-template-columns:104px 1fr;gap:18px}.format .oskar{width:104px;height:124px}
 .filme a{grid-template-columns:112px 1fr;gap:14px}
 #fenster{width:100%;height:100dvh;max-height:none;margin:0;border-radius:0}.leiste{padding:10px 20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

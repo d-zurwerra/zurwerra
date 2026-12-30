@@ -45,7 +45,7 @@
   const fenster = document.getElementById('fenster'), link = fenster.querySelector('.leiste a');
   const inhalt = fenster.querySelector('.inhalt').attachShadow({ mode: 'open' });
   const rand = document.createElement('style');
-  rand.textContent = ':host{display:block;padding:0 28px 28px;font:15px/1.55 Mont,MontErsatz,sans-serif;color:var(--text)}.titel{margin:0 -28px 32px;padding:16px 28px 28px}h1{font-size:clamp(34px,5vw,52px)}h2,h3{scroll-margin-top:76px}@media(max-width:760px){:host{padding:0 20px 24px}.titel{margin-inline:-20px;padding-inline:20px}}';
+  rand.textContent = ':host{display:block;padding:0 28px 28px;font:16px/1.55 Mont,MontErsatz,sans-serif;color:var(--text)}.titel{margin:0 -28px 32px;padding:16px 28px 28px}h1{font-size:clamp(34px,5vw,52px)}h2,h3{scroll-margin-top:76px}@media(max-width:760px){:host{padding:0 20px 24px}.titel{margin-inline:-20px;padding-inline:20px}}';
   let karte;
   document.querySelectorAll('a[data-fenster]').forEach(a => a.addEventListener('click', async e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
@@ -78,7 +78,7 @@
 
 <section class="artikel">{{ partial "oskar.html" (dict "pose" "lupe" "hoehe" 720) }}<div class="inhalt"><h2>Artikel</h2><p>Schritt für Schritt zum Nachbauen, samt Stolpersteinen.</p><ul>{{ range first 5 (where (where site.RegularPages "Section" "posts") "Params.stufe" "ne" nil) }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul><a class="btn" href="/posts/">Alle Artikel lesen</a></div></section>
 
-<section class="kiste" id="werkzeuge"><div class="inhalt"><h2>Werkzeugkiste</h2><p class="unter">{{ (site.GetPage "/werkzeuge").Description }}</p><ul>{{ range (where site.RegularPages "Section" "werkzeuge").ByWeight }}<li><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Description }}</p><a class="git" href="{{ .Params.repo }}" target="_blank" rel="noopener" aria-label="{{ .Title }} auf GitHub ansehen">Auf GitHub ansehen</a></li>{{ end }}</ul></div>{{ partial "oskar.html" (dict "pose" "laptop-rand" "hoehe" 720) }}</section>
+<section class="kiste" id="werkzeuge"><div class="inhalt"><h2>Werkzeugkiste</h2><p class="unter">{{ (site.GetPage "/werkzeuge").Description }}</p><ul>{{ range (where site.RegularPages "Section" "werkzeuge").ByWeight }}<li><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Description }}</p><div class="links"><a class="git" href="{{ .RelPermalink }}" aria-label="Zur Übersicht: {{ .Title }}">Zur Übersicht</a><a class="git" href="{{ .Params.repo }}" target="_blank" rel="noopener" aria-label="Auf GitHub ansehen: {{ .Title }}">Auf GitHub ansehen</a></div></li>{{ end }}</ul></div>{{ partial "oskar.html" (dict "pose" "laptop-rand" "hoehe" 720) }}</section>
 
 <section class="formate" id="formate"><h2>Raccoon-Formate</h2>{{ range $s.formate }}{{ $hier := where $videos "stufe" .stufe }}<div class="format">{{ partial "oskar.html" (dict "pose" (index (dict "news" "zeitung" "talk" "kaffeebecher") .stufe) "hoehe" 520) }}<div><h3>{{ .titel }}</h3><p>{{ .text }}</p><ul>{{ range first 5 $hier }}<li><a href="https://www.youtube.com/watch?v={{ .id }}" target="_blank" rel="noopener">{{ .titel }}</a></li>{{ end }}</ul>{{ if gt (len $hier) 5 }}<a class="zwei" href="/suche/?art={{ .stufe }}">Alle {{ len $hier }} ansehen</a>{{ end }}</div></div>{{ end }}</section>
 
