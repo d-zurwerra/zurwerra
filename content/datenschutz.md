@@ -50,6 +50,8 @@ Unser Hoster wird Ihre Daten nur insoweit verarbeiten, wie dies zur Erfüllung s
 
 Wir setzen folgenden Hoster ein: **GitHub Pages**
 
+Anbieter ist GitHub, Inc., USA. Dabei können Daten, insbesondere Ihre IP-Adresse, in die USA übertragen werden. GitHub stützt die Übertragung nach eigenen Angaben auf das EU-US Data Privacy Framework (Angemessenheitsbeschluss der EU-Kommission) und auf die Standardvertragsklauseln der EU-Kommission. Details stehen in der [Datenschutzerklärung von GitHub](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement).
+
 ## 3. Analyse-Tools
 
 ### Umami
@@ -57,6 +59,8 @@ Wir setzen folgenden Hoster ein: **GitHub Pages**
 Diese Website nutzt die Webanalyse-Software Umami (Umami Cloud), um die Nutzung der Website statistisch auszuwerten und sie zu verbessern. Anbieter ist Umami Software, Inc., USA.
 
 Umami arbeitet ohne Cookies. Beim Seitenaufruf werden technische Informationen wie die aufgerufene Seite, Referrer, Browser, Betriebssystem, Gerätetyp, Bildschirmgröße und grobe Herkunftsregion (Land) verarbeitet. Die Daten werden nicht zu Profilen über mehrere Websites zusammengeführt und nicht für Werbezwecke genutzt.
+
+Dabei können Daten in die USA übertragen werden. Grundlage dafür sind die Standardvertragsklauseln der EU-Kommission. Sie sind Teil des [Vertrags zur Auftragsverarbeitung mit Umami](https://umami.is/umami-dpa.pdf).
 
 Rechtsgrundlage ist unser berechtigtes Interesse an einer anonymen Reichweitenmessung und der Optimierung unseres Angebots (Art. 6 Abs. 1 lit. f DSGVO). Sie können der Verarbeitung jederzeit widersprechen, indem Sie uns kontaktieren.
 
