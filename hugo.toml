@@ -35,7 +35,7 @@ title = 'The Raccoon Way'
 [params]
   author = 'Daniela Zurwerra'
   description = 'Praxiswissen zu Power Platform, Power Automate, Copilot Studio und Azure von Daniela Zurwerra: Tutorials, MCP-Server und Low-Code-Automatisierung.'
-  email = 'hello@the-raccoon-way.de'
+  email = 'daniela@the-raccoon-way.de'
   profile = ['https://www.linkedin.com/in/danielazurwerra/', 'https://www.youtube.com/@TheRaccoonWay', 'https://github.com/TheRaccoonWay']
 
   [params.analytics.umami]

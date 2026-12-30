@@ -7,14 +7,14 @@ sitemap:
   disable: true
 ---
 Daniela Zurwerra\
-Max-Gutmann-Str. 11\
-86159 Augsburg
+An der Halde 5A\
+86199 Augsburg
 
 ## Kontakt
-E-Mail: hello@the-raccoon-way.de
+E-Mail: daniela@the-raccoon-way.de
 
 ## Redaktionell verantwortlich
-Daniela Zurwerra
+Daniela Zurwerra, Anschrift wie oben
 
 ## Quelle:
 e-recht24.de
