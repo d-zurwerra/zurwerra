@@ -5,7 +5,7 @@
 <div class="chips">{{ range slice (slice "" "Alles") (slice "video" "Videos") (slice "news" "Raccoon News") (slice "talk" "Raccoon Talks") (slice "thema" "Themen") (slice "artikel" "Artikel") (slice "werkzeug" "Werkzeuge") }}<button class="chip" data-art="{{ index . 0 }}" aria-pressed="false">{{ index . 1 }}</button>{{ end }}</div>
 <p id="treffer" class="lead" aria-live="polite"></p>
 <div class="grid" id="liste">
-{{ $marken := dict "1" "Stufe 1" "2" "Stufe 2" "3" "Stufe 3" "news" "Raccoon News" "talk" "Raccoon Talk" "intro" "Kennenlernen" }}
+{{ $marken := dict "1" (partial "stufe.html" 1) "2" (partial "stufe.html" 2) "3" (partial "stufe.html" 3) "news" "Raccoon News" "talk" "Raccoon Talk" "intro" "Kennenlernen" }}
 {{ range hugo.Data.videos }}<div data-art="video {{ .stufe }}" data-text="{{ lower .titel }}">{{ partial "video.html" (dict "video" . "marke" (index $marken .stufe)) }}</div>
 {{ end }}{{ range where site.RegularPages "Section" "themen" }}<div data-art="thema" data-text="{{ lower (printf "%s %s %s" .Title .Description .Plain) }}">{{ partial "artikel-karte.html" . }}</div>
 {{ end }}{{ range where site.RegularPages "Section" "posts" }}{{ if .Params.tags }}<div data-art="artikel" data-text="{{ lower (printf "%s %s %s" .Title .Description (delimit .Params.tags " ")) }}">{{ partial "artikel-karte.html" . }}</div>

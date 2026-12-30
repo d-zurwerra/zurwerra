@@ -1,0 +1,2 @@
+{{- /* Name einer Stufe wie auf der Startseite, z. B. "Low-Code" für 2 */ -}}
+{{- with index (where hugo.Data.startseite.stufen "stufe" (int .)) 0 }}{{ return index (split .titel ": ") 0 }}{{ end -}}
