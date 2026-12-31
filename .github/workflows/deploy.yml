@@ -9,6 +9,9 @@ on:
     - cron: '17 5 * * *' # täglich neue Videos und Termine holen
   workflow_dispatch: # Knopf "Run workflow", z. B. direkt nach einem Upload oder neuen Termin
 
+concurrency: # Läufe auf master nacheinander, sonst scheitert der spätere beim Hochladen
+  group: deploy-${{ github.ref }}
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
