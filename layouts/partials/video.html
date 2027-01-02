@@ -1,1 +1,1 @@
-<a class="video" href="https://www.youtube.com/watch?v={{ .video.id }}" target="_blank" rel="noopener"><span class="thumb">{{ partialCached "thumb.html" .video.id .video.id }}</span><small>{{ .marke }}</small><strong>{{ .video.titel }}</strong></a>
+<a class="video" href="https://www.youtube.com/watch?v={{ .video.id }}" target="_blank" rel="noopener"><span class="thumb">{{ partialCached "thumb.html" .video.id .video.id }}</span><small>{{ partial "zeichen.html" "Video" }}Video{{ with .marke }}, {{ . }}{{ end }}</small><strong>{{ .video.titel }}</strong></a>

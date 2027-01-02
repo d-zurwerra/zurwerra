@@ -10,7 +10,7 @@
 {{ if $artikel }}<div class="chips">{{ range .GetTerms "tags" }}<a class="chip" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</div>{{ end }}
 </article>
 {{ $seite := . }}{{ range where site.RegularPages "Section" "werkzeuge" }}{{ if and .Params.artikel (eq (site.GetPage .Params.artikel) $seite) }}
-<h2>Dazu passend</h2><div class="grid">{{ partial "werkzeug.html" . }}{{ range where hugo.Data.videos "id" "in" .Params.videos }}{{ partial "video.html" (dict "video" . "marke" "Video") }}{{ end }}</div>{{ end }}{{ end }}
+<h2>Dazu passend</h2><div class="grid">{{ partial "werkzeug.html" . }}{{ range where hugo.Data.videos "id" "in" .Params.videos }}{{ partial "video.html" (dict "video" .) }}{{ end }}</div>{{ end }}{{ end }}
 {{ if findRE "<pre" .Content 1 }}<script>
 document.querySelectorAll('.text pre').forEach(pre => {
   const huelle = pre.closest('.highlight') || pre, knopf = document.createElement('button');

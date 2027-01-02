@@ -1,0 +1,4 @@
+{{- /* Kleines Zeichen vor "Video", "Artikel" und "Übersicht" */ -}}
+{{- $form := dict "Video" "M3 2v12l11-6z" "Artikel" "M3 1h7l3 3v11H3zM5 6v1.5h6V6zm0 3v1.5h6V9zm0 3v1.5h4V12z" "Übersicht" "M1 2h14v3H1zm0 4.5h14v3H1zM1 11h14v3H1z" -}}
+<svg class="zeichen" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="{{ index $form . }}"/></svg>
+{{- /**/ -}}
