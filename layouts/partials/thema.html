@@ -1,6 +1,6 @@
 {{- /* Ein Thema in "Dein Weg": mit eigener Seite führt es dorthin, sonst direkt zum Video. */ -}}
 {{- $videos := where hugo.Data.videos "id" "in" .thema.videos -}}
 {{- $v := index $videos 0 }}{{ $n := len $videos }}{{ $zahl := cond (eq $n 1) "1 Video" (printf "%d Videos" $n) -}}
-{{- $ziel := printf "https://www.youtube.com/watch?v=%s" $v.id }}{{ $art := "Video ansehen" }}{{ $fenster := false -}}
-{{- with .thema.seite }}{{ with site.GetPage . }}{{ $ziel = .RelPermalink }}{{ $fenster = ne .Section "posts" }}{{ $art = printf "%s, %s" (cond $fenster "Übersicht" "Artikel") $zahl }}{{ else }}{{ errorf "Themenseite nicht gefunden: %s" . }}{{ end }}{{ end -}}
-<a{{ if .gross }} class="film"{{ end }} href="{{ $ziel }}"{{ if $fenster }} data-fenster{{ else if not .thema.seite }} target="_blank" rel="noopener"{{ end }}>{{ partialCached "thumb.html" $v.id $v.id }}{{ if .gross }}<strong>{{ .thema.titel }}</strong><small>{{ $art }}</small>{{ else }}<span>{{ .thema.titel }}<small>{{ $art }}</small></span>{{ end }}</a>
+{{- $ziel := printf "https://www.youtube.com/watch?v=%s" $v.id }}{{ $art := "Video ansehen" }}{{ $form := "Video" }}{{ $fenster := false -}}
+{{- with .thema.seite }}{{ with site.GetPage . }}{{ $ziel = .RelPermalink }}{{ $fenster = ne .Section "posts" }}{{ $form = cond $fenster "Übersicht" "Artikel" }}{{ $art = printf "%s, %s" $form $zahl }}{{ else }}{{ errorf "Themenseite nicht gefunden: %s" . }}{{ end }}{{ end -}}
+<a{{ if .gross }} class="film"{{ end }} href="{{ $ziel }}"{{ if $fenster }} data-fenster{{ else if not .thema.seite }} target="_blank" rel="noopener"{{ end }}>{{ partialCached "thumb.html" $v.id $v.id }}{{ if .gross }}<strong>{{ .thema.titel }}</strong><small>{{ partial "zeichen.html" $form }}{{ $art }}</small>{{ else }}<span>{{ .thema.titel }}<small>{{ partial "zeichen.html" $form }}{{ $art }}</small></span>{{ end }}</a>

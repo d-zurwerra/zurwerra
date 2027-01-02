@@ -1,1 +1,1 @@
-<a class="card" href="{{ .RelPermalink }}"><small>{{ cond (eq .Section "themen") "Thema" "Artikel" }}</small><strong>{{ .Title }}</strong><span>{{ .Description }}</span></a>
+<a class="card" href="{{ .RelPermalink }}"><small>{{ if eq .Section "themen" }}{{ partial "zeichen.html" "Übersicht" }}Thema{{ else }}{{ partial "zeichen.html" "Artikel" }}Artikel{{ end }}</small><strong>{{ .Title }}</strong><span>{{ .Description }}</span></a>
